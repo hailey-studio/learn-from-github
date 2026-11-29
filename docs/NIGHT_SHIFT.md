@@ -21,6 +21,7 @@
 
 ## 早上要奇奇做的事
 - 把 Vercel 上的真实网址发给 Claude（vercel.com → learn-from-github 项目 → Domains）。`learn-from-github.vercel.app` 是别人的。
+- 打开 GitHub Desktop → learn-from-github → 点 **Push origin**（命令行没有推送权限，夜里的 commit 都在本地）。推上去 Vercel 会自动重新部署。
 
 ## 进度记录
 - 1 ✅ SEO：每页 title/description/OG/hreflang，`/sitemap.xml`、`/robots.txt`、`/zh/feed.xml` `/en/feed.xml`。网址在 Vercel 上自动用项目的正式域名（`VERCEL_PROJECT_PRODUCTION_URL`），不用手动配。
