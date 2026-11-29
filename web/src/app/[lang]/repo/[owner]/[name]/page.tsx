@@ -91,14 +91,21 @@ export default async function RepoPage({ params }: P) {
             <span className="text-muted">
               <span className="text-faint">{d.soloTime}</span> {g.hours[lang]}
             </span>
-            <a
-              href={r.url}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto rounded-xl border border-line px-4 py-2 text-sm hover:border-accent"
-            >
-              {d.onGithub} ↗
-            </a>
+            <span className="ml-auto flex flex-wrap gap-2">
+              {r.meta?.hn_id && (
+                <a
+                  href={`https://news.ycombinator.com/item?id=${r.meta.hn_id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl border border-line px-4 py-2 text-sm hover:border-[#ff6600]"
+                >
+                  <span className="text-[#ff6600]">▲</span> {d.hnDiscuss(r.meta.hn_comments ?? 0)} ↗
+                </a>
+              )}
+              <a href={r.url} target="_blank" rel="noreferrer" className="rounded-xl border border-line px-4 py-2 text-sm hover:border-accent">
+                {d.onGithub} ↗
+              </a>
+            </span>
           </div>
         </div>
       </header>

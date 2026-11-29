@@ -90,6 +90,8 @@ export default function WeekView({ week, lang }: { week: Week; lang: Lang }) {
             clear: d.clear,
             sortBy: d.sortBy,
             sorts: d.sorts,
+            showHn: d.showHn,
+            hnPoints: d.hnPoints,
           }}
         />
       </section>

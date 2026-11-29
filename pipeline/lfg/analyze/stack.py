@@ -123,7 +123,50 @@ LANG_FROM_MANIFEST = {"package.json": "JavaScript/TypeScript", "pyproject.toml":
 TABLES = {"js": JS, "py": PY, "rust": RUST, "go": GO}
 
 
-def detect_stack(manifests: dict[str, str], primary_language: str | None = None) -> list[Tech]:
+# When the source doesn't report a language (e.g. Show HN), guess it from which manifest exists.
+# Order matters: a Rust/Go/Python project often ships a package.json for docs or tooling.
+LANG_FROM_MANIFEST = [
+    ("Cargo.toml", "Rust"), ("go.mod", "Go"), ("pyproject.toml", "Python"), ("setup.py", "Python"),
+    ("requirements.txt", "Python"), ("Package.swift", "Swift"), ("pubspec.yaml", "Dart"), ("Gemfile", "Ruby"),
+    ("composer.json", "PHP"), ("build.gradle.kts", "Kotlin"), ("pom.xml", "Java"), ("build.gradle", "Java"),
+    ("deno.json", "TypeScript"),
+]
+
+
+def guess_language(manifests: dict[str, str]) -> str | None:
+    roots = {p for p in manifests if "/" not in p}
+    for path, lang in LANG_FROM_MANIFEST:
+        if path in roots:
+            return lang
+    pkg = next((t for p, t in manifests.items() if p.endswith("package.json")), None)
+    if pkg is not None:
+        return "TypeScript" if '"typescript"' in pkg or "tsc" in pkg else "JavaScript"
+    return None
+
+
+FENCE_LANG = {
+    "python": "Python", "py": "Python", "c": "C", "cpp": "C++", "c++": "C++", "cc": "C++", "swift": "Swift",
+    "rust": "Rust", "rs": "Rust", "go": "Go", "golang": "Go", "ts": "TypeScript", "typescript": "TypeScript",
+    "tsx": "TypeScript", "js": "JavaScript", "javascript": "JavaScript", "java": "Java", "kotlin": "Kotlin",
+    "kt": "Kotlin", "ruby": "Ruby", "rb": "Ruby", "zig": "Zig", "php": "PHP", "dart": "Dart", "lua": "Lua",
+    "elixir": "Elixir", "haskell": "Haskell", "ocaml": "OCaml", "scala": "Scala", "csharp": "C#", "cs": "C#",
+}
+
+
+def guess_language_from_readme(readme: str) -> str | None:
+    """Most common programming language among the README's fenced code blocks (shell/json/yaml don't count)."""
+    from collections import Counter
+
+    counts = Counter(FENCE_LANG[m.lower()] for m in re.findall(r"^\s*(?:```|~~~)\s*([\w+#]+)", readme, re.M)
+                     if m.lower() in FENCE_LANG)
+    if not counts:
+        return None
+    (top, n), *rest = counts.most_common(2) + [(None, 0)]
+    return top if n > rest[0][1] else None  # ties are too ambiguous
+
+
+def detect_stack(manifests: dict[str, str], primary_language: str | None = None,
+                 language_evidence: str = "GitHub language") -> list[Tech]:
     found: dict[str, Tech] = {}
 
     def add(name: str, kind: str, evidence: str):
@@ -131,7 +174,7 @@ def detect_stack(manifests: dict[str, str], primary_language: str | None = None)
             found[name] = Tech(name=name, kind=kind, evidence=evidence)
 
     if primary_language:
-        add(primary_language, "language", "GitHub language")
+        add(primary_language, "language", language_evidence)
     for path, text in manifests.items():
         base = path.rsplit("/", 1)[-1]
         if base in FILE_HINTS:

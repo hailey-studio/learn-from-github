@@ -38,6 +38,8 @@ export type Repo = {
   quickstart?: { label: string; code: string }[];
   /** Trending lists it appeared on: "all" or a language slug like "python". */
   lists?: string[];
+  /** Source extras. Show HN items carry hn_id / hn_points / hn_comments. */
+  meta?: { hn_id?: string; hn_points?: number; hn_comments?: number; hn_title?: string };
 };
 
 export type Week = {

@@ -18,7 +18,8 @@ class RawItem:
     forks: int = 0
     stars_period: int = 0       # stars gained in the trending window
     rank: int = 0
-    lists: list[str] = field(default_factory=list)  # e.g. ["all", "python"] — which trending lists it was on
+    lists: list[str] = field(default_factory=list)  # e.g. ["all", "python", "hn"] — which lists it was on
+    meta: dict = field(default_factory=dict)        # source extras, e.g. {"hn_id": "…", "hn_points": 85}
 
     @property
     def full_name(self) -> str:
@@ -80,7 +81,8 @@ class RepoReport:
     readme_excerpt: str
     guide: Guide
     quickstart: list[dict] = field(default_factory=list)
-    lists: list[str] = field(default_factory=list)  # [{"label": heading, "code": shell}]
+    lists: list[str] = field(default_factory=list)
+    meta: dict = field(default_factory=dict)  # [{"label": heading, "code": shell}]
 
     def to_dict(self) -> dict:
         return asdict(self)

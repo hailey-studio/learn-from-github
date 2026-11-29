@@ -1,0 +1,121 @@
+{
+ "hits": [
+  {
+   "objectID": "50658191",
+   "title": "Show HN: Fuck_data_brokers.py",
+   "url": "https://github.com/gary23w/f-ck_data_brokers",
+   "points": 249,
+   "num_comments": 55,
+   "created_at_i": 1795718241,
+   "author": "gary23w"
+  },
+  {
+   "objectID": "50682897",
+   "title": "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",
+   "url": "https://github.com/Zabaca/peat",
+   "points": 85,
+   "num_comments": 14,
+   "created_at_i": 1795905560,
+   "author": "uptownhr"
+  },
+  {
+   "objectID": "50657070",
+   "title": "Show HN: SimDrop – Running iOS simulators in the macOS Finder sidebar",
+   "url": "https://github.com/rxliuli/sim-drop",
+   "points": 64,
+   "num_comments": 21,
+   "created_at_i": 1795711898,
+   "author": "rxliuli"
+  },
+  {
+   "objectID": "50642300",
+   "title": "Show HN: Turned a $5 AliExpress clock into a desk Clawd pet(+usage)",
+   "url": "https://github.com/click6067-ship-it/token-tv",
+   "points": 58,
+   "num_comments": 8,
+   "created_at_i": 1795614704,
+   "author": "click6067"
+  },
+  {
+   "objectID": "50602561",
+   "title": "Show HN: Type-C – variants, options, generics and pattern matching for C",
+   "url": "https://github.com/stass/type-c",
+   "points": 52,
+   "num_comments": 22,
+   "created_at_i": 1795372857,
+   "author": "stass"
+  },
+  {
+   "objectID": "50685105",
+   "title": "Show HN: RK3588 QEMU emulator running unmodified Armbian images",
+   "url": "https://github.com/petabyt/clanker-rkqemu",
+   "points": 51,
+   "num_comments": 26,
+   "created_at_i": 1795927941,
+   "author": "petabyt"
+  },
+  {
+   "objectID": "50629936",
+   "title": "Show HN: Brickie – Deploy sandboxes in your own AWS account",
+   "url": "https://github.com/hatchet-dev/brickie",
+   "points": 35,
+   "num_comments": 13,
+   "created_at_i": 1795535314,
+   "author": "abelanger"
+  },
+  {
+   "objectID": "50684551",
+   "title": "Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)",
+   "url": "https://github.com/webbrain-one/webbrain",
+   "points": 28,
+   "num_comments": 13,
+   "created_at_i": 1795920765,
+   "author": "webbrain-one"
+  },
+  {
+   "objectID": "50611026",
+   "title": "Show HN: News Blocklist – a DNS blocklist of 14k news and current-affairs sites",
+   "url": "https://github.com/ruairidhflint/news-blocklist",
+   "points": 21,
+   "num_comments": 11,
+   "created_at_i": 1795438972,
+   "author": "mrroryflint"
+  },
+  {
+   "objectID": "50681616",
+   "title": "Show HN: I made a tiny live replica of SFO",
+   "url": "https://tinysfo.com/",
+   "points": 540,
+   "num_comments": 163,
+   "created_at_i": 1795897177,
+   "author": "eiiot"
+  },
+  {
+   "objectID": "50667726",
+   "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
+   "url": "https://bouncemarket.minhanhday.com/",
+   "points": 426,
+   "num_comments": 147,
+   "created_at_i": 1795791710,
+   "author": "mday404"
+  },
+  {
+   "objectID": "50638503",
+   "title": "Show HN: Old Nvidia and ATI tech demos, running again in the browser",
+   "url": "https://gpu-demo-gallery.pages.dev/",
+   "points": 358,
+   "num_comments": 80,
+   "created_at_i": 1795581108,
+   "author": "arkits"
+  },
+  {
+   "objectID": "50655868",
+   "title": "Show HN: I wrote an entire Vim manual over 4 years",
+   "url": "http://themouseless.dev/vim/",
+   "points": 312,
+   "num_comments": 118,
+   "created_at_i": 1795704262,
+   "author": "thanato0s"
+  }
+ ]
+}

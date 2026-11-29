@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from .analyze.category import classify
 from .analyze.guide import ANALYZERS, readme_excerpt
 from .analyze.quickstart import quickstart
-from .analyze.stack import detect_stack
+from .analyze.stack import detect_stack, guess_language, guess_language_from_readme
 from .enrich import enrich
 from .http import client
 from .models import RawItem, RepoReport
@@ -31,15 +31,41 @@ def week_id(dt: datetime) -> str:
 
 def build_report(c, item: RawItem, analyzer) -> RepoReport:
     e = enrich(c, item)
-    stack = detect_stack(e.manifests, item.language)
+    # Sources other than Trending don't know the language; guess it from the manifests.
+    language, evidence = item.language, "GitHub language"
+    if not language and (language := guess_language(e.manifests)):
+        evidence = "guessed from manifest files"
+    elif not language and (language := guess_language_from_readme(e.readme)):
+        evidence = "guessed from README code blocks"
+    stack = detect_stack(e.manifests, language, evidence)
     category = classify(item.description, e.readme, stack, e.topics)
     guide = analyzer.analyze(item, e, stack, category)
     return RepoReport(
         id=item.full_name, owner=item.owner, name=item.name, url=item.url, source=item.source, rank=item.rank,
-        description=item.description, language=item.language, stars=item.stars, forks=item.forks,
+        description=item.description, language=language, stars=item.stars, forks=item.forks,
         stars_period=item.stars_period, topics=e.topics, stack=stack, readme_excerpt=readme_excerpt(e.readme),
-        guide=guide, quickstart=quickstart(e.readme), lists=list(item.lists),
+        guide=guide, quickstart=quickstart(e.readme), lists=list(item.lists), meta=dict(item.meta),
     )
+
+
+def merge_sources(per_source: list[list[RawItem]]) -> list[list[RawItem]]:
+    """Drop repos that an earlier source already has, folding their lists/meta into the earlier copy.
+    (e.g. a Show HN repo that is also trending stays in the trending list, tagged with "hn".)"""
+    seen: dict[str, RawItem] = {}
+    out: list[list[RawItem]] = []
+    for items in per_source:
+        kept = []
+        for it in items:
+            k = it.full_name.lower()
+            if k in seen:
+                first = seen[k]
+                first.lists += [l for l in it.lists if l not in first.lists]
+                first.meta = {**it.meta, **first.meta}
+            else:
+                seen[k] = it
+                kept.append(it)
+        out.append(kept)
+    return out
 
 
 def balance(reports: list[RepoReport], limit: int, cap_ratio: float = 0.25) -> list[RepoReport]:
@@ -95,7 +121,7 @@ def write_week(week: str, since: str, sources: list[str], reports: list[dict], n
 def _raw_from_report(r: dict) -> RawItem:
     return RawItem(source=r["source"], owner=r["owner"], name=r["name"], url=r["url"], description=r["description"],
                    language=r["language"], stars=r["stars"], forks=r["forks"], stars_period=r["stars_period"],
-                   rank=r["rank"], lists=list(r.get("lists", [])))
+                   rank=r["rank"], lists=list(r.get("lists", [])), meta=dict(r.get("meta", {})))
 
 
 def rebuild(week: str, analyzer) -> int:
@@ -125,7 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     load_dotenv(ROOT / ".env")
     ap = argparse.ArgumentParser(description="Fetch trending projects and build learning guides.")
     ap.add_argument("--since", default="weekly", choices=["daily", "weekly", "monthly"])
-    ap.add_argument("--limit", type=int, default=24)
+    ap.add_argument("--limit", type=int, default=24, help="size of the main (trending) list")
+    ap.add_argument("--extra-limit", type=int, default=6, help="max items from each extra source, e.g. Show HN")
     ap.add_argument("--source", action="append", choices=list(SOURCES), help="default: all sources")
     ap.add_argument("--analyzer", default="rules", choices=list(ANALYZERS))
     ap.add_argument("--rebuild", metavar="WEEK", help="re-enrich and re-analyze the repos already in data/weeks/WEEK.json "
@@ -138,13 +165,22 @@ def main(argv: list[str] | None = None) -> int:
     analyzer = ANALYZERS[args.analyzer]()
     sources = args.source or list(SOURCES)
     with client() as c:
-        items: list[RawItem] = []
-        for key in sources:
-            # Over-fetch so balance() has something to swap in when one category dominates.
-            got = SOURCES[key].fetch(c, since=args.since, limit=round(args.limit * 1.5))
+        per_source: list[list[RawItem]] = []
+        for i, key in enumerate(sources):
+            # Over-fetch the main list so balance() has something to swap in when one category dominates.
+            limit = round(args.limit * 1.5) if i == 0 else args.extra_limit
+            try:
+                got = SOURCES[key].fetch(c, since=args.since, limit=limit)
+            except Exception as exc:  # an extra source being down shouldn't cost us the week
+                if i == 0:
+                    raise
+                print(f"[{key}] failed: {exc}", file=sys.stderr)
+                got = []
             print(f"[{key}] {len(got)} items", file=sys.stderr)
-            items += got
-        if not items:
+            per_source.append(got)
+        per_source = merge_sources(per_source)
+        items = [it for group in per_source for it in group]
+        if not per_source[0]:
             print("No items fetched — GitHub may have changed its trending markup.", file=sys.stderr)
             return 1
 
@@ -156,8 +192,13 @@ def main(argv: list[str] | None = None) -> int:
                 return None
 
         with ThreadPoolExecutor(max_workers=4) as ex:
-            reports = [r for r in ex.map(one, items) if r]
-    reports = balance(reports, args.limit)
+            built = [r for r in ex.map(one, items) if r]
+    main_key = sources[0]
+    reports = balance([r for r in built if r.source == main_key], args.limit)
+    extras = [r for r in built if r.source != main_key]
+    for i, r in enumerate(extras, start=len(reports) + 1):
+        r.rank = i
+    reports += extras
     for r in reports:
         print(f"  {r.rank:>2}. {r.id:<40} {r.guide.category:<15} d{r.guide.difficulty}  {len(r.stack)} techs",
               file=sys.stderr)

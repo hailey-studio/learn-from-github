@@ -193,3 +193,59 @@ def test_balance_caps_one_category():
     # Not enough other projects → top up from the overflow, keeping the original order.
     out = balance([rep(i, "agent-skill") for i in range(5)], limit=4)
     assert [r.id for r in out] == ["x/0", "x/1", "x/2", "x/3"]
+
+
+def test_hn_parse_hits_fixture():
+    from lfg.sources.hacker_news import parse_hits
+
+    items = parse_hits(json.loads((FIX / "hn_show.json").read_text()), min_points=20)
+    assert len(items) == 9                                   # only github.com/owner/repo links
+    assert all(i.source == "hn_show" and i.lists == ["hn"] for i in items)
+    pts = [i.meta["hn_points"] for i in items]
+    assert pts == sorted(pts, reverse=True) and [i.rank for i in items] == list(range(1, 10))
+    assert not items[0].description.lower().startswith("show hn")
+
+
+def test_hn_helpers():
+    from lfg.sources.hacker_news import clean_title, parse_repo_page, repo_from_url
+
+    assert repo_from_url("https://github.com/a-b/c.d/") == ("a-b", "c.d")
+    assert repo_from_url("https://github.com/a/b.git") == ("a", "b")
+    assert repo_from_url("https://github.com/a/b#readme") == ("a", "b")
+    assert repo_from_url("https://github.com/a/b/tree/main/x") is None
+    assert repo_from_url("https://github.com/orgs/foo") is None
+    assert repo_from_url("https://example.com/a/b") is None
+    assert clean_title("Show HN: Peat – Postgres") == "Peat – Postgres"
+    html = ('<meta property="og:description" content="Fast &amp; small DB">'
+            '<span><strong>32.1k</strong></span><span> stars</span> <span><strong>2,900</strong></span><span> forks</span>')
+    assert parse_repo_page(html) == {"stars": 32100, "forks": 2900, "description": "Fast & small DB"}
+    assert "description" not in parse_repo_page('<meta property="og:description" content="Contribute to a/b development by…">')
+
+
+def test_merge_sources_folds_duplicates_into_first():
+    from lfg.run import merge_sources
+
+    t = RawItem(source="github_trending", owner="a", name="b", url="", lists=["all"])
+    h1 = RawItem(source="hn_show", owner="A", name="B", url="", lists=["hn"], meta={"hn_points": 50})
+    h2 = RawItem(source="hn_show", owner="c", name="d", url="", lists=["hn"])
+    trending, hn = merge_sources([[t], [h1, h2]])
+    assert trending == [t] and hn == [h2]
+    assert t.lists == ["all", "hn"] and t.meta == {"hn_points": 50}
+
+
+def test_guess_language_and_description_suffix():
+    from lfg.analyze.stack import guess_language
+    from lfg.sources.hacker_news import parse_repo_page
+
+    assert guess_language({"Cargo.toml": "", "package.json": "{}"}) == "Rust"
+    assert guess_language({"package.json": '{"devDependencies": {"typescript": "5"}}'}) == "TypeScript"
+    assert guess_language({"package.json": "{}"}) == "JavaScript"
+    assert guess_language({}) is None
+    from lfg.analyze.stack import guess_language_from_readme
+    assert guess_language_from_readme("```c\nint x;\n```\n```bash\nmake\n```\n```c\nx++;\n```") == "C"
+    assert guess_language_from_readme("```python\n```\n```rust\n```") is None   # tie
+    assert guess_language_from_readme("no code") is None
+    page = '<meta property="og:description" content="Drag files into iOS simulators - rxliuli/sim-drop">'
+    assert parse_repo_page(page)["description"] == "Drag files into iOS simulators"
+    page = '<meta property="og:description" content="Qemu board. Contribute to a/b development by creating an account on GitHub.">'
+    assert parse_repo_page(page)["description"] == "Qemu board"

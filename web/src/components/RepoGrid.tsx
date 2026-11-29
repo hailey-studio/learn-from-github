@@ -17,9 +17,13 @@ type Labels = {
   clear: string;
   sortBy: string;
   sorts: { rank: string; stars: string; easy: string };
+  showHn: string;
+  hnPoints: string; // template with {n}
 };
 
 type Sort = "rank" | "stars" | "easy";
+
+const HN = "__hn"; // pseudo-category for the Show HN chip
 
 /** Lower-cased text a repo can be found by: name, description, language, stack, topics, category in both languages. */
 export function haystack(r: Repo): string {
@@ -52,6 +56,7 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
     repos.forEach((r) => m.set(r.guide.category, (m.get(r.guide.category) ?? 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [repos]);
+  const hnCount = useMemo(() => repos.filter((r) => r.lists?.includes("hn")).length, [repos]);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("rank");
   const input = useRef<HTMLInputElement>(null);
@@ -71,7 +76,8 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
   }, []);
 
   const shown = useMemo(() => {
-    const list = repos.filter((r) => (!cat || r.guide.category === cat) && matches(hays.get(r.id)!, q));
+    const inCat = (r: Repo) => !cat || (cat === HN ? !!r.lists?.includes("hn") : r.guide.category === cat);
+    const list = repos.filter((r) => inCat(r) && matches(hays.get(r.id)!, q));
     if (sort === "stars") list.sort((a, b) => b.stars_period - a.stars_period);
     else if (sort === "easy") list.sort((a, b) => a.guide.difficulty - b.guide.difficulty || a.rank - b.rank);
     else list.sort((a, b) => a.rank - b.rank);
@@ -128,6 +134,11 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
             {CATEGORY[k]?.[lang] ?? k} <span className="text-faint">{n}</span>
           </button>
         ))}
+        {hnCount > 0 && (
+          <button className={chip(cat === HN)} onClick={() => setCat(cat === HN ? null : HN)} aria-pressed={cat === HN}>
+            <span className="text-[#ff6600]">▲</span> {labels.showHn} <span className="text-faint">{hnCount}</span>
+          </button>
+        )}
       </div>
 
       {shown.length === 0 && (
@@ -180,6 +191,9 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
                       {labels.thisPeriod}
                       {fmt(r.stars_period)}
                     </span>
+                  )}
+                  {!!r.meta?.hn_points && (
+                    <span className="ml-1 text-[#ff8a3d]">▲ {labels.hnPoints.replace("{n}", String(r.meta.hn_points))}</span>
                   )}
                 </span>
                 <Difficulty value={r.guide.difficulty} label={labels.difficulty} />

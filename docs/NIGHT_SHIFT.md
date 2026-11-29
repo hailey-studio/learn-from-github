@@ -11,12 +11,12 @@
 - [x] 2. 网页端：首页搜索框（按名字/技术/分类过滤），手机宽度排版检查
 - [x] 3. 流水线：README 里抽「快速开始」命令（install / run 代码块），详情页显示「5 分钟跑起来」
 - [x] 4. 流水线：多抓几个榜（总榜 + python / typescript / rust 语言榜），去重后取前 N，分类更均衡
-- [ ] 5. 新数据源：Hacker News「Show HN」（Algolia 公开接口，不要 key），走 Source 接口；网页上标来源
+- [x] 5. 新数据源：Hacker News「Show HN」（Algolia 公开接口，不要 key），走 Source 接口；网页上标来源
 - [ ] 6. 趋势页 `/[lang]/trends`：跨周统计（分类/语言/技术的变化），只有一周时也能看
 - [ ] 7. 详情页：「同类项目」推荐（同分类/共同技术），上一个/下一个
 - [ ] 8. 质量：网页加 vitest（i18n、data 工具函数），GitHub Actions 加 PR/push 时跑测试的 `ci.yml`
-- [ ] 9. 规则分析器打磨：再看一遍本周 15 个项目的指南，挑出写得空泛/错的，改模板和关键词
-- [ ] 10. 邮件模板：手机端排版、深色模式、退订链接位置；用 preview 检查
+- [ ] 9. 规则分析器打磨：再看一遍本周项目的指南，挑出写得空泛/错的，改模板和关键词。已知错分：`petabyt/clanker-rkqemu`（QEMU 模拟器）被分成 web-app，`gary23w/f-ck_data_brokers`（隐私脚本）被分成 ai-agent
+- [ ] 10. 邮件模板：手机端排版、深色模式、退订链接位置；加一小节「本周 Show HN」（现在邮件只取前 8 名，HN 项目排在 25 名之后进不去）；用 preview 检查
 - [ ] 11. README / CLAUDE.md 更新：截图、架构图、部署说明
 
 ## 早上要奇奇做的事
@@ -28,3 +28,4 @@
 - 2 ✅ 首页搜索框（名字/描述/技术/分类/topics，多个词都要命中；按 `/` 聚焦，Esc 清空）+ 排序（热度 / 本周新增星 / 最容易上手）+ 无结果提示。手机 375px 宽检查：首页和详情页都没有横向溢出。
 - 3 ✅ `lfg/analyze/quickstart.py`：从 README 的 Install / Quick start / Getting started 段落抽 shell 命令（去掉 `$` 提示符、去重、跳过维护者段落如 Release/Contributing，会认出刚装好的 CLI 名）。详情页新增「5 分钟跑起来」+ 复制按钮。新增 `python -m lfg.run --rebuild 2026-W48`：不重新抓榜，只重读 README 重新分析。15 个里 12 个抽到了命令。测试 11→14。
 - 4 ✅ 现在抓 5 个榜（总榜 + python/typescript/rust/go），总榜前 60% 打头，其余各语言榜轮流补位，重复的合并并记住出现在哪些榜（详情页显示「总榜」「Python 榜」小标签）。先多抓 1.5 倍，分析完再按分类限额（每类最多 25%）选 24 个。重新跑了本周：24 个项目、8 个分类（之前 15 个里 6 个都是 Agent Skill），19 个有「5 分钟跑起来」。测试 14→17。
+- 5 ✅ 新数据源 `lfg/sources/hacker_news.py`：Algolia 公开接口抓过去 7 天 ≥20 分、链接是 GitHub 仓库的 Show HN，取前 6 个；星数/简介从仓库网页读（不耗 API 额度）。和热门榜重复的合并成一个并打上 hn 标签。语言：先看配置文件，再看 README 代码块，30 个里只剩 2 个猜不出。网页：「▲ Show HN」筛选、卡片显示 HN 分数、详情页有 HN 讨论链接。本周共 30 个（24 热门 + 6 Show HN）。HN 挂了不会影响整周。测试 17→21。
