@@ -1,0 +1,90 @@
+import json
+from pathlib import Path
+
+from lfg.analyze.category import classify
+from lfg.analyze.guide import RuleBasedAnalyzer, readme_excerpt, readme_features
+from lfg.analyze.stack import deps_from_manifest, detect_stack
+from lfg.models import Enriched, RawItem
+from lfg.sources.github_trending import parse_trending
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def test_parse_trending_fixture():
+    items = parse_trending((FIX / "trending.html").read_text())
+    assert len(items) == 3
+    first = items[0]
+    assert first.full_name == "backnotprop/plannotator"
+    assert first.url == "https://github.com/backnotprop/plannotator"
+    assert first.language == "TypeScript"
+    assert first.stars > 1000 and first.stars_period > 0
+    assert first.description.startswith("The workspace")
+    assert [i.rank for i in items] == [1, 2, 3]
+
+
+def test_parse_trending_empty_page():
+    assert parse_trending("<html></html>") == []
+
+
+def test_package_json_stack():
+    pkg = json.dumps({"dependencies": {"next": "15", "react": "19", "@anthropic-ai/sdk": "1", "@radix-ui/react-dialog": "1"},
+                      "devDependencies": {"vitest": "3"}})
+    names = [t.name for t in detect_stack({"package.json": pkg}, "TypeScript")]
+    assert names[0] == "TypeScript"
+    for n in ["Next.js", "React", "Claude API", "Radix UI", "Vitest"]:
+        assert n in names
+    assert names.index("Claude API") < names.index("Next.js") < names.index("Vitest")  # ai before frontend before testing
+
+
+def test_python_manifests():
+    pyproject = '[project]\nname="x"\ndependencies=["fastapi>=0.1", "anthropic[bedrock]", "torch ; python_version>\'3\'"]\n'
+    eco, deps = deps_from_manifest("pyproject.toml", pyproject)
+    assert eco == "py" and deps == ["fastapi", "anthropic", "torch"]
+    eco, deps = deps_from_manifest("requirements.txt", "# c\nlangchain-core==1\n-e .\nrich\n")
+    assert deps == ["langchain-core", "rich"]
+    names = [t.name for t in detect_stack({"requirements.txt": "langchain-core\nrich\n"})]
+    assert names == ["LangChain", "Rich (terminal UI)"]
+
+
+def test_go_and_cargo():
+    gomod = "module x\n\ngo 1.22\n\nrequire (\n\tgithub.com/spf13/cobra v1.8.0\n\tgorm.io/gorm v1.25.0\n)\n"
+    assert [t.name for t in detect_stack({"go.mod": gomod})] == ["GORM", "Cobra (CLI)"]
+    cargo = '[package]\nname="x"\n[dependencies]\ntokio = { version = "1" }\nclap = "4"\n'
+    assert {t.name for t in detect_stack({"Cargo.toml": cargo})} == {"Tokio", "clap (CLI)"}
+
+
+def test_bad_manifest_is_ignored():
+    assert detect_stack({"package.json": "{not json", "pyproject.toml": "[[["}) == []
+
+
+def test_classify_prefers_description():
+    assert classify("A library of Agent Skills for the Stitch MCP server", "", [], []) == "agent-skill"
+    assert classify("Open source personal agent with its own computer", "", [], []) == "ai-agent"
+    assert classify("Awesome curated list of system design resources", "", [], []) == "learning"
+    # README disclaimers mentioning security shouldn't beat the description
+    assert classify("Claude Code skills for traders", "security " * 10, [], []) == "agent-skill"
+    assert classify("", "", [], []) == "devtool"
+
+
+def test_readme_helpers():
+    md = ("# Tool\n\n![logo](x.png)\n\nEnglish | Français | Deutsch | Español | Português | 日本語 | 한국어 | Русский | Tiếng Việt\n\n"
+          "This tool helps you turn trending repositories into learning guides that "
+          "you can actually follow on weekends.\n\n## Features\n\n- **Fast** parsing of pages\n- Bilingual output in zh and en\n"
+          "- x\n\n## Install\n\n- pip install\n")
+    assert readme_excerpt(md).startswith("This tool helps")
+    assert readme_features(md) == ["Fast parsing of pages", "Bilingual output in zh and en"]
+
+
+def test_rule_guide_is_bilingual_and_complete():
+    item = RawItem(source="github_trending", owner="a", name="b", url="https://github.com/a/b",
+                   description="Agent skills for video editing", language="Python", stars=1200, stars_period=300)
+    stack = detect_stack({"requirements.txt": "anthropic\n"}, "Python")
+    g = RuleBasedAnalyzer().analyze(item, Enriched(), stack, "agent-skill")
+    assert g.analyzer == "rules" and 1 <= g.difficulty <= 5
+    for field in ["hours", "one_liner", "why_it_matters", "how_it_works", "learn", "build_plan",
+                  "starter_stack", "resume_line", "twist_ideas"]:
+        b = getattr(g, field)
+        assert b.zh and b.en, field
+    assert len(g.build_plan.zh) == len(g.build_plan.en) == 4
+    assert "300" in g.why_it_matters.zh and "a/b" in g.resume_line.en
+    assert any("Claude API" in x for x in g.learn.en)

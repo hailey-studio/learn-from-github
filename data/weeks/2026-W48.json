@@ -1,0 +1,2217 @@
+{
+  "week": "2026-W48",
+  "since": "weekly",
+  "sources": [
+    "github_trending"
+  ],
+  "generated_at": "2026-11-29T06:53:57+00:00",
+  "summary": {
+    "categories": {
+      "agent-skill": 6,
+      "ai-agent": 4,
+      "devtool": 2,
+      "llm-app": 1,
+      "desktop-mobile": 1,
+      "web-app": 1
+    },
+    "languages": {
+      "TypeScript": 8,
+      "Python": 3,
+      "Go": 1,
+      "Objective-C": 1,
+      "Ruby": 1,
+      "Shell": 1
+    },
+    "techs": [
+      [
+        "Playwright",
+        3
+      ],
+      [
+        "React",
+        3
+      ],
+      [
+        "Vitest",
+        3
+      ],
+      [
+        "Tailwind CSS",
+        2
+      ],
+      [
+        "Zod",
+        2
+      ],
+      [
+        "Vite",
+        2
+      ],
+      [
+        "Claude Agent SDK",
+        1
+      ],
+      [
+        "Bun",
+        1
+      ],
+      [
+        "MCP",
+        1
+      ],
+      [
+        "Radix UI",
+        1
+      ],
+      [
+        "Fastify",
+        1
+      ],
+      [
+        "PostgreSQL",
+        1
+      ]
+    ],
+    "total_new_stars": 27295
+  },
+  "repos": [
+    {
+      "id": "backnotprop/plannotator",
+      "owner": "backnotprop",
+      "name": "plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "source": "github_trending",
+      "rank": 1,
+      "description": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.",
+      "language": "TypeScript",
+      "stars": 15594,
+      "forks": 1487,
+      "stars_period": 1487,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Claude Agent SDK",
+          "kind": "ai",
+          "evidence": "package.json: @anthropic-ai/claude-agent-sdk"
+        },
+        {
+          "name": "Bun",
+          "kind": "tooling",
+          "evidence": "package.json: bun-types"
+        },
+        {
+          "name": "Playwright",
+          "kind": "testing",
+          "evidence": "package.json: @playwright/test"
+        }
+      ],
+      "readme_excerpt": "Everything you need to annotate and stay in the loop with your agents Inbox Surface • Artifacts • Code Review Annotate plans, specs, markdown, HTML, and other interactive artifacts. Review diffs and PRs. Send feedback to your agent.",
+      "guide": {
+        "category": "ai-agent",
+        "difficulty": 4,
+        "hours": {
+          "zh": "1 个月左右（只做核心功能）",
+          "en": "About a month (core features only)"
+        },
+        "one_liner": {
+          "zh": "AI Agent · The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.",
+          "en": "AI agent · The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,487 颗星（总共 15,594）。Agent 是现在 AI 圈最热的方向：让模型自己调用工具、多步完成任务。看懂一个真实的 agent 项目，比读十篇博客都有用。",
+          "en": "1,487 new stars in this window (15,594 total). Agents are the hottest corner of AI right now: models that call tools and finish multi-step tasks. Reading a real one beats ten blog posts."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个循环：模型思考 → 调用工具 → 读结果 → 再思考，直到任务完成",
+            "工具（tools）用 JSON schema 描述，模型按 schema 生成调用参数",
+            "上下文管理：长任务要压缩历史、记住关键状态",
+            "权限和安全：哪些操作要用户确认，哪些可以自动执行"
+          ],
+          "en": [
+            "A loop: the model thinks → calls a tool → reads the result → repeats until done",
+            "Tools are described with JSON schemas; the model fills in the arguments",
+            "Context management: long tasks need history compression and saved state",
+            "Permissions: which actions need user approval and which run automatically"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用了 Claude Agent SDK，可以学 agent 循环和工具权限是怎么配置的",
+            "用 Playwright 控制浏览器，可以学自动化和端到端测试",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 backnotprop/plannotator 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses the Claude Agent SDK — learn how the agent loop and tool permissions are configured",
+            "Drives a browser with Playwright — learn automation and E2E testing",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of backnotprop/plannotator: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "只做一个工具的 agent",
+              "detail": "用 Claude API 的 tool use 写一个最小循环，只接一个工具（比如读文件或搜网页）"
+            },
+            {
+              "title": "加 2–3 个工具",
+              "detail": "让它能组合工具完成一件具体的事，比如「读我的笔记，整理成待办」"
+            },
+            {
+              "title": "加界面",
+              "detail": "命令行或一个简单网页，能看到每一步它在想什么、调了什么工具"
+            },
+            {
+              "title": "加护栏",
+              "detail": "危险操作前让用户确认，记录每一步日志，方便演示和面试时讲"
+            }
+          ],
+          "en": [
+            {
+              "title": "A one-tool agent",
+              "detail": "Write a minimal loop with Claude API tool use and a single tool (read files or search the web)"
+            },
+            {
+              "title": "Add 2–3 tools",
+              "detail": "Let it chain tools for one concrete job, e.g. 'read my notes and turn them into todos'"
+            },
+            {
+              "title": "Add a UI",
+              "detail": "A CLI or simple web page that shows each step: what it thought and which tool it called"
+            },
+            {
+              "title": "Add guardrails",
+              "detail": "Ask before risky actions and log every step — great for demos and interviews"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js（可选）"
+          ],
+          "en": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 backnotprop/plannotator 启发，独立设计并实现了一个AI Agent（Claude Agent SDK, Bun, Playwright）：The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate,…",
+          "en": "Designed and built a solo ai agent inspired by backnotprop/plannotator using Claude Agent SDK, Bun, Playwright: The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate,…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只为一个很窄的场景做 agent（比如帮留学生改 cover letter），比做通用 agent 更容易做好",
+            "把 agent 的每一步做成可视化时间线",
+            "做成 MCP server，让 Claude Code 也能调用"
+          ],
+          "en": [
+            "Target one narrow job (e.g. tailoring cover letters) — easier to make great than a general agent",
+            "Visualize each agent step as a timeline",
+            "Ship it as an MCP server so Claude Code can call it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "google-labs-code/stitch-skills",
+      "owner": "google-labs-code",
+      "name": "stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "source": "github_trending",
+      "rank": 2,
+      "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "language": "TypeScript",
+      "stars": 13981,
+      "forks": 1711,
+      "stars_period": 2587,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "A collection of agent skills and plugins for Google Stitch, following the Agent Skills open standard. Compatible with coding agents such as Codex, Antigravity, Gemini CLI, Claude Code, Cursor, and OpenCode (manual install).",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Agent Skill / MCP · A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+          "en": "Agent skill / MCP · A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 2,587 颗星（总共 13,981）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "2,587 new stars in this window (13,981 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 google-labs-code/stitch-skills 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of google-labs-code/stitch-skills: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 google-labs-code/stitch-skills 启发，独立设计并实现了一个Agent Skill / MCP（TypeScript）：A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows…",
+          "en": "Designed and built a solo agent skill / mcp inspired by google-labs-code/stitch-skills using TypeScript: A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "GoogleChrome/modern-web-guidance-src",
+      "owner": "GoogleChrome",
+      "name": "modern-web-guidance-src",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+      "source": "github_trending",
+      "rank": 3,
+      "description": "Keep your coding agent up to date with the latest web best practices",
+      "language": "TypeScript",
+      "stars": 11653,
+      "forks": 853,
+      "stars_period": 1866,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Playwright",
+          "kind": "testing",
+          "evidence": "package.json: @playwright/test"
+        }
+      ],
+      "readme_excerpt": "This repo is the source repository for GoogleChrome/modern-web-guidance and includes the code and documentation for authoring, calibrating, and evaluating its contents.",
+      "guide": {
+        "category": "ai-agent",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "AI Agent · Keep your coding agent up to date with the latest web best practices",
+          "en": "AI agent · Keep your coding agent up to date with the latest web best practices"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,866 颗星（总共 11,653）。Agent 是现在 AI 圈最热的方向：让模型自己调用工具、多步完成任务。看懂一个真实的 agent 项目，比读十篇博客都有用。",
+          "en": "1,866 new stars in this window (11,653 total). Agents are the hottest corner of AI right now: models that call tools and finish multi-step tasks. Reading a real one beats ten blog posts."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：Modern Browser APIs: Helping models correctly structure APIs they frequently misuse.",
+            "README 里的功能：Performance & Accessibility: Preferring platform-level APIs that can be optimized by the browser and include built-in accessibility affordances.",
+            "README 里的功能：Responsible Fallbacks: Guiding models to use sensible, lightweight fallbacks instead of heavy polyfills or legacy libraries.",
+            "一个循环：模型思考 → 调用工具 → 读结果 → 再思考，直到任务完成",
+            "工具（tools）用 JSON schema 描述，模型按 schema 生成调用参数"
+          ],
+          "en": [
+            "From the README: Modern Browser APIs: Helping models correctly structure APIs they frequently misuse.",
+            "From the README: Performance & Accessibility: Preferring platform-level APIs that can be optimized by the browser and include built-in accessibility affordances.",
+            "From the README: Responsible Fallbacks: Guiding models to use sensible, lightweight fallbacks instead of heavy polyfills or legacy libraries.",
+            "A loop: the model thinks → calls a tool → reads the result → repeats until done",
+            "Tools are described with JSON schemas; the model fills in the arguments"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Playwright 控制浏览器，可以学自动化和端到端测试",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 GoogleChrome/modern-web-guidance-src 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Drives a browser with Playwright — learn automation and E2E testing",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of GoogleChrome/modern-web-guidance-src: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "只做一个工具的 agent",
+              "detail": "用 Claude API 的 tool use 写一个最小循环，只接一个工具（比如读文件或搜网页）"
+            },
+            {
+              "title": "加 2–3 个工具",
+              "detail": "让它能组合工具完成一件具体的事，比如「读我的笔记，整理成待办」"
+            },
+            {
+              "title": "加界面",
+              "detail": "命令行或一个简单网页，能看到每一步它在想什么、调了什么工具"
+            },
+            {
+              "title": "加护栏",
+              "detail": "危险操作前让用户确认，记录每一步日志，方便演示和面试时讲"
+            }
+          ],
+          "en": [
+            {
+              "title": "A one-tool agent",
+              "detail": "Write a minimal loop with Claude API tool use and a single tool (read files or search the web)"
+            },
+            {
+              "title": "Add 2–3 tools",
+              "detail": "Let it chain tools for one concrete job, e.g. 'read my notes and turn them into todos'"
+            },
+            {
+              "title": "Add a UI",
+              "detail": "A CLI or simple web page that shows each step: what it thought and which tool it called"
+            },
+            {
+              "title": "Add guardrails",
+              "detail": "Ask before risky actions and log every step — great for demos and interviews"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js（可选）"
+          ],
+          "en": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 GoogleChrome/modern-web-guidance-src 启发，独立设计并实现了一个AI Agent（Playwright）：Keep your coding agent up to date with the latest web best practices",
+          "en": "Designed and built a solo ai agent inspired by GoogleChrome/modern-web-guidance-src using Playwright: Keep your coding agent up to date with the latest web best practices"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只为一个很窄的场景做 agent（比如帮留学生改 cover letter），比做通用 agent 更容易做好",
+            "把 agent 的每一步做成可视化时间线",
+            "做成 MCP server，让 Claude Code 也能调用"
+          ],
+          "en": [
+            "Target one narrow job (e.g. tailoring cover letters) — easier to make great than a general agent",
+            "Visualize each agent step as a timeline",
+            "Ship it as an MCP server so Claude Code can call it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "n8n-io/nod",
+      "owner": "n8n-io",
+      "name": "nod",
+      "url": "https://github.com/n8n-io/nod",
+      "source": "github_trending",
+      "rank": 4,
+      "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
+      "language": "TypeScript",
+      "stars": 4970,
+      "forks": 736,
+      "stars_period": 1695,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "MCP",
+          "kind": "ai",
+          "evidence": "package.json: @modelcontextprotocol/sdk"
+        },
+        {
+          "name": "React",
+          "kind": "frontend",
+          "evidence": "package.json: react"
+        },
+        {
+          "name": "Radix UI",
+          "kind": "frontend",
+          "evidence": "package.json: @radix-ui/react-dialog"
+        },
+        {
+          "name": "Tailwind CSS",
+          "kind": "frontend",
+          "evidence": "package.json: tailwindcss"
+        },
+        {
+          "name": "Fastify",
+          "kind": "backend",
+          "evidence": "package.json: fastify"
+        },
+        {
+          "name": "PostgreSQL",
+          "kind": "data",
+          "evidence": "package.json: pg"
+        },
+        {
+          "name": "Docker Compose",
+          "kind": "infra",
+          "evidence": "compose.yaml"
+        },
+        {
+          "name": "Zod",
+          "kind": "tooling",
+          "evidence": "package.json: zod"
+        },
+        {
+          "name": "Vite",
+          "kind": "tooling",
+          "evidence": "package.json: vite"
+        },
+        {
+          "name": "Vitest",
+          "kind": "testing",
+          "evidence": "package.json: vitest"
+        }
+      ],
+      "readme_excerpt": "It chases invoices, preps your calls and cancels trials, on real websites. It runs on your machine with the model you choose, and asks before it acts for you.",
+      "guide": {
+        "category": "ai-agent",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "AI Agent · Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
+          "en": "AI agent · Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,695 颗星（总共 4,970）。Agent 是现在 AI 圈最热的方向：让模型自己调用工具、多步完成任务。看懂一个真实的 agent 项目，比读十篇博客都有用。",
+          "en": "1,695 new stars in this window (4,970 total). Agents are the hottest corner of AI right now: models that call tools and finish multi-step tasks. Reading a real one beats ten blog posts."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个循环：模型思考 → 调用工具 → 读结果 → 再思考，直到任务完成",
+            "工具（tools）用 JSON schema 描述，模型按 schema 生成调用参数",
+            "上下文管理：长任务要压缩历史、记住关键状态",
+            "权限和安全：哪些操作要用户确认，哪些可以自动执行"
+          ],
+          "en": [
+            "A loop: the model thinks → calls a tool → reads the result → repeats until done",
+            "Tools are described with JSON schemas; the model fills in the arguments",
+            "Context management: long tasks need history compression and saved state",
+            "Permissions: which actions need user approval and which run automatically"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
+            "看组件怎么拆分、状态放在哪里",
+            "界面用 Tailwind 写，可以直接抄它的样式组合",
+            "数据存在 PostgreSQL，看表结构怎么设计",
+            "用 Zod 校验数据，前后端共享类型",
+            "看 n8n-io/nod 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses MCP: see how it exposes capabilities to AI clients",
+            "Notice how components are split and where state lives",
+            "UI uses Tailwind — you can borrow its class combos directly",
+            "Data in PostgreSQL — study the table design",
+            "Validates data with Zod and shares types across the stack",
+            "Read the earliest commits of n8n-io/nod: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "只做一个工具的 agent",
+              "detail": "用 Claude API 的 tool use 写一个最小循环，只接一个工具（比如读文件或搜网页）"
+            },
+            {
+              "title": "加 2–3 个工具",
+              "detail": "让它能组合工具完成一件具体的事，比如「读我的笔记，整理成待办」"
+            },
+            {
+              "title": "加界面",
+              "detail": "命令行或一个简单网页，能看到每一步它在想什么、调了什么工具"
+            },
+            {
+              "title": "加护栏",
+              "detail": "危险操作前让用户确认，记录每一步日志，方便演示和面试时讲"
+            }
+          ],
+          "en": [
+            {
+              "title": "A one-tool agent",
+              "detail": "Write a minimal loop with Claude API tool use and a single tool (read files or search the web)"
+            },
+            {
+              "title": "Add 2–3 tools",
+              "detail": "Let it chain tools for one concrete job, e.g. 'read my notes and turn them into todos'"
+            },
+            {
+              "title": "Add a UI",
+              "detail": "A CLI or simple web page that shows each step: what it thought and which tool it called"
+            },
+            {
+              "title": "Add guardrails",
+              "detail": "Ask before risky actions and log every step — great for demos and interviews"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js（可选）"
+          ],
+          "en": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 n8n-io/nod 启发，独立设计并实现了一个AI Agent（MCP, React, Radix UI）：Open source personal agent with its own computer. It chases invoices, preps your calls…",
+          "en": "Designed and built a solo ai agent inspired by n8n-io/nod using MCP, React, Radix UI: Open source personal agent with its own computer. It chases invoices, preps your calls…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只为一个很窄的场景做 agent（比如帮留学生改 cover letter），比做通用 agent 更容易做好",
+            "把 agent 的每一步做成可视化时间线",
+            "做成 MCP server，让 Claude Code 也能调用"
+          ],
+          "en": [
+            "Target one narrow job (e.g. tailoring cover letters) — easier to make great than a general agent",
+            "Visualize each agent step as a timeline",
+            "Ship it as an MCP server so Claude Code can call it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "alibaba/open-code-review",
+      "owner": "alibaba",
+      "name": "open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "source": "github_trending",
+      "rank": 5,
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "language": "Go",
+      "stars": 57113,
+      "forks": 4727,
+      "stars_period": 2117,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Go",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "gRPC",
+          "kind": "backend",
+          "evidence": "go.mod: google.golang.org/grpc"
+        },
+        {
+          "name": "Cobra (CLI)",
+          "kind": "tooling",
+          "evidence": "go.mod: github.com/spf13/cobra"
+        }
+      ],
+      "readme_excerpt": "Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects. After thorough validation at massive scale, we incubated it into an open source project for the community. Simply configure a model endpoint to get started.",
+      "guide": {
+        "category": "llm-app",
+        "difficulty": 4,
+        "hours": {
+          "zh": "1 个月左右（只做核心功能）",
+          "en": "About a month (core features only)"
+        },
+        "one_liner": {
+          "zh": "LLM 应用 · Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+          "en": "LLM app · Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 2,117 颗星（总共 57,113）。LLM 应用是最容易做出成果、也最容易写进简历的方向：前端 + 后端 + 模型调用，一个人就能跑通。",
+          "en": "2,117 new stars in this window (57,113 total). LLM apps are the fastest path to something demo-able and resume-worthy: frontend + backend + model calls, doable solo."
+        },
+        "how_it_works": {
+          "zh": [
+            "前端收集输入，后端组装 prompt 再调用模型 API",
+            "如果是 RAG：先把文档切块、做 embedding 存进向量库，提问时检索相关片段塞进 prompt",
+            "流式输出（streaming）让回答一个字一个字出来",
+            "保存对话历史和用户数据"
+          ],
+          "en": [
+            "The frontend collects input; the backend builds a prompt and calls the model API",
+            "For RAG: chunk documents, embed them into a vector store, retrieve relevant chunks at question time",
+            "Streaming makes answers appear token by token",
+            "Conversation history and user data are persisted"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Go 写，看它的并发（goroutine）和项目结构",
+            "看 alibaba/open-code-review 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Go — study goroutines and project layout",
+            "Read the earliest commits of alibaba/open-code-review: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "跑通一次模型调用",
+              "detail": "写一个最小后端接口，收到问题 → 调 API → 返回答案"
+            },
+            {
+              "title": "做核心体验",
+              "detail": "做一个界面，支持流式输出；先只服务一种用户、一种场景"
+            },
+            {
+              "title": "加数据",
+              "detail": "如果需要知识库：上传文件 → 切块 → embedding → 检索"
+            },
+            {
+              "title": "打磨和上线",
+              "detail": "加登录或本地存储，部署到 Vercel，录一个 30 秒 demo"
+            }
+          ],
+          "en": [
+            {
+              "title": "One model call end-to-end",
+              "detail": "A minimal backend endpoint: question in → API call → answer out"
+            },
+            {
+              "title": "Core experience",
+              "detail": "A UI with streaming; serve one user type and one scenario first"
+            },
+            {
+              "title": "Add data",
+              "detail": "If it needs knowledge: upload → chunk → embed → retrieve"
+            },
+            {
+              "title": "Polish and ship",
+              "detail": "Add auth or local storage, deploy to Vercel, record a 30-second demo"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Go（和原项目一样）",
+            "Next.js",
+            "Claude API",
+            "Vercel AI SDK",
+            "Supabase / SQLite"
+          ],
+          "en": [
+            "Go (same as the original)",
+            "Next.js",
+            "Claude API",
+            "Vercel AI SDK",
+            "Supabase / SQLite"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 alibaba/open-code-review 启发，独立设计并实现了一个LLM 应用（Go, gRPC, Cobra (CLI)）：Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code…",
+          "en": "Designed and built a solo llm app inspired by alibaba/open-code-review using Go, gRPC, Cobra (CLI): Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "换一个它没覆盖的用户群（比如中文用户、学生、某个专业）",
+            "加一个「引用来源」功能，回答里每句话都能点回原文",
+            "做成浏览器插件，在用户已经在的地方出现"
+          ],
+          "en": [
+            "Serve an audience it ignores (Chinese speakers, students, one profession)",
+            "Add citations so every sentence links back to its source",
+            "Ship as a browser extension, where users already are"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "mvanhorn/last30days-skill",
+      "owner": "mvanhorn",
+      "name": "last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "source": "github_trending",
+      "rank": 6,
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "language": "Python",
+      "stars": 76980,
+      "forks": 6888,
+      "stars_period": 5043,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "This README tracks the current v4 pipeline. The runtime skill spec lives in skills/last30days/SKILL.md, which is the source of truth for the latest command and setup behavior.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Agent Skill / MCP · AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+          "en": "Agent skill / MCP · AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 5,043 颗星（总共 76,980）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "5,043 new stars in this window (76,980 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Python 写，上手门槛最低",
+            "看 mvanhorn/last30days-skill 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of mvanhorn/last30days-skill: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 mvanhorn/last30days-skill 启发，独立设计并实现了一个Agent Skill / MCP（Python）：AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and…",
+          "en": "Designed and built a solo agent skill / mcp inspired by mvanhorn/last30days-skill using Python: AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "ChromeDevTools/chrome-devtools-mcp",
+      "owner": "ChromeDevTools",
+      "name": "chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "source": "github_trending",
+      "rank": 7,
+      "description": "Chrome DevTools for coding agents",
+      "language": "TypeScript",
+      "stars": 59749,
+      "forks": 4846,
+      "stars_period": 1105,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Gemini API",
+          "kind": "ai",
+          "evidence": "package.json: @google/genai"
+        },
+        {
+          "name": "Puppeteer",
+          "kind": "tooling",
+          "evidence": "package.json: puppeteer"
+        },
+        {
+          "name": "yargs (CLI)",
+          "kind": "tooling",
+          "evidence": "package.json: yargs"
+        },
+        {
+          "name": "Zod",
+          "kind": "tooling",
+          "evidence": "package.json: zod"
+        }
+      ],
+      "readme_excerpt": "Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot) control and inspect a live Chrome browser. It is available as a Model-Context-Protocol (MCP) server and as a [CLI][cli]. Both give your AI coding assistant access to the full power of Chrome DevTools for reliable automation, in-depth debugging, and performance analysis.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 2,
+        "hours": {
+          "zh": "1–2 个周末",
+          "en": "1–2 weekends"
+        },
+        "one_liner": {
+          "zh": "Agent Skill / MCP · Chrome DevTools for coding agents",
+          "en": "Agent skill / MCP · Chrome DevTools for coding agents"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,105 颗星（总共 59,749）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "1,105 new stars in this window (59,749 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：Get performance insights: Uses Chrome",
+            "README 里的功能：Advanced browser debugging: Analyze network requests, take screenshots and",
+            "README 里的功能：Reliable automation. Uses",
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）"
+          ],
+          "en": [
+            "From the README: Get performance insights: Uses Chrome",
+            "From the README: Advanced browser debugging: Analyze network requests, take screenshots and",
+            "From the README: Reliable automation. Uses",
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Zod 校验数据，前后端共享类型",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 ChromeDevTools/chrome-devtools-mcp 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Validates data with Zod and shares types across the stack",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of ChromeDevTools/chrome-devtools-mcp: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 ChromeDevTools/chrome-devtools-mcp 启发，独立设计并实现了一个Agent Skill / MCP（Gemini API, Puppeteer, yargs (CLI)）：Chrome DevTools for coding agents",
+          "en": "Designed and built a solo agent skill / mcp inspired by ChromeDevTools/chrome-devtools-mcp using Gemini API, Puppeteer, yargs (CLI): Chrome DevTools for coding agents"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "tradermonty/claude-trading-skills",
+      "owner": "tradermonty",
+      "name": "claude-trading-skills",
+      "url": "https://github.com/tradermonty/claude-trading-skills",
+      "source": "github_trending",
+      "rank": 8,
+      "description": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.",
+      "language": "Python",
+      "stars": 8873,
+      "forks": 1580,
+      "stars_period": 1279,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "OpenCV",
+          "kind": "ai",
+          "evidence": "pyproject.toml: opencv-python-headless"
+        },
+        {
+          "name": "requests",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: requests"
+        },
+        {
+          "name": "pytest",
+          "kind": "testing",
+          "evidence": "pyproject.toml: pytest"
+        }
+      ],
+      "readme_excerpt": "Claude Trading Skills started as a personal project to use AI to improve my own trading process.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 2,
+        "hours": {
+          "zh": "1–2 个周末",
+          "en": "1–2 weekends"
+        },
+        "one_liner": {
+          "zh": "Agent Skill / MCP · Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.",
+          "en": "Agent skill / MCP · Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,279 颗星（总共 8,873）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "1,279 new stars in this window (8,873 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Python 写，上手门槛最低",
+            "看 tradermonty/claude-trading-skills 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of tradermonty/claude-trading-skills: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 tradermonty/claude-trading-skills 启发，独立设计并实现了一个Agent Skill / MCP（Python, OpenCV, requests）：Claude Code skills for equity investors and traders — market analysis, technical…",
+          "en": "Designed and built a solo agent skill / mcp inspired by tradermonty/claude-trading-skills using Python, OpenCV, requests: Claude Code skills for equity investors and traders — market analysis, technical…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "ag-ui-protocol/ag-ui",
+      "owner": "ag-ui-protocol",
+      "name": "ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "source": "github_trending",
+      "rank": 9,
+      "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+      "language": "TypeScript",
+      "stars": 22097,
+      "forks": 2199,
+      "stars_period": 1105,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "Agents don't fit the request/response model. They stream tokens, call tools mid-response, update shared state, pause for a human, and spawn subagents, and every framework does it differently. AG-UI replaces that custom wiring with one bi-directional event stream: the agent emits typed events, and any client can render them, no matter which framework built the agent. The same agent can power a web app, a mobile app, a terminal, or Slack.",
+      "guide": {
+        "category": "ai-agent",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "AI Agent · AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+          "en": "AI agent · AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,105 颗星（总共 22,097）。Agent 是现在 AI 圈最热的方向：让模型自己调用工具、多步完成任务。看懂一个真实的 agent 项目，比读十篇博客都有用。",
+          "en": "1,105 new stars in this window (22,097 total). Agents are the hottest corner of AI right now: models that call tools and finish multi-step tasks. Reading a real one beats ten blog posts."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个循环：模型思考 → 调用工具 → 读结果 → 再思考，直到任务完成",
+            "工具（tools）用 JSON schema 描述，模型按 schema 生成调用参数",
+            "上下文管理：长任务要压缩历史、记住关键状态",
+            "权限和安全：哪些操作要用户确认，哪些可以自动执行"
+          ],
+          "en": [
+            "A loop: the model thinks → calls a tool → reads the result → repeats until done",
+            "Tools are described with JSON schemas; the model fills in the arguments",
+            "Context management: long tasks need history compression and saved state",
+            "Permissions: which actions need user approval and which run automatically"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 ag-ui-protocol/ag-ui 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of ag-ui-protocol/ag-ui: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "只做一个工具的 agent",
+              "detail": "用 Claude API 的 tool use 写一个最小循环，只接一个工具（比如读文件或搜网页）"
+            },
+            {
+              "title": "加 2–3 个工具",
+              "detail": "让它能组合工具完成一件具体的事，比如「读我的笔记，整理成待办」"
+            },
+            {
+              "title": "加界面",
+              "detail": "命令行或一个简单网页，能看到每一步它在想什么、调了什么工具"
+            },
+            {
+              "title": "加护栏",
+              "detail": "危险操作前让用户确认，记录每一步日志，方便演示和面试时讲"
+            }
+          ],
+          "en": [
+            {
+              "title": "A one-tool agent",
+              "detail": "Write a minimal loop with Claude API tool use and a single tool (read files or search the web)"
+            },
+            {
+              "title": "Add 2–3 tools",
+              "detail": "Let it chain tools for one concrete job, e.g. 'read my notes and turn them into todos'"
+            },
+            {
+              "title": "Add a UI",
+              "detail": "A CLI or simple web page that shows each step: what it thought and which tool it called"
+            },
+            {
+              "title": "Add guardrails",
+              "detail": "Ask before risky actions and log every step — great for demos and interviews"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js（可选）"
+          ],
+          "en": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 ag-ui-protocol/ag-ui 启发，独立设计并实现了一个AI Agent（TypeScript）：AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications",
+          "en": "Designed and built a solo ai agent inspired by ag-ui-protocol/ag-ui using TypeScript: AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只为一个很窄的场景做 agent（比如帮留学生改 cover letter），比做通用 agent 更容易做好",
+            "把 agent 的每一步做成可视化时间线",
+            "做成 MCP server，让 Claude Code 也能调用"
+          ],
+          "en": [
+            "Target one narrow job (e.g. tailoring cover letters) — easier to make great than a general agent",
+            "Visualize each agent step as a timeline",
+            "Ship it as an MCP server so Claude Code can call it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "meta/astryx",
+      "owner": "meta",
+      "name": "astryx",
+      "url": "https://github.com/meta/astryx",
+      "source": "github_trending",
+      "rank": 10,
+      "description": "An open source design system that's fully customizable and agent ready",
+      "language": "TypeScript",
+      "stars": 33739,
+      "forks": 2634,
+      "stars_period": 2042,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "React",
+          "kind": "frontend",
+          "evidence": "package.json: react"
+        },
+        {
+          "name": "Vite",
+          "kind": "tooling",
+          "evidence": "package.json: vite"
+        },
+        {
+          "name": "Playwright",
+          "kind": "testing",
+          "evidence": "package.json: @playwright/test"
+        },
+        {
+          "name": "Vitest",
+          "kind": "testing",
+          "evidence": "package.json: vitest"
+        }
+      ],
+      "readme_excerpt": "An open source design system that's fully customizable and built for how we build now: by people and the agents working alongside them.",
+      "guide": {
+        "category": "devtool",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "开发者工具 · An open source design system that's fully customizable and agent ready",
+          "en": "Developer tool · An open source design system that's fully customizable and agent ready"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 2,042 颗星（总共 33,739）。开发者工具解决的是程序员自己的痛点，面试官一看就懂它的价值，也很适合讲「我为什么做这个」。",
+          "en": "2,042 new stars in this window (33,739 total). Developer tools solve developers' own pain — interviewers instantly get the value, and it's a great 'why I built this' story."
+        },
+        "how_it_works": {
+          "zh": [
+            "核心是一个库或引擎，对外暴露简单的 API 或配置",
+            "通过插件 / 配置文件扩展功能",
+            "大量测试保证稳定，文档和例子决定有没有人用"
+          ],
+          "en": [
+            "A core library or engine exposing a simple API or config",
+            "Extensible via plugins or config files",
+            "Heavy testing for stability; docs and examples decide adoption"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "看组件怎么拆分、状态放在哪里",
+            "用 Playwright 控制浏览器，可以学自动化和端到端测试",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 meta/astryx 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Notice how components are split and where state lives",
+            "Drives a browser with Playwright — learn automation and E2E testing",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of meta/astryx: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "找到最小痛点",
+              "detail": "从它的功能里挑一个你自己真的会用的，只做这一个"
+            },
+            {
+              "title": "写核心逻辑 + 测试",
+              "detail": "先写测试再写实现，保证核心行为正确"
+            },
+            {
+              "title": "做好上手体验",
+              "detail": "一条命令安装、一个例子跑通，README 写清楚"
+            },
+            {
+              "title": "发布",
+              "detail": "发到 npm / PyPI，写一篇「我为什么做这个」"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick the smallest pain",
+              "detail": "Choose one feature you'd actually use and build only that"
+            },
+            {
+              "title": "Core logic + tests",
+              "detail": "Write tests first so the core behavior is solid"
+            },
+            {
+              "title": "Great onboarding",
+              "detail": "One-command install, one working example, a clear README"
+            },
+            {
+              "title": "Publish",
+              "detail": "Release to npm / PyPI and write a 'why I built this' post"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "TypeScript / Python",
+            "Vitest / pytest",
+            "GitHub Actions"
+          ],
+          "en": [
+            "TypeScript / Python",
+            "Vitest / pytest",
+            "GitHub Actions"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 meta/astryx 启发，独立设计并实现了一个开发者工具（React, Vite, Playwright）：An open source design system that's fully customizable and agent ready",
+          "en": "Designed and built a solo developer tool inspired by meta/astryx using React, Vite, Playwright: An open source design system that's fully customizable and agent ready"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成 VS Code 插件或 Claude Code skill",
+            "加 AI：让它自动解释报错或给出修复建议",
+            "只服务一种语言或框架，做到最好用"
+          ],
+          "en": [
+            "Ship it as a VS Code extension or a Claude Code skill",
+            "Add AI: explain errors or suggest fixes automatically",
+            "Serve one language or framework and be the best at it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "pookjw/HermesEnabler",
+      "owner": "pookjw",
+      "name": "HermesEnabler",
+      "url": "https://github.com/pookjw/HermesEnabler",
+      "source": "github_trending",
+      "rank": 11,
+      "description": "Enable Hermès Watch Faces on any Apple Watch devices",
+      "language": "Objective-C",
+      "stars": 2612,
+      "forks": 209,
+      "stars_period": 277,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Objective-C",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "On macOS you can install the prebuilt IPA with Sideloadly or build the app directly with Xcode. Either way, the iPhone must be paired with the target Apple Watch, and the Watch must run a supported watchOS version.",
+      "guide": {
+        "category": "desktop-mobile",
+        "difficulty": 2,
+        "hours": {
+          "zh": "1–2 个周末",
+          "en": "1–2 weekends"
+        },
+        "one_liner": {
+          "zh": "桌面 / 移动 App · Enable Hermès Watch Faces on any Apple Watch devices",
+          "en": "Desktop / mobile app · Enable Hermès Watch Faces on any Apple Watch devices"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 277 颗星（总共 2,612）。桌面和移动 App 能直接装到手机电脑上用，demo 效果最好，也能体现对原生开发的理解。",
+          "en": "277 new stars in this window (2,612 total). Desktop and mobile apps are the most tangible demos and show native-platform understanding."
+        },
+        "how_it_works": {
+          "zh": [
+            "界面层：原生（SwiftUI / Kotlin）或跨平台（Tauri / Electron / React Native / Flutter）",
+            "本地存储和系统权限（通知、文件、菜单栏）",
+            "打包、签名和分发"
+          ],
+          "en": [
+            "UI: native (SwiftUI / Kotlin) or cross-platform (Tauri / Electron / React Native / Flutter)",
+            "Local storage and OS permissions (notifications, files, menu bar)",
+            "Packaging, signing and distribution"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "先读 README 和目录结构，找到入口文件（main / index / app）",
+            "看 issues 里最多人讨论的问题，了解它的难点",
+            "看 pookjw/HermesEnabler 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Read the README and folder layout; find the entry file (main / index / app)",
+            "Skim the most-discussed issues to learn where the hard parts are",
+            "Read the earliest commits of pookjw/HermesEnabler: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "一个屏幕",
+              "detail": "只做核心的一个界面，跑在模拟器或本机上"
+            },
+            {
+              "title": "接本地数据",
+              "detail": "数据存本地，重启后还在"
+            },
+            {
+              "title": "一个系统能力",
+              "detail": "选一个原生功能做好：通知、快捷键、菜单栏、小组件"
+            },
+            {
+              "title": "打包分发",
+              "detail": "打出可安装的包，放到 GitHub Releases"
+            }
+          ],
+          "en": [
+            {
+              "title": "One screen",
+              "detail": "Build the single core screen running on a simulator or your machine"
+            },
+            {
+              "title": "Local data",
+              "detail": "Persist data locally so it survives restarts"
+            },
+            {
+              "title": "One OS capability",
+              "detail": "Nail one native feature: notifications, hotkeys, menu bar, widgets"
+            },
+            {
+              "title": "Package it",
+              "detail": "Produce an installable build on GitHub Releases"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Objective-C（和原项目一样）",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ],
+          "en": [
+            "Objective-C (same as the original)",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 pookjw/HermesEnabler 启发，独立设计并实现了一个桌面 / 移动 App（Objective-C）：Enable Hermès Watch Faces on any Apple Watch devices",
+          "en": "Designed and built a solo desktop / mobile app inspired by pookjw/HermesEnabler using Objective-C: Enable Hermès Watch Faces on any Apple Watch devices"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做 macOS 菜单栏版，极简",
+            "加 AI 功能，在本地跑小模型",
+            "做成和手机同步的双端"
+          ],
+          "en": [
+            "A minimal macOS menu-bar version",
+            "Add AI with a small on-device model",
+            "Sync between phone and desktop"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "we-promise/sure",
+      "owner": "we-promise",
+      "name": "sure",
+      "url": "https://github.com/we-promise/sure",
+      "source": "github_trending",
+      "rank": 12,
+      "description": "The personal finance app for everyone (by everyone)",
+      "language": "Ruby",
+      "stars": 18370,
+      "forks": 1613,
+      "stars_period": 1285,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Ruby",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Docker",
+          "kind": "infra",
+          "evidence": "Dockerfile"
+        }
+      ],
+      "readme_excerpt": "The Maybe Finance (archived/abandoned repo) team spent most of 2021–2022 building a full-featured personal finance and wealth management app. It even included an “Ask an Advisor” feature that connected users with a real CFP/CFA — all included with your subscription.",
+      "guide": {
+        "category": "web-app",
+        "difficulty": 2,
+        "hours": {
+          "zh": "1–2 个周末",
+          "en": "1–2 weekends"
+        },
+        "one_liner": {
+          "zh": "Web 应用 · The personal finance app for everyone (by everyone)",
+          "en": "Web app · The personal finance app for everyone (by everyone)"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,285 颗星（总共 18,370）。完整的 Web 应用最能展示全栈能力：前端、后端、数据库、部署都要碰到。",
+          "en": "1,285 new stars in this window (18,370 total). A full web app shows full-stack skill best: frontend, backend, database and deployment all in one."
+        },
+        "how_it_works": {
+          "zh": [
+            "前端页面 + 组件库负责界面和交互",
+            "后端 API 处理业务逻辑和权限",
+            "数据库存用户数据，可能有实时同步",
+            "部署：Docker 自托管或部署到云平台"
+          ],
+          "en": [
+            "Frontend pages + a component library for UI",
+            "Backend API for business logic and auth",
+            "A database for user data, sometimes with realtime sync",
+            "Deployment: self-hosted via Docker or a cloud platform"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "有 Dockerfile，可以学怎么把服务打包",
+            "看 we-promise/sure 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Has a Dockerfile — learn how the service is containerized",
+            "Read the earliest commits of we-promise/sure: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "画出核心页面",
+              "detail": "只做最重要的 1–2 个页面，先用假数据"
+            },
+            {
+              "title": "接上后端和数据库",
+              "detail": "做增删改查和登录"
+            },
+            {
+              "title": "做一个亮点功能",
+              "detail": "挑它最有意思的一个功能认真做，其他都砍掉"
+            },
+            {
+              "title": "上线",
+              "detail": "部署到 Vercel + Supabase，邀请 3 个朋友真用一周"
+            }
+          ],
+          "en": [
+            {
+              "title": "Sketch the core pages",
+              "detail": "Only the 1–2 most important pages, with fake data first"
+            },
+            {
+              "title": "Wire backend + DB",
+              "detail": "CRUD and sign-in"
+            },
+            {
+              "title": "One standout feature",
+              "detail": "Pick its most interesting feature and do it well; cut the rest"
+            },
+            {
+              "title": "Ship",
+              "detail": "Deploy to Vercel + Supabase and get 3 friends to use it for a week"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Ruby（和原项目一样）",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ],
+          "en": [
+            "Ruby (same as the original)",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 we-promise/sure 启发，独立设计并实现了一个Web 应用（Ruby, Docker）：The personal finance app for everyone (by everyone)",
+          "en": "Designed and built a solo web app inspired by we-promise/sure using Ruby, Docker: The personal finance app for everyone (by everyone)"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成「只给自己用」的版本，去掉团队功能，体验更轻",
+            "加一个 AI 功能（自动总结、自动分类）",
+            "做成本地优先（local-first），数据存在用户电脑上"
+          ],
+          "en": [
+            "Make a just-for-me version without team features",
+            "Add one AI feature (auto-summary, auto-tagging)",
+            "Go local-first: data stays on the user's machine"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "obsidianmd/obsidian-skills",
+      "owner": "obsidianmd",
+      "name": "obsidian-skills",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "source": "github_trending",
+      "rank": 13,
+      "description": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+      "language": "Shell",
+      "stars": 54716,
+      "forks": 3893,
+      "stars_period": 1179,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Shell",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "These skills follow the Agent Skills specification, so they work with any agent that supports skills, including Claude Code, Claude, ChatGPT, Antigravity, Cursor, GitHub Copilot, Grok Bot, Hermes Agent, Kiro, Muse, OpenCode, and many more.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Agent Skill / MCP · Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+          "en": "Agent skill / MCP · Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,179 颗星（总共 54,716）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "1,179 new stars in this window (54,716 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "先读 README 和目录结构，找到入口文件（main / index / app）",
+            "看 issues 里最多人讨论的问题，了解它的难点",
+            "看 obsidianmd/obsidian-skills 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Read the README and folder layout; find the entry file (main / index / app)",
+            "Skim the most-discussed issues to learn where the hard parts are",
+            "Read the earliest commits of obsidianmd/obsidian-skills: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Shell（和原项目一样）",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Shell (same as the original)",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 obsidianmd/obsidian-skills 启发，独立设计并实现了一个Agent Skill / MCP（Shell）：Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas",
+          "en": "Designed and built a solo agent skill / mcp inspired by obsidianmd/obsidian-skills using Shell: Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "dream-num/univer",
+      "owner": "dream-num",
+      "name": "univer",
+      "url": "https://github.com/dream-num/univer",
+      "source": "github_trending",
+      "rank": 14,
+      "description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
+      "language": "TypeScript",
+      "stars": 32093,
+      "forks": 2871,
+      "stars_period": 1163,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "React",
+          "kind": "frontend",
+          "evidence": "package.json: react"
+        },
+        {
+          "name": "Tailwind CSS",
+          "kind": "frontend",
+          "evidence": "package.json: tailwindcss"
+        },
+        {
+          "name": "Vitest",
+          "kind": "testing",
+          "evidence": "package.json: vitest"
+        }
+      ],
+      "readme_excerpt": "Start with open-source Sheets and Docs, then connect your own application or agent.",
+      "guide": {
+        "category": "devtool",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "开发者工具 · Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
+          "en": "Developer tool · Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,163 颗星（总共 32,093）。开发者工具解决的是程序员自己的痛点，面试官一看就懂它的价值，也很适合讲「我为什么做这个」。",
+          "en": "1,163 new stars in this window (32,093 total). Developer tools solve developers' own pain — interviewers instantly get the value, and it's a great 'why I built this' story."
+        },
+        "how_it_works": {
+          "zh": [
+            "核心是一个库或引擎，对外暴露简单的 API 或配置",
+            "通过插件 / 配置文件扩展功能",
+            "大量测试保证稳定，文档和例子决定有没有人用"
+          ],
+          "en": [
+            "A core library or engine exposing a simple API or config",
+            "Extensible via plugins or config files",
+            "Heavy testing for stability; docs and examples decide adoption"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "看组件怎么拆分、状态放在哪里",
+            "界面用 Tailwind 写，可以直接抄它的样式组合",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 dream-num/univer 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Notice how components are split and where state lives",
+            "UI uses Tailwind — you can borrow its class combos directly",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of dream-num/univer: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "找到最小痛点",
+              "detail": "从它的功能里挑一个你自己真的会用的，只做这一个"
+            },
+            {
+              "title": "写核心逻辑 + 测试",
+              "detail": "先写测试再写实现，保证核心行为正确"
+            },
+            {
+              "title": "做好上手体验",
+              "detail": "一条命令安装、一个例子跑通，README 写清楚"
+            },
+            {
+              "title": "发布",
+              "detail": "发到 npm / PyPI，写一篇「我为什么做这个」"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick the smallest pain",
+              "detail": "Choose one feature you'd actually use and build only that"
+            },
+            {
+              "title": "Core logic + tests",
+              "detail": "Write tests first so the core behavior is solid"
+            },
+            {
+              "title": "Great onboarding",
+              "detail": "One-command install, one working example, a clear README"
+            },
+            {
+              "title": "Publish",
+              "detail": "Release to npm / PyPI and write a 'why I built this' post"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "TypeScript / Python",
+            "Vitest / pytest",
+            "GitHub Actions"
+          ],
+          "en": [
+            "TypeScript / Python",
+            "Vitest / pytest",
+            "GitHub Actions"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 dream-num/univer 启发，独立设计并实现了一个开发者工具（React, Tailwind CSS, Vitest）：Build your own AI office with Univer Office SDK. Bring editing, calculation,…",
+          "en": "Designed and built a solo developer tool inspired by dream-num/univer using React, Tailwind CSS, Vitest: Build your own AI office with Univer Office SDK. Bring editing, calculation,…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成 VS Code 插件或 Claude Code skill",
+            "加 AI：让它自动解释报错或给出修复建议",
+            "只服务一种语言或框架，做到最好用"
+          ],
+          "en": [
+            "Ship it as a VS Code extension or a Claude Code skill",
+            "Add AI: explain errors or suggest fixes automatically",
+            "Serve one language or framework and be the best at it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    },
+    {
+      "id": "kajisho5/ffmpeg-skill",
+      "owner": "kajisho5",
+      "name": "ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "source": "github_trending",
+      "rank": 15,
+      "description": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+      "language": "Python",
+      "stars": 12389,
+      "forks": 1023,
+      "stars_period": 3065,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "Give your coding agent a video editor. Claude Code, Cursor, Codex or any MCP client edits your footage with local FFmpeg, then checks its own output. No cloud · No API keys · Python standard library What you install and what it touches",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Agent Skill / MCP · Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+          "en": "Agent skill / MCP · Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 3,065 颗星（总共 12,389）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "3,065 new stars in this window (12,389 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：Real files first. Every job starts with probe.py; the agent decides from the measured duration, fps, resolution, colour and audio layout, not from the file name.",
+            "README 里的功能：Structured tools, not shell strings. Each operation is a script with typed arguments. Nothing runs through a shell; no filter graph is accepted from the caller.",
+            "README 里的功能：Verification after execution. The result is probed, checked against the destination's spec and, when the picture changed, looked at as a contact sheet.",
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）"
+          ],
+          "en": [
+            "From the README: Real files first. Every job starts with probe.py; the agent decides from the measured duration, fps, resolution, colour and audio layout, not from the file name.",
+            "From the README: Structured tools, not shell strings. Each operation is a script with typed arguments. Nothing runs through a shell; no filter graph is accepted from the caller.",
+            "From the README: Verification after execution. The result is probed, checked against the destination's spec and, when the picture changed, looked at as a contact sheet.",
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Python 写，上手门槛最低",
+            "看 kajisho5/ffmpeg-skill 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of kajisho5/ffmpeg-skill: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 kajisho5/ffmpeg-skill 启发，独立设计并实现了一个Agent Skill / MCP（Python）：Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract…",
+          "en": "Designed and built a solo agent skill / mcp inspired by kajisho5/ffmpeg-skill using Python: Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { LANGS, isLang, t } from "@/lib/i18n";
+import "../globals.css";
+
+const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const d = t(isLang(lang) ? lang : "zh");
+  return { title: { default: d.brand, template: `%s · ${d.brand}` }, description: d.tagline };
+}
+
+export default async function LangLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const d = t(lang);
+  const other = lang === "zh" ? "en" : "zh";
+
+  return (
+    <html lang={lang === "zh" ? "zh-CN" : "en"}>
+      <body className={`${sans.variable} ${mono.variable} min-h-screen`}>
+        <header className="sticky top-0 z-20 border-b border-line/70 bg-bg/80 backdrop-blur">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+            <Link href={`/${lang}`} className="flex items-center gap-2 font-semibold tracking-tight">
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-sm text-bg">
+                ↗
+              </span>
+              {d.brand}
+            </Link>
+            <nav className="flex items-center gap-1 text-sm">
+              <Link href={`/${lang}`} className="rounded-lg px-3 py-1.5 text-muted hover:bg-surface hover:text-ink">
+                {d.thisWeek}
+              </Link>
+              <Link href={`/${lang}/archive`} className="rounded-lg px-3 py-1.5 text-muted hover:bg-surface hover:text-ink">
+                {d.archive}
+              </Link>
+              <Link
+                href={`/${other}`}
+                className="ml-1 rounded-lg border border-line px-2.5 py-1 text-xs text-muted hover:border-accent hover:text-ink"
+              >
+                {d.langSwitch}
+              </Link>
+            </nav>
+          </div>
+        </header>
+        <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
+        <footer className="mx-auto max-w-6xl px-4 pb-10 text-xs text-faint sm:px-6">{d.footer}</footer>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,176 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import CopyButton from "@/components/CopyButton";
+import { CategoryTag, Difficulty, SectionTitle, Star } from "@/components/ui";
+import { allRepoParams, findRepo } from "@/lib/data";
+import { KIND, LANGS, fmt, t } from "@/lib/i18n";
+import type { Lang, Tech } from "@/lib/types";
+
+type P = { params: Promise<{ lang: string; owner: string; name: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => LANGS.flatMap((lang) => allRepoParams().map((p) => ({ lang, ...p })));
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const { owner, name } = await params;
+  const hit = findRepo(owner, name);
+  return hit ? { title: hit.repo.id, description: hit.repo.description } : {};
+}
+
+function Bullets({ items, marker = "•" }: { items: string[]; marker?: string }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((x, i) => (
+        <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-ink/90">
+          <span className="mt-0.5 shrink-0 text-accent">{marker}</span>
+          <span>{x}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default async function RepoPage({ params }: P) {
+  const { lang: l, owner, name } = await params;
+  const lang = l as Lang;
+  const hit = findRepo(owner, name);
+  if (!hit) notFound();
+  const { repo: r, week } = hit;
+  const g = r.guide;
+  const d = t(lang);
+
+  const byKind = new Map<string, Tech[]>();
+  r.stack.forEach((s) => byKind.set(s.kind, [...(byKind.get(s.kind) ?? []), s]));
+
+  return (
+    <article className="space-y-8">
+      <Link href={`/${lang}/week/${week.week}`} className="text-sm text-muted hover:text-ink">
+        {d.back}
+      </Link>
+
+      <header className="relative">
+        <div className="glow pointer-events-none absolute -inset-x-10 -top-20 h-64" />
+        <div className="relative">
+          <div className="flex flex-wrap items-center gap-3">
+            <CategoryTag k={g.category} lang={lang} />
+            <span className="font-mono text-xs text-faint">
+              #{r.rank} · {d.weekTitle(week.week)}
+            </span>
+          </div>
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            <span className="text-muted">{r.owner} / </span>
+            {r.name}
+          </h1>
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{r.description}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <span className="inline-flex items-center gap-1.5 text-muted">
+              <Star /> {fmt(r.stars)} {d.stars}
+              {r.stars_period > 0 && <span className="text-accent-2">({d.thisPeriod}{fmt(r.stars_period)})</span>}
+            </span>
+            {r.language && <span className="text-muted">{r.language}</span>}
+            <Difficulty value={g.difficulty} label={d.difficulty} />
+            <span className="text-muted">
+              <span className="text-faint">{d.soloTime}</span> {g.hours[lang]}
+            </span>
+            <a
+              href={r.url}
+              target="_blank"
+              rel="noreferrer"
+              className="ml-auto rounded-xl border border-line px-4 py-2 text-sm hover:border-accent"
+            >
+              {d.onGithub} ↗
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+          <section className="card p-6">
+            <SectionTitle>{d.why}</SectionTitle>
+            <p className="text-[15px] leading-relaxed text-ink/90">{g.why_it_matters[lang]}</p>
+          </section>
+
+          <section className="card p-6">
+            <SectionTitle>{d.how}</SectionTitle>
+            <Bullets items={g.how_it_works[lang]} />
+          </section>
+
+          <section className="card p-6">
+            <SectionTitle>{d.learn}</SectionTitle>
+            <Bullets items={g.learn[lang]} marker="→" />
+          </section>
+
+          <section className="card p-6">
+            <SectionTitle>{d.plan}</SectionTitle>
+            <ol className="relative space-y-6 border-l border-line pl-6">
+              {g.build_plan[lang].map((step, i) => (
+                <li key={i} className="relative">
+                  <span className="absolute -left-[37px] grid h-6 w-6 place-items-center rounded-full border border-accent/50 bg-bg font-mono text-xs text-accent">
+                    {i + 1}
+                  </span>
+                  <h3 className="font-medium">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{step.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="card p-6">
+            <SectionTitle>{d.twist}</SectionTitle>
+            <Bullets items={g.twist_ideas[lang]} marker="✦" />
+          </section>
+        </div>
+
+        <aside className="space-y-6">
+          <section className="card p-6">
+            <SectionTitle note={d.stackNote}>{d.stack}</SectionTitle>
+            <div className="space-y-4">
+              {[...byKind.entries()].map(([kind, techs]) => (
+                <div key={kind}>
+                  <h3 className="mb-2 text-xs uppercase tracking-wider text-faint">{KIND[kind]?.[lang] ?? kind}</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {techs.map((s) => (
+                      <span key={s.name} title={s.evidence} className="rounded-md bg-surface-2 px-2 py-1 text-sm ring-1 ring-line">
+                        {s.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="card p-6">
+            <SectionTitle>{d.starter}</SectionTitle>
+            <div className="flex flex-wrap gap-1.5">
+              {g.starter_stack[lang].map((s) => (
+                <span key={s} className="rounded-md bg-accent/10 px-2 py-1 text-sm text-accent ring-1 ring-accent/25">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          <section className="card p-6">
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <h2 className="text-lg font-semibold tracking-tight">{d.resume}</h2>
+              <CopyButton text={g.resume_line[lang]} label={d.copy} done={d.copied} />
+            </div>
+            <p className="rounded-xl bg-bg p-4 text-sm leading-relaxed text-ink/90 ring-1 ring-line">{g.resume_line[lang]}</p>
+          </section>
+
+          {r.readme_excerpt && (
+            <section className="card p-6">
+              <SectionTitle>{d.readme}</SectionTitle>
+              <p className="text-sm leading-relaxed text-muted">{r.readme_excerpt}</p>
+            </section>
+          )}
+
+          {g.analyzer === "rules" && <p className="px-1 text-xs leading-relaxed text-faint">{d.rulesNote}</p>}
+        </aside>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#0a0c11;">
+<div style="display:none;max-height:0;overflow:hidden;">{{ preheader }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0a0c11;">
+<tr><td align="center" style="padding:32px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB',Helvetica,Arial,sans-serif;color:#e7e9f0;">
+
+  <tr><td style="padding:0 8px 24px;">
+    <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7c9cff;font-family:Menlo,monospace;">Learn from GitHub · {{ week }}</div>
+    <h1 style="margin:10px 0 8px;font-size:26px;line-height:1.3;font-weight:600;">{{ t.title }}</h1>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#8a92a6;">{{ t.intro }}</p>
+  </td></tr>
+
+  <tr><td style="padding:0 8px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#11141b;border:1px solid #222838;border-radius:14px;">
+      <tr><td style="padding:18px 20px;">
+        <div style="font-size:13px;color:#5b6377;margin-bottom:8px;">{{ t.trend }}</div>
+        {% for key, n in categories %}
+        <div style="font-size:14px;line-height:1.9;color:#e7e9f0;">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:{{ colors.get(key, '#8a92a6') }};margin-right:8px;"></span>{{ cat_label(key) }} <span style="color:#5b6377;">× {{ n }}</span>
+        </div>
+        {% endfor %}
+      </td></tr>
+    </table>
+  </td></tr>
+
+  {% for r in repos %}
+  <tr><td style="padding:0 8px 14px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#11141b;border:1px solid #222838;border-radius:14px;">
+      <tr><td style="padding:20px;">
+        <div style="font-size:12px;color:{{ colors.get(r.guide.category, '#8a92a6') }};">{{ cat_label(r.guide.category) }} · #{{ r.rank }}</div>
+        <div style="margin:6px 0 6px;font-size:17px;font-weight:600;">
+          <a href="{{ site }}/{{ lang }}/repo/{{ r.owner }}/{{ r.name }}" style="color:#e7e9f0;text-decoration:none;"><span style="color:#8a92a6;">{{ r.owner }} / </span>{{ r.name }}</a>
+        </div>
+        <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#8a92a6;">{{ r.description }}</p>
+        <div style="font-size:13px;line-height:1.6;color:#c9cdd8;margin-bottom:12px;">
+          <strong style="color:#5eead4;font-weight:500;">{{ t.learn }}</strong> {{ r.guide.learn[lang][0] }}
+        </div>
+        <div style="font-size:12px;color:#5b6377;">
+          ★ {{ '{:,}'.format(r.stars) }}{% if r.stars_period %} <span style="color:#5eead4;">(+{{ '{:,}'.format(r.stars_period) }})</span>{% endif %}
+          &nbsp;·&nbsp; {{ t.difficulty }} {{ '●' * r.guide.difficulty }}{{ '○' * (5 - r.guide.difficulty) }}
+          &nbsp;·&nbsp; {{ r.guide.hours[lang].split('（')[0].split(' (')[0] }}
+        </div>
+        <div style="margin-top:14px;">
+          <a href="{{ site }}/{{ lang }}/repo/{{ r.owner }}/{{ r.name }}" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#7c9cff;color:#0a0c11;font-size:13px;font-weight:600;text-decoration:none;">{{ t.cta }} →</a>
+        </div>
+      </td></tr>
+    </table>
+  </td></tr>
+  {% endfor %}
+
+  <tr><td style="padding:12px 8px 0;text-align:center;">
+    <a href="{{ site }}/{{ lang }}" style="color:#7c9cff;font-size:14px;text-decoration:none;">{{ t.all }} →</a>
+  </td></tr>
+  <tr><td style="padding:28px 8px 0;text-align:center;font-size:12px;line-height:1.7;color:#5b6377;">
+    {{ t.footer }}<br>
+    <a href="{{ unsubscribe }}" style="color:#5b6377;">{{ t.unsubscribe }}</a>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

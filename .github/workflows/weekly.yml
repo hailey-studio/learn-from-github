@@ -1,0 +1,52 @@
+name: weekly
+
+# Every Monday 00:30 UTC (08:30 Beijing / Hong Kong): fetch trending → commit data → send the digest.
+# Pushing the new data also triggers a Vercel redeploy of web/.
+on:
+  schedule:
+    - cron: "30 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send the email digest"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: python -m lfg.run --since weekly
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit data
+        working-directory: .
+        run: |
+          git config user.name "lfg-bot"
+          git config user.email "lfg-bot@users.noreply.github.com"
+          git add data/weeks data/index.json
+          git diff --cached --quiet || git commit -m "data: $(date -u +%G-W%V)"
+          git push
+      - name: Send digest
+        if: github.event_name == 'schedule' || inputs.send
+        run: python -m lfg.digest --send
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
+          DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          SITE_URL: ${{ vars.SITE_URL }}
