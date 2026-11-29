@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("", latest, 1),
     entry("/archive", latest, 0.5),
+    entry("/trends", latest, 0.6),
     ...idx.weeks.map((w) => entry(`/week/${w.week}`, new Date(w.generated_at), 0.6)),
     ...allRepoParams().map((p) => entry(`/repo/${p.owner}/${p.name}`, latest, 0.8)),
   ];

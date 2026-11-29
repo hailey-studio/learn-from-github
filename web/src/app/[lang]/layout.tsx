@@ -60,6 +60,9 @@ export default async function LangLayout({
               <Link href={`/${lang}`} className="rounded-lg px-3 py-1.5 text-muted hover:bg-surface hover:text-ink">
                 {d.thisWeek}
               </Link>
+              <Link href={`/${lang}/trends`} className="rounded-lg px-3 py-1.5 text-muted hover:bg-surface hover:text-ink">
+                {d.trends}
+              </Link>
               <Link href={`/${lang}/archive`} className="rounded-lg px-3 py-1.5 text-muted hover:bg-surface hover:text-ink">
                 {d.archive}
               </Link>

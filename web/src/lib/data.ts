@@ -43,3 +43,10 @@ export const allRepoParams = () => {
   }
   return out;
 };
+
+/** Every week we have, newest first. */
+export const getAllWeeks = cache((): Week[] =>
+  getIndex()
+    .weeks.map((w) => getWeek(w.week))
+    .filter((w): w is Week => !!w),
+);
