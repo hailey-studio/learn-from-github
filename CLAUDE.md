@@ -1,27 +1,42 @@
 # Learn from GitHub
 
-每周把 GitHub Trending 上的热门项目变成「学习指南 + 一个人能做的 side project 方案」。
+每周把 GitHub Trending 和 Show HN 上的项目变成「学习指南 + 一个人能做的 side project 方案」。
 三块：**data pipeline**（Python）→ **Dashboard**（Next.js，中英双语）→ **周刊邮件**（Resend）。
 
 ## 目录
 - `pipeline/`：Python 3.12，包名 `lfg`。虚拟环境在 `pipeline/.venv`。
-  - `lfg/sources/`：数据源，可插拔。每个源实现 `Source.fetch() -> list[RawItem]`。现在只有 `github_trending.py`。加新源（Hacker News、arXiv…）就加一个文件，在 `sources/__init__.py` 的 `SOURCES` 里注册。
-  - `lfg/enrich.py`：从 `raw.githubusercontent.com` 拿 README 和依赖文件（package.json、pyproject.toml、Cargo.toml、go.mod…）。**不走 GitHub API**（未登录每小时 60 次，共享 IP 下经常只剩几次）；有 `GITHUB_TOKEN` 时才额外用 API 拿 topics。
-  - `lfg/analyze/`：`stack.py` 从依赖认技术栈，`category.py` 判断项目类型，`guide.py` 生成中英文学习指南。
-  - `lfg/analyze/guide.py` 里的 `Analyzer` 是接口：现在用 `RuleBasedAnalyzer`（规则 + 模板，不调 LLM）。以后接 Claude 就加一个 `ClaudeAnalyzer`，输出同样的 `Guide` 结构，网页和邮件都不用改。
-  - `lfg/digest/`：周刊邮件（Jinja 模板 → HTML），`--send` 才真的用 Resend 发。
-  - `lfg/run.py`：入口。`python -m lfg.run` 抓数据写到 `data/`。
-- `data/`：pipeline 的输出，进 git（网页构建时读它）。`data/weeks/2026-W48.json`、`data/index.json`。
-- `web/`：Next.js（App Router，TypeScript，Tailwind）。`/zh/...` 和 `/en/...` 两套路由。构建前 `scripts/copy-data.mjs` 把 `../data` 拷到 `web/data`。`/api/subscribe` 把邮箱加进 Resend audience。
+  - `lfg/sources/`：数据源，可插拔，每个实现 `fetch() -> list[RawItem]`，在 `sources/__init__.py` 的 `SOURCES` 注册。**第一个是主榜**（会按分类限额挑 24 个），后面的是附加源（最多 `--extra-limit` 个，排在主榜后面，挂了不影响整周）。
+    - `github_trending.py`：总榜 + python/typescript/rust/go 语言榜，`merge_lists` 混合去重，`RawItem.lists` 记住在哪些榜。
+    - `hacker_news.py`：Algolia 接口抓 Show HN（只要链接是 GitHub 仓库的），星数和简介从仓库网页读。`RawItem.meta` 里放 `hn_id / hn_points / hn_comments`。
+  - `lfg/enrich.py`：从 `raw.githubusercontent.com` 拿 README 和依赖文件。**不走 GitHub API**（未登录每小时 60 次，共享 IP 下常常只剩几次）。
+  - `lfg/analyze/`：
+    - `stack.py`：从依赖文件认技术栈；`guess_language`（看配置文件）/ `guess_language_from_readme`（看 README 代码块）给没有语言的项目猜语言。
+    - `category.py`：加权关键词分类（简介 ×3，README 只轻推）。`RESUME_NOUN` 是简历句里的说法。改关键词后**一定要跑测试**，`test_classify_regressions_w48` 记录了真实错分过的例子。
+    - `quickstart.py`：从 README 的 Install / Quick start 段落抽命令（「5 分钟跑起来」）。
+    - `guide.py`：`Analyzer` 接口 + `RuleBasedAnalyzer`（规则 + 模板，不调 LLM）。以后接 Claude 就加一个 Analyzer，输出同样的 `Guide`。
+  - `lfg/run.py`：入口。`merge_sources` 跨源去重，`balance` 每类最多 25%。
+  - `lfg/digest/`：周刊邮件。HTML（`template.html`，深色为主、浅色模式客户端有浅色版、手机自适应）+ 纯文本（`render_text`）。`--send` 才真的发。
+- `data/`：pipeline 输出，进 git（网页构建时读它）。`data/weeks/<ISO 周>.json`、`data/index.json`。`digest-preview*` 不进 git。
+- `web/`：Next.js（App Router，TypeScript，Tailwind v4），全静态（除了 `/api/subscribe`）。
+  - 路由：`/[lang]`（本周）、`/[lang]/repo/[owner]/[name]`、`/[lang]/week/[week]`、`/[lang]/archive`、`/[lang]/trends`、`/[lang]/feed.xml`、`/sitemap.xml`、`/robots.txt`。
+  - `src/lib/`：`data.ts`（读 JSON，server-only）、`trends.ts`、`related.ts`、`search.ts`（纯函数，有 vitest）、`i18n.ts`（中英文案，两种语言的 key 必须一致，有测试检查）、`site.ts`（站点网址：`NEXT_PUBLIC_SITE_URL` → Vercel 的 `VERCEL_PROJECT_PRODUCTION_URL` → localhost）。
+  - 客户端组件（`"use client"`）的 props 不能传函数，文案要传字符串（需要数字就用 `{n}` 占位）。
+  - 构建前 `scripts/copy-data.mjs` 把 `../data` 拷到 `web/data`。
+- `.github/workflows/`：`weekly.yml`（每周一抓数据、commit、发邮件）、`ci.yml`（每次 push / PR 跑全部测试和构建）。
+- `docs/NIGHT_SHIFT.md`：夜里自动做的任务清单和进度记录。`docs/screenshots/`：README 用的截图。
 
 ## 常用命令
-- `cd pipeline && .venv/bin/python -m lfg.run`：抓本周 trending，生成数据。`--since daily|weekly|monthly`，`--limit N`。
-- `cd pipeline && .venv/bin/python -m lfg.digest`：生成周刊预览 `data/digest-preview.html`；加 `--send` 发出去。
-- `cd pipeline && .venv/bin/pytest`：测试（离线，用 `tests/fixtures/`）。
-- `cd web && npm run dev` / `npm run build`。
+- `cd pipeline && .venv/bin/python -m lfg.run`：抓本周数据。`--since daily|weekly|monthly`、`--limit 24`、`--extra-limit 6`、`--source github_trending`（只跑某个源）。
+- `cd pipeline && .venv/bin/python -m lfg.run --rebuild 2026-W48`：不重新抓榜，只重新读 README、重新分析（改了分析器之后用）。
+- `cd pipeline && .venv/bin/python -m lfg.digest`：生成邮件预览（`data/digest-preview.html` / `.en.html` / `.txt`）；加 `--send` 才发。
+- `cd pipeline && .venv/bin/pytest`：25 个测试，离线（`tests/fixtures/`）。
+- `cd web && npm run dev` / `npm test`（vitest）/ `npm run typecheck` / `npm run lint` / `npm run build`。
+- 网页 dev 和 build 不要同时跑（共用 `.next`，会把 dev 弄坏，报 `Cannot find module './586.js'`）；坏了就删 `.next` 重启。
 
 ## 注意
-- 这台 Mac 的 python.org Python 没装证书：pip 要加 `SSL_CERT_FILE=/etc/ssl/cert.pem`。
-- 密钥只放 `.env`（不进 git），模板在 `.env.example`。
+- 这台 Mac 的 python.org Python 没装证书：pip 和跑 pipeline 都加 `SSL_CERT_FILE=/etc/ssl/cert.pem`。
+- 命令行 `git push` 没权限（403），推送要在 GitHub Desktop 里点 Push。
+- 密钥只放 `.env`（不进 git），模板在 `.env.example`。不要替用户发邮件（`--send`）。
 - 规则版指南里的项目简介是英文原文（没有 LLM 翻译），界面文字和指南模板是双语的。
-- 每次改完跑测试再 commit。
+- 趋势页的图只用单色 + 文字标签：原来的分类配色色盲检查不过关（紫和蓝分不清），不要在图里靠分类颜色区分。
+- 每次改完跑 pytest + `npm test` + `npm run build` 再 commit。
