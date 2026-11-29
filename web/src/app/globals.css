@@ -7,7 +7,7 @@
   --color-line: #222838;
   --color-ink: #e7e9f0;
   --color-muted: #8a92a6;
-  --color-faint: #5b6377;
+  --color-faint: #7a8296; /* ≥ 4.5:1 on every surface (WCAG AA) — checked by contrast.test.ts */
   --color-accent: #7c9cff;
   --color-accent-2: #5eead4;
   --font-sans: var(--font-geist-sans), "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
