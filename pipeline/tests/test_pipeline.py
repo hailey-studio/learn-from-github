@@ -249,3 +249,35 @@ def test_guess_language_and_description_suffix():
     assert parse_repo_page(page)["description"] == "Drag files into iOS simulators"
     page = '<meta property="og:description" content="Qemu board. Contribute to a/b development by creating an account on GitHub.">'
     assert parse_repo_page(page)["description"] == "Qemu board"
+
+
+def test_classify_regressions_w48():
+    # Real descriptions that were misfiled in 2026-W48.
+    assert classify("Train your own 64M LLM from scratch in 2 hours.", "", [], []) == "ml-model"
+    assert classify("Keep your coding agent up to date with the latest web best practices", "", [], []) == "agent-skill"
+    assert classify("f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion "
+                    "requests to data brokers on your behalf.", "", [], []) == "security"
+    assert classify("Rockchip RK3588 platform implemented in Qemu", "", [], []) == "infra"
+    # …without dragging these along (README-only "security"/"firmware" mentions):
+    assert classify("Enable Hermès Watch Faces on any Apple Watch devices",
+                    "Works on macOS. Note on security and privacy: nothing leaves the device.", [], []) == "desktop-mobile"
+
+
+def test_guide_text_quality():
+    from lfg.analyze.guide import first_sentence
+
+    item = RawItem(source="hn_show", owner="o", name="r", url="", stars=1700, description=(
+        "A tiny tool for renaming files. It does many other things that are described at great length in the rest of this sentence."),
+        meta={"hn_points": 249, "hn_comments": 55})
+    g = RuleBasedAnalyzer().analyze(item, Enriched(), [], "ai-agent")
+    assert g.one_liner.en == "A tiny tool for renaming files." and "·" not in g.one_liner.zh      # no category prefix
+    assert "Hacker News" in g.why_it_matters.zh and "249" in g.why_it_matters.en and "?" not in g.why_it_matters.zh
+    assert "一个 AI Agent" in g.resume_line.zh                                   # space before a Latin label
+    g2 = RuleBasedAnalyzer().analyze(item, Enriched(), [], "devtool")
+    assert "一个开发者工具" in g2.resume_line.zh                                  # none before Chinese
+
+    empty = RawItem(source="github_trending", owner="o", name="r", url="")
+    readme = "# r\n\n" + "OpenWorker is a framework for building reliable AI workers that run on your laptop. " * 2
+    g3 = RuleBasedAnalyzer().analyze(empty, Enriched(readme=readme), [], "ai-agent")
+    assert g3.one_liner.en.startswith("OpenWorker is a framework")                # README fills a missing description
+    assert first_sentence("word " * 60, 40).endswith("…") and len(first_sentence("word " * 60, 40)) <= 41

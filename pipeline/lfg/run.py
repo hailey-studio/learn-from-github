@@ -6,13 +6,14 @@ import json
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from .analyze.category import classify
-from .analyze.guide import ANALYZERS, readme_excerpt
+from .analyze.guide import ANALYZERS, first_sentence, readme_excerpt
 from .analyze.quickstart import quickstart
 from .analyze.stack import detect_stack, guess_language, guess_language_from_readme
 from .enrich import enrich
@@ -31,6 +32,8 @@ def week_id(dt: datetime) -> str:
 
 def build_report(c, item: RawItem, analyzer) -> RepoReport:
     e = enrich(c, item)
+    if not item.description:  # some repos have no GitHub description; borrow the README's first sentence
+        item = replace(item, description=first_sentence(readme_excerpt(e.readme)))
     # Sources other than Trending don't know the language; guess it from the manifests.
     language, evidence = item.language, "GitHub language"
     if not language and (language := guess_language(e.manifests)):

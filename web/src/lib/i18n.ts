@@ -16,7 +16,7 @@ export const CATEGORY: Record<string, { zh: string; en: string; color: string }>
   infra: { zh: "基础设施", en: "Infrastructure", color: "#fb923c" },
   learning: { zh: "学习资源", en: "Learning resource", color: "#4ade80" },
   "desktop-mobile": { zh: "桌面 / 移动 App", en: "Desktop / mobile app", color: "#e879f9" },
-  security: { zh: "安全", en: "Security", color: "#f87171" },
+  security: { zh: "安全 / 隐私", en: "Security / privacy", color: "#f87171" },
 };
 
 export const KIND: Record<string, Record<Lang, string>> = {

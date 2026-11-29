@@ -9,7 +9,7 @@ import re
 from typing import Protocol
 
 from ..models import Bilingual, Enriched, Guide, RawItem, Tech
-from .category import label
+from .category import label, resume_noun
 
 # --- per-category templates -------------------------------------------------------------------
 
@@ -379,6 +379,21 @@ def readme_excerpt(readme: str, limit: int = 600) -> str:
     return ""
 
 
+def first_sentence(text: str, limit: int = 160) -> str:
+    """First sentence of a description/README paragraph, cut at a word boundary if it's still long."""
+    text = re.sub(r"(\*\*|__|`)", "", " ".join((text or "").split()))
+    m = re.match(r"(.+?[.!?。！？])(\s|$)", text)
+    s = m.group(1) if m and len(m.group(1)) >= 20 else text
+    if len(s) > limit:
+        s = s[:limit].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+    return s
+
+
+def _join_label(prefix: str, label_zh: str) -> str:
+    """'一个' + 'AI Agent' → '一个 AI Agent'; '一个' + '开发者工具' → '一个开发者工具'."""
+    return f"{prefix} {label_zh}" if label_zh[:1].isascii() else f"{prefix}{label_zh}"
+
+
 def readme_features(readme: str, n: int = 5) -> list[str]:
     """Bullet points under a Features/Highlights heading, if the README has one."""
     text = readme_text(readme)
@@ -427,8 +442,17 @@ class RuleBasedAnalyzer:
         t = T[category]
         names = [s.name for s in stack]
         d = difficulty(category, stack)
-        desc = item.description or "(no description)"
-        period = f"{item.stars_period:,}" if item.stars_period else "?"
+        desc = item.description or first_sentence(readme_excerpt(enriched.readme)) or "(no description)"
+        hn = item.meta.get("hn_points")
+        if hn:  # Show HN items have no "stars this week"; their signal is the HN score
+            pulse_zh = f"在 Hacker News 的 Show HN 拿了 {hn} 分、{item.meta.get('hn_comments', 0)} 条评论（GitHub 上 {item.stars:,} 颗星）。"
+            pulse_en = (f"{hn} points and {item.meta.get('hn_comments', 0)} comments on Show HN "
+                        f"({item.stars:,} GitHub stars).")
+        elif item.stars_period:
+            pulse_zh = f"这周新增 {item.stars_period:,} 颗星（总共 {item.stars:,}）。"
+            pulse_en = f"{item.stars_period:,} new stars in this window ({item.stars:,} total)."
+        else:
+            pulse_zh, pulse_en = f"GitHub 上 {item.stars:,} 颗星。", f"{item.stars:,} GitHub stars."
 
         features = readme_features(enriched.readme)
         how_zh, how_en = list(t["how"][0]), list(t["how"][1])
@@ -452,9 +476,8 @@ class RuleBasedAnalyzer:
 
         top = [n for n in names if n not in ("TypeScript", "JavaScript")][:3] or names[:3]
         stack_txt = ", ".join(top) if top else "a modern stack"
-        short = desc.rstrip(".")
-        if len(short) > 90:
-            short = short[:90].rsplit(" ", 1)[0] + "…"
+        stack_txt_zh = ", ".join(top) if top else "自选技术栈"
+        short = first_sentence(desc, 90).rstrip(".")
 
         plan_zh = [{"title": a, "detail": b} for a, b in t["plan"][0]]
         plan_en = [{"title": a, "detail": b} for a, b in t["plan"][1]]
@@ -470,18 +493,17 @@ class RuleBasedAnalyzer:
             category=category,
             difficulty=d,
             hours=Bilingual(*HOURS[d]),
-            one_liner=Bilingual(zh=f"{label(category, 'zh')} · {desc}", en=f"{label(category, 'en')} · {desc}"),
-            why_it_matters=Bilingual(
-                zh=f"这周新增 {period} 颗星（总共 {item.stars:,}）。{t['why'][0]}",
-                en=f"{period} new stars in this window ({item.stars:,} total). {t['why'][1]}"),
+            # The category is already shown as a tag next to it, so the one-liner is just the project's own words.
+            one_liner=Bilingual(zh=first_sentence(desc), en=first_sentence(desc)),
+            why_it_matters=Bilingual(zh=f"{pulse_zh}{t['why'][0]}", en=f"{pulse_en} {t['why'][1]}"),
             how_it_works=Bilingual(zh=how_zh, en=how_en),
             learn=Bilingual(zh=learn_zh, en=learn_en),
             build_plan=Bilingual(zh=plan_zh, en=plan_en),
             starter_stack=Bilingual(zh=[s.replace(" 或 ", " / ").replace("或 ", "") for s in starter_zh],
                                     en=[s.replace(" 或 ", " / ").replace("或 ", "").replace("（可选）", " (optional)") for s in starter_en]),
             resume_line=Bilingual(
-                zh=f"受 {item.full_name} 启发，独立设计并实现了一个{label(category, 'zh')}（{stack_txt}）：{short}",
-                en=f"Designed and built a solo {label(category, 'en').lower()} inspired by {item.full_name} using {stack_txt}: {short}"),
+                zh=f"受 {item.full_name} 启发，独立设计并实现了{_join_label('一个', resume_noun(category, 'zh'))}（{stack_txt_zh}）：{short}",
+                en=f"Designed and built a solo {resume_noun(category, 'en')} inspired by {item.full_name} using {stack_txt}: {short}"),
             twist_ideas=Bilingual(zh=t["twist"][0], en=t["twist"][1]),
             analyzer=self.key,
         )
