@@ -223,7 +223,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Install",
+          "code": "# macOS / Linux / WSL\ncurl -fsSL https://plannotator.ai/install.sh | bash"
+        },
+        {
+          "label": "Install",
+          "code": "# Windows PowerShell\nirm https://plannotator.ai/install.ps1 | iex"
+        },
+        {
+          "label": "Install",
+          "code": "curl -fsSL https://plannotator.ai/install.sh | bash -s -- --minimal"
+        }
+      ]
     },
     {
       "id": "google-labs-code/stitch-skills",
@@ -352,7 +366,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Claude Code & Cursor",
+          "code": "# Claude Code — installs into the current project\nnpx plugins add google-labs-code/stitch-skills --scope project --target claude-code"
+        },
+        {
+          "label": "2. Install Skills Selectively",
+          "code": "npx skills add google-labs-code/stitch-skills"
+        },
+        {
+          "label": "2. Install Skills Selectively",
+          "code": "npx plugins --help\n\nnpx skills --help"
+        }
+      ]
     },
     {
       "id": "GoogleChrome/modern-web-guidance-src",
@@ -492,7 +520,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Quickstart",
+          "code": "npx modern-web-guidance@latest install"
+        },
+        {
+          "label": "Alternative Installation Methods",
+          "code": "npx skills add GoogleChrome/modern-web-guidance"
+        },
+        {
+          "label": "Alternative Installation Methods",
+          "code": "gh skill install GoogleChrome/modern-web-guidance"
+        }
+      ]
     },
     {
       "id": "n8n-io/nod",
@@ -681,7 +723,13 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "",
+          "code": "git clone https://github.com/n8n-io/nod.git\ncd nod\ncorepack enable\npnpm start"
+        }
+      ]
     },
     {
       "id": "alibaba/open-code-review",
@@ -824,7 +872,17 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "1. Install the Skills",
+          "code": "npx skills add alibaba/open-code-review"
+        },
+        {
+          "label": "Install",
+          "code": "npm install -g @alibaba-group/open-code-review"
+        }
+      ]
     },
     {
       "id": "mvanhorn/last30days-skill",
@@ -953,7 +1011,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "last30days",
+          "code": "npx skills add mvanhorn/last30days-skill -g"
+        },
+        {
+          "label": "Claude Code (recommended)",
+          "code": "npx skills add mvanhorn/last30days-skill -g -a claude-code"
+        },
+        {
+          "label": "Codex, Cursor, Copilot, Gemini CLI, and other Agent Skills h",
+          "code": "npx skills add mvanhorn/last30days-skill -g -a codex\nnpx skills add mvanhorn/last30days-skill -g -a cursor\nnpx skills add mvanhorn/last30days-skill -g -a gemini-cli\nnpx skills add mvanhorn/last30days-skill -g -a codex -a cursor"
+        }
+      ]
     },
     {
       "id": "ChromeDevTools/chrome-devtools-mcp",
@@ -1106,7 +1178,13 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Install skills manually",
+          "code": "npm i chrome-devtools-mcp@latest -g\n# Example for Claude Code. Use the skills directory of your agent.\nmkdir -p ~/.claude/skills\ncp -R \"$(npm root -g)/chrome-devtools-mcp/skills/chrome-devtools-cli\" ~/.claude/skills/"
+        }
+      ]
     },
     {
       "id": "tradermonty/claude-trading-skills",
@@ -1250,7 +1328,8 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": []
     },
     {
       "id": "ag-ui-protocol/ag-ui",
@@ -1381,7 +1460,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Quick start",
+          "code": "npx create-ag-ui-app@latest"
+        },
+        {
+          "label": "Quick start",
+          "code": "pip install ag-ui-protocol fastapi uvicorn"
+        },
+        {
+          "label": "Quick start",
+          "code": "npm init -y && npm pkg set type=module\nnpm install @ag-ui/client tsx"
+        }
+      ]
     },
     {
       "id": "meta/astryx",
@@ -1532,7 +1625,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Getting Started",
+          "code": "# npm\nnpm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\nnpm install -D @astryxdesign/cli\n\n# pnpm\npnpm add @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\npnpm add -D @astryxdesign/cli"
+        },
+        {
+          "label": "Getting Started",
+          "code": "npx @astryxdesign/cli init   # or: pnpm exec astryx init / yarn astryx init"
+        },
+        {
+          "label": "Getting Started",
+          "code": "npm i -g @astryxdesign/cli"
+        }
+      ]
     },
     {
       "id": "pookjw/HermesEnabler",
@@ -1663,7 +1770,8 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": []
     },
     {
       "id": "we-promise/sure",
@@ -1801,7 +1909,8 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": []
     },
     {
       "id": "obsidianmd/obsidian-skills",
@@ -1934,7 +2043,17 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Claude",
+          "code": "claude plugin marketplace add obsidianmd/obsidian-skills\nclaude plugin install obsidian@obsidian-skills"
+        },
+        {
+          "label": "GitHub Copilot, OpenCode, and other agents",
+          "code": "npx skills add https://github.com/obsidianmd/obsidian-skills"
+        }
+      ]
     },
     {
       "id": "dream-num/univer",
@@ -2080,7 +2199,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Quick start: an open-source spreadsheet editor",
+          "code": "pnpm add @univerjs/presets @univerjs/preset-sheets-core"
+        },
+        {
+          "label": "Connect your application to editable content",
+          "code": "pnpm add @univerjs/core @univerjs/design @univerjs/docs @univerjs/docs-ui \\\n  @univerjs/engine-formula @univerjs/engine-render @univerjs/network \\\n  @univerjs/sheets @univerjs/sheets-ui @univerjs/sheets-formula \\\n  @univerjs/sheets-formula-ui @univerjs/sheets-numfmt \\\n  @univerjs/sheets-numfmt-ui @univerjs/ui"
+        },
+        {
+          "label": "Local development",
+          "code": "git clone https://github.com/dream-num/univer.git\ncd univer\npnpm install\npnpm dev"
+        }
+      ]
     },
     {
       "id": "kajisho5/ffmpeg-skill",
@@ -2211,7 +2344,21 @@
           ]
         },
         "analyzer": "rules"
-      }
+      },
+      "quickstart": [
+        {
+          "label": "Quick start",
+          "code": "# 0. FFmpeg itself, once (Ubuntu/Debian shown; macOS and Windows are in the Install table below)\nsudo apt install ffmpeg\n\n# 1. install the skill for Claude Code (Cursor: --cursor, Codex: --codex, all three: --all)\nnpx ffmpeg-skill\n\n# 2. check the machine: ffmpeg, ffprobe and every FFmpeg component the tools need\nnpx ffmpeg-skill doctor"
+        },
+        {
+          "label": "Install",
+          "code": "/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill      # in Claude Code 2.1.275 or later\nclaude plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin   # 2.1.69 to 2.1.274: add the marketplace,\nclaude plugin install ffmpeg-skill@ffmpeg-skill                               # then install from it"
+        },
+        {
+          "label": "Development",
+          "code": "npm test                      # tests/run_parallel.py (test_all.py's end-to-end modules, sharded across the cores) + tests/test_contract.py\npython3 tests/test_picture.py # one tool group on its own (analysis, editing, cut_copy, audio, picture, delivery, orchestration, accel, asr)\nnpm run release-check         # pack, install, contract from the installed copy, MCP == contract, doctor, tests, contract evals\nnpm run demo                  # python3 demos/build.py: the clips in demos/footage -> every before/after demo + docs/demos/*.gif\nnpm run demo:pipeline         # examples/make_demo.sh: the older single end-to-end run, one clip through 13 of the 41 scripts\npython3 evals/run.py --list   # agent eval prompts (see evals/); regex-only grading, runnable from any agent harness -- see evals/README.md \"Running this from Cursor, Codex, or another harness\"\nnode bin/install.js --dir /tmp/skills   # try the installer without touching ~/.claude"
+        }
+      ]
     }
   ]
 }

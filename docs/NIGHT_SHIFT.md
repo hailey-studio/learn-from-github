@@ -9,7 +9,7 @@
 ## 待做（从上往下）
 - [x] 1. 网页端：每页 SEO metadata（title/description/openGraph）、`sitemap.xml`、`robots.txt`、`/[lang]/feed.xml` RSS
 - [x] 2. 网页端：首页搜索框（按名字/技术/分类过滤），手机宽度排版检查
-- [ ] 3. 流水线：README 里抽「快速开始」命令（install / run 代码块），详情页显示「5 分钟跑起来」
+- [x] 3. 流水线：README 里抽「快速开始」命令（install / run 代码块），详情页显示「5 分钟跑起来」
 - [ ] 4. 流水线：多抓几个榜（总榜 + python / typescript / rust 语言榜），去重后取前 N，分类更均衡
 - [ ] 5. 新数据源：Hacker News「Show HN」（Algolia 公开接口，不要 key），走 Source 接口；网页上标来源
 - [ ] 6. 趋势页 `/[lang]/trends`：跨周统计（分类/语言/技术的变化），只有一周时也能看
@@ -26,3 +26,4 @@
 ## 进度记录
 - 1 ✅ SEO：每页 title/description/OG/hreflang，`/sitemap.xml`、`/robots.txt`、`/zh/feed.xml` `/en/feed.xml`。网址在 Vercel 上自动用项目的正式域名（`VERCEL_PROJECT_PRODUCTION_URL`），不用手动配。
 - 2 ✅ 首页搜索框（名字/描述/技术/分类/topics，多个词都要命中；按 `/` 聚焦，Esc 清空）+ 排序（热度 / 本周新增星 / 最容易上手）+ 无结果提示。手机 375px 宽检查：首页和详情页都没有横向溢出。
+- 3 ✅ `lfg/analyze/quickstart.py`：从 README 的 Install / Quick start / Getting started 段落抽 shell 命令（去掉 `$` 提示符、去重、跳过维护者段落如 Release/Contributing，会认出刚装好的 CLI 名）。详情页新增「5 分钟跑起来」+ 复制按钮。新增 `python -m lfg.run --rebuild 2026-W48`：不重新抓榜，只重读 README 重新分析。15 个里 12 个抽到了命令。测试 11→14。

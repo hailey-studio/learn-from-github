@@ -105,6 +105,25 @@ export default async function RepoPage({ params }: P) {
             <p className="text-[15px] leading-relaxed text-ink/90">{g.why_it_matters[lang]}</p>
           </section>
 
+          {!!r.quickstart?.length && (
+            <section className="card p-6">
+              <SectionTitle note={d.quickstartNote}>{d.quickstart}</SectionTitle>
+              <div className="space-y-4">
+                {r.quickstart.map((b, i) => (
+                  <div key={i}>
+                    <div className="mb-1.5 flex items-center justify-between gap-3">
+                      <span className="truncate text-xs text-faint">{b.label || d.quickstartStep(i + 1)}</span>
+                      <CopyButton text={b.code} label={d.copy} done={d.copied} />
+                    </div>
+                    <pre className="overflow-x-auto rounded-xl bg-bg p-4 font-mono text-[13px] leading-relaxed text-ink/90 ring-1 ring-line">
+                      <code>{b.code}</code>
+                    </pre>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className="card p-6">
             <SectionTitle>{d.how}</SectionTitle>
             <Bullets items={g.how_it_works[lang]} />

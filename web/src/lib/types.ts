@@ -34,6 +34,8 @@ export type Repo = {
   stack: Tech[];
   readme_excerpt: string;
   guide: Guide;
+  /** Shell commands lifted from the README's install / quick start sections. Older weeks may lack it. */
+  quickstart?: { label: string; code: string }[];
 };
 
 export type Week = {

@@ -88,3 +88,65 @@ def test_rule_guide_is_bilingual_and_complete():
     assert len(g.build_plan.zh) == len(g.build_plan.en) == 4
     assert "300" in g.why_it_matters.zh and "a/b" in g.resume_line.en
     assert any("Claude API" in x for x in g.learn.en)
+
+
+def test_quickstart_prefers_install_section():
+    from lfg.analyze.quickstart import quickstart
+
+    readme = """# Cool tool
+![badge](https://x/y.svg)
+
+```js
+import { cool } from "cool";
+cool();
+```
+
+## 🚀 Quick Start
+
+```bash
+$ npm install -g cool-tool
+$ cool init my-app
+```
+
+Output looks like:
+
+```
+Created my-app/
+  index.ts
+```
+
+## Development
+
+```sh
+git clone https://github.com/a/cool
+cd cool
+pnpm i
+pnpm dev
+```
+
+## Usage
+
+```bash
+npm install -g cool-tool
+cool init my-app
+```
+"""
+    blocks = quickstart(readme)
+    assert [b["label"] for b in blocks] == ["Quick Start", "Development"]
+    assert blocks[0]["code"] == "npm install -g cool-tool\ncool init my-app"  # prompts stripped, duplicate dropped
+    assert "git clone" in blocks[1]["code"]
+
+
+def test_quickstart_ignores_code_and_output():
+    from lfg.analyze.quickstart import quickstart
+
+    readme = "## Example\n\n```python\nimport x\n```\n\n```\nhello world\n```\n"
+    assert quickstart(readme) == []
+    assert quickstart("") == []
+
+
+def test_quickstart_skips_maintainer_sections():
+    from lfg.analyze.quickstart import quickstart
+
+    readme = "## Release maintenance\n\n```bash\n./scripts/bump.sh patch\n```\n\n## 0 of 216\n\n```bash\ngit clone x\ncd x\n```\n"
+    assert quickstart(readme) == [{"label": "", "code": "git clone x\ncd x"}]

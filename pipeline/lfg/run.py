@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 
 from .analyze.category import classify
 from .analyze.guide import ANALYZERS, readme_excerpt
+from .analyze.quickstart import quickstart
 from .analyze.stack import detect_stack
 from .enrich import enrich
 from .http import client
@@ -37,7 +38,7 @@ def build_report(c, item: RawItem, analyzer) -> RepoReport:
         id=item.full_name, owner=item.owner, name=item.name, url=item.url, source=item.source, rank=item.rank,
         description=item.description, language=item.language, stars=item.stars, forks=item.forks,
         stars_period=item.stars_period, topics=e.topics, stack=stack, readme_excerpt=readme_excerpt(e.readme),
-        guide=guide,
+        guide=guide, quickstart=quickstart(e.readme),
     )
 
 
@@ -70,6 +71,35 @@ def write_week(week: str, since: str, sources: list[str], reports: list[dict], n
     return path
 
 
+def _raw_from_report(r: dict) -> RawItem:
+    return RawItem(source=r["source"], owner=r["owner"], name=r["name"], url=r["url"], description=r["description"],
+                   language=r["language"], stars=r["stars"], forks=r["forks"], stars_period=r["stars_period"],
+                   rank=r["rank"])
+
+
+def rebuild(week: str, analyzer) -> int:
+    path = DATA / "weeks" / f"{week}.json"
+    if not path.exists():
+        print(f"no such week: {path.relative_to(ROOT)}", file=sys.stderr)
+        return 1
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    old = {r["id"]: r for r in doc["repos"]}
+    with client() as c:
+        def one(r):
+            try:
+                return build_report(c, _raw_from_report(r), analyzer).to_dict()
+            except Exception as exc:  # keep the old entry rather than dropping the repo
+                print(f"  ! {r['id']}: {exc} (kept previous)", file=sys.stderr)
+                return old[r["id"]]
+
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            reports = list(ex.map(one, doc["repos"]))
+    generated = datetime.fromisoformat(doc["generated_at"])
+    write_week(week, doc["since"], doc["sources"], reports, generated)
+    print(f"rebuilt {path.relative_to(ROOT)} ({len(reports)} repos)", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     load_dotenv(ROOT / ".env")
     ap = argparse.ArgumentParser(description="Fetch trending projects and build learning guides.")
@@ -77,7 +107,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--source", action="append", choices=list(SOURCES), help="default: all sources")
     ap.add_argument("--analyzer", default="rules", choices=list(ANALYZERS))
+    ap.add_argument("--rebuild", metavar="WEEK", help="re-enrich and re-analyze the repos already in data/weeks/WEEK.json "
+                    "(keeps that week's list and star counts; use after improving the analyzer)")
     args = ap.parse_args(argv)
+    if args.rebuild:
+        return rebuild(args.rebuild, ANALYZERS[args.analyzer]())
 
     now = datetime.now(timezone.utc)
     analyzer = ANALYZERS[args.analyzer]()

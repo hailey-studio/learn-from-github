@@ -78,6 +78,7 @@ class RepoReport:
     stack: list[Tech]
     readme_excerpt: str
     guide: Guide
+    quickstart: list[dict] = field(default_factory=list)  # [{"label": heading, "code": shell}]
 
     def to_dict(self) -> dict:
         return asdict(self)
