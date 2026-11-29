@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
 import { CategoryTag, Difficulty, SectionTitle, Star } from "@/components/ui";
-import { allRepoParams, findRepo } from "@/lib/data";
+import { allRepoParams, findRepo, getAllWeeks } from "@/lib/data";
+import { neighbors, relatedRepos } from "@/lib/related";
 import { KIND, LANGS, fmt, isLang, t } from "@/lib/i18n";
 import { langAlternates } from "@/lib/site";
 import type { Lang, Tech } from "@/lib/types";
@@ -52,6 +53,9 @@ export default async function RepoPage({ params }: P) {
   const { repo: r, week } = hit;
   const g = r.guide;
   const d = t(lang);
+
+  const related = relatedRepos(r, getAllWeeks());
+  const { prev, next } = neighbors(r, week);
 
   const byKind = new Map<string, Tech[]>();
   r.stack.forEach((s) => byKind.set(s.kind, [...(byKind.get(s.kind) ?? []), s]));
@@ -215,6 +219,51 @@ export default async function RepoPage({ params }: P) {
           {g.analyzer === "rules" && <p className="px-1 text-xs leading-relaxed text-faint">{d.rulesNote}</p>}
         </aside>
       </div>
+
+      {related.length > 0 && (
+        <section>
+          <SectionTitle note={d.relatedNote}>{d.related}</SectionTitle>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((x) => (
+              <Link key={x.repo.id} href={`/${lang}/repo/${x.repo.owner}/${x.repo.name}`} className="card card-hover flex flex-col gap-3 p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <CategoryTag k={x.repo.guide.category} lang={lang} />
+                  <Difficulty value={x.repo.guide.difficulty} />
+                </div>
+                <h3 className="font-semibold leading-snug">
+                  <span className="text-muted">{x.repo.owner} / </span>
+                  {x.repo.name}
+                </h3>
+                <p className="line-clamp-2 text-sm leading-relaxed text-muted">{x.repo.guide.one_liner[lang]}</p>
+                <p className="mt-auto text-xs text-faint">
+                  {[x.sameCategory && d.relSameCat, x.sharedTech.length > 0 && d.relShared(x.sharedTech.slice(0, 3).join(" · "))]
+                    .filter(Boolean)
+                    .join(" ｜ ") || d.relSameLang}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <nav className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2" aria-label={d.weekNav}>
+        {prev ? (
+          <Link href={`/${lang}/repo/${prev.owner}/${prev.name}`} className="card card-hover p-4">
+            <span className="text-xs text-faint">← {d.prevRepo} · #{prev.rank}</span>
+            <span className="mt-1 block truncate font-medium">{prev.id}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <Link href={`/${lang}/repo/${next.owner}/${next.name}`} className="card card-hover p-4 text-right">
+            <span className="text-xs text-faint">
+              #{next.rank} · {d.nextRepo} →
+            </span>
+            <span className="mt-1 block truncate font-medium">{next.id}</span>
+          </Link>
+        )}
+      </nav>
     </article>
   );
 }
