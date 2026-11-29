@@ -30,7 +30,7 @@ export function relatedRepos(target: Repo, weeks: Week[], n = 3): Related[] {
   return out
     .sort((a, b) => b.score - a.score || a.order - b.order)
     .slice(0, n)
-    .map(({ order: _order, ...rest }) => rest);
+    .map(({ repo, week, sameCategory, sharedTech, score }) => ({ repo, week, sameCategory, sharedTech, score }));
 }
 
 /** Previous / next repo in the same week, by rank. */

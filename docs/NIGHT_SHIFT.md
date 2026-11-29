@@ -14,7 +14,7 @@
 - [x] 5. 新数据源：Hacker News「Show HN」（Algolia 公开接口，不要 key），走 Source 接口；网页上标来源
 - [x] 6. 趋势页 `/[lang]/trends`：跨周统计（分类/语言/技术的变化），只有一周时也能看
 - [x] 7. 详情页：「同类项目」推荐（同分类/共同技术），上一个/下一个
-- [ ] 8. 质量：网页加 vitest（i18n、`lib/trends.ts` 的 computeTrends、RepoGrid 的 haystack/matches、`lib/related.ts`），GitHub Actions 加 PR/push 时跑测试的 `ci.yml`
+- [x] 8. 质量：网页加 vitest（i18n、`lib/trends.ts` 的 computeTrends、RepoGrid 的 haystack/matches、`lib/related.ts`），GitHub Actions 加 PR/push 时跑测试的 `ci.yml`
 - [ ] 9. 规则分析器打磨：再看一遍本周项目的指南，挑出写得空泛/错的，改模板和关键词。已知错分：`petabyt/clanker-rkqemu`（QEMU 模拟器）被分成 web-app，`gary23w/f-ck_data_brokers`（隐私脚本）被分成 ai-agent；`one_liner` 开头重复了分类名（「开发者工具 · …」），卡片上和分类标签重复了
 - [ ] 10. 邮件模板：手机端排版、深色模式、退订链接位置；加一小节「本周 Show HN」（现在邮件只取前 8 名，HN 项目排在 25 名之后进不去）；用 preview 检查
 - [ ] 11. README / CLAUDE.md 更新：截图、架构图、部署说明
@@ -31,3 +31,4 @@
 - 5 ✅ 新数据源 `lfg/sources/hacker_news.py`：Algolia 公开接口抓过去 7 天 ≥20 分、链接是 GitHub 仓库的 Show HN，取前 6 个；星数/简介从仓库网页读（不耗 API 额度）。和热门榜重复的合并成一个并打上 hn 标签。语言：先看配置文件，再看 README 代码块，30 个里只剩 2 个猜不出。网页：「▲ Show HN」筛选、卡片显示 HN 分数、详情页有 HN 讨论链接。本周共 30 个（24 热门 + 6 Show HN）。HN 挂了不会影响整周。测试 17→21。
 - 6 ✅ `/zh/trends`、`/en/trends`（导航栏加了「趋势」）：类型占比、语言占比（有上周数据时显示涨跌百分点）、每周类型热力图、本周常用技术（NEW = 上周没有）、难度分布、连续上榜项目。只有一周时会提示「下周起显示变化」。用造的假上周数据验证过涨跌和热力图都对。配色：原来的分类配色在色盲检查里不过关（紫和蓝分不清），所以这页所有图都用单色 + 文字标签，不靠颜色区分。
 - 7 ✅ 详情页底部「同类项目」（`lib/related.ts`：同类 +3、每个共同技术 +1（最多 3）、同语言 +1，至少 2 分才推荐，跨所有周去重），每张卡写明原因（「同一类 ｜ 都用了 React · Vitest」）；再下面是本周「上一个 / 下一个」。
+- 8 ✅ 网页加了 vitest：13 个测试（`lib/__tests__/`：趋势计算、同类推荐、搜索、中英文案 key 一致）；搜索函数从 RepoGrid 挪到 `lib/search.ts` 方便测。`npm test` / `npm run typecheck` / `npm run lint`（lint 现在 0 警告）。新增 `.github/workflows/ci.yml`：每次 push / PR 自动跑 pytest + 邮件渲染 + 网页 typecheck/lint/test/build。（还没在 GitHub 上真跑过，推上去后看 Actions 页。）

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORY, fmt } from "@/lib/i18n";
+import { haystack, matches } from "@/lib/search";
 import type { Lang, Repo } from "@/lib/types";
 import { CategoryTag, Difficulty, Star } from "./ui";
 
@@ -25,29 +26,6 @@ type Sort = "rank" | "stars" | "easy";
 
 const HN = "__hn"; // pseudo-category for the Show HN chip
 
-/** Lower-cased text a repo can be found by: name, description, language, stack, topics, category in both languages. */
-export function haystack(r: Repo): string {
-  const cat = CATEGORY[r.guide.category];
-  return [
-    r.id,
-    r.description,
-    r.language ?? "",
-    ...r.stack.map((s) => s.name),
-    ...r.topics,
-    cat?.zh ?? "",
-    cat?.en ?? "",
-    r.guide.one_liner.zh,
-    r.guide.one_liner.en,
-  ]
-    .join(" \n ")
-    .toLowerCase();
-}
-
-/** Every whitespace-separated term must match somewhere. */
-export function matches(hay: string, query: string): boolean {
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return terms.every((t) => hay.includes(t));
-}
 
 export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang: Lang; labels: Labels }) {
   const [cat, setCat] = useState<string | null>(null);
