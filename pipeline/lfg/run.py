@@ -38,8 +38,29 @@ def build_report(c, item: RawItem, analyzer) -> RepoReport:
         id=item.full_name, owner=item.owner, name=item.name, url=item.url, source=item.source, rank=item.rank,
         description=item.description, language=item.language, stars=item.stars, forks=item.forks,
         stars_period=item.stars_period, topics=e.topics, stack=stack, readme_excerpt=readme_excerpt(e.readme),
-        guide=guide, quickstart=quickstart(e.readme),
+        guide=guide, quickstart=quickstart(e.readme), lists=list(item.lists),
     )
+
+
+def balance(reports: list[RepoReport], limit: int, cap_ratio: float = 0.25) -> list[RepoReport]:
+    """Keep at most cap_ratio of the list in any one category (so one hot topic can't fill the week),
+    then top up with the overflow if there aren't enough other projects. Order is preserved; ranks reassigned."""
+    cap = max(2, round(limit * cap_ratio))
+    counts: Counter[str] = Counter()
+    keep, overflow = [], []
+    for r in reports:
+        if counts[r.guide.category] < cap:
+            counts[r.guide.category] += 1
+            keep.append(r)
+        else:
+            overflow.append(r)
+    keep = keep[:limit]
+    if len(keep) < limit:
+        chosen = {id(r) for r in keep} | {id(r) for r in overflow[: limit - len(keep)]}
+        keep = [r for r in reports if id(r) in chosen]
+    for i, r in enumerate(keep, start=1):
+        r.rank = i
+    return keep
 
 
 def summarize(reports: list[dict]) -> dict:
@@ -74,7 +95,7 @@ def write_week(week: str, since: str, sources: list[str], reports: list[dict], n
 def _raw_from_report(r: dict) -> RawItem:
     return RawItem(source=r["source"], owner=r["owner"], name=r["name"], url=r["url"], description=r["description"],
                    language=r["language"], stars=r["stars"], forks=r["forks"], stars_period=r["stars_period"],
-                   rank=r["rank"])
+                   rank=r["rank"], lists=list(r.get("lists", [])))
 
 
 def rebuild(week: str, analyzer) -> int:
@@ -104,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     load_dotenv(ROOT / ".env")
     ap = argparse.ArgumentParser(description="Fetch trending projects and build learning guides.")
     ap.add_argument("--since", default="weekly", choices=["daily", "weekly", "monthly"])
-    ap.add_argument("--limit", type=int, default=25)
+    ap.add_argument("--limit", type=int, default=24)
     ap.add_argument("--source", action="append", choices=list(SOURCES), help="default: all sources")
     ap.add_argument("--analyzer", default="rules", choices=list(ANALYZERS))
     ap.add_argument("--rebuild", metavar="WEEK", help="re-enrich and re-analyze the repos already in data/weeks/WEEK.json "
@@ -119,7 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     with client() as c:
         items: list[RawItem] = []
         for key in sources:
-            got = SOURCES[key].fetch(c, since=args.since, limit=args.limit)
+            # Over-fetch so balance() has something to swap in when one category dominates.
+            got = SOURCES[key].fetch(c, since=args.since, limit=round(args.limit * 1.5))
             print(f"[{key}] {len(got)} items", file=sys.stderr)
             items += got
         if not items:
@@ -135,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
 
         with ThreadPoolExecutor(max_workers=4) as ex:
             reports = [r for r in ex.map(one, items) if r]
+    reports = balance(reports, args.limit)
     for r in reports:
         print(f"  {r.rank:>2}. {r.id:<40} {r.guide.category:<15} d{r.guide.difficulty}  {len(r.stack)} techs",
               file=sys.stderr)

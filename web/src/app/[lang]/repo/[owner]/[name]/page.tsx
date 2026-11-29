@@ -70,6 +70,11 @@ export default async function RepoPage({ params }: P) {
             <span className="font-mono text-xs text-faint">
               #{r.rank} · {d.weekTitle(week.week)}
             </span>
+            {r.lists?.map((l) => (
+              <span key={l} className="rounded-full border border-line px-2 py-0.5 text-xs text-muted">
+                {d.onList(l)}
+              </span>
+            ))}
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
             <span className="text-muted">{r.owner} / </span>

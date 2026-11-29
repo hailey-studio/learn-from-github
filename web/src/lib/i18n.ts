@@ -1,6 +1,8 @@
 import type { Lang } from "./types";
 
 export const LANGS: Lang[] = ["zh", "en"];
+const LIST_NAME: Record<string, string> = { python: "Python", typescript: "TypeScript", rust: "Rust", go: "Go", javascript: "JavaScript" };
+
 export const isLang = (x: string): x is Lang => x === "zh" || x === "en";
 
 export const CATEGORY: Record<string, { zh: string; en: string; color: string }> = {
@@ -82,6 +84,7 @@ const dict = {
     archiveTitle: "往期周刊",
     guideFor: "学习指南",
     quickstart: "5 分钟跑起来",
+    onList: (l: string) => (l === "all" ? "总榜" : `${LIST_NAME[l] ?? l} 榜`),
     quickstartNote: "从 README 里摘的安装/运行命令，先看清楚再复制",
     quickstartStep: (n: number) => `第 ${n} 段`,
     rss: "RSS 订阅",
@@ -140,6 +143,7 @@ const dict = {
     archiveTitle: "Past issues",
     guideFor: "learning guide",
     quickstart: "Run it in 5 minutes",
+    onList: (l: string) => (l === "all" ? "Overall trending" : `${LIST_NAME[l] ?? l} trending`),
     quickstartNote: "Install / run commands lifted from the README — read before you paste",
     quickstartStep: (n: number) => `Snippet ${n}`,
     rss: "RSS feed",

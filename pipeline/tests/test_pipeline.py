@@ -150,3 +150,46 @@ def test_quickstart_skips_maintainer_sections():
 
     readme = "## Release maintenance\n\n```bash\n./scripts/bump.sh patch\n```\n\n## 0 of 216\n\n```bash\ngit clone x\ncd x\n```\n"
     assert quickstart(readme) == [{"label": "", "code": "git clone x\ncd x"}]
+
+
+def _items(prefix, n, lang=None):
+    return [RawItem(source="github_trending", owner=prefix, name=f"r{i}", url="", language=lang, rank=i + 1) for i in range(n)]
+
+
+def test_merge_lists_blends_and_dedupes():
+    from lfg.sources.github_trending import merge_lists
+
+    overall = _items("all", 10)
+    py = [RawItem(source="github_trending", owner="all", name="r0", url="")] + _items("py", 5, "Python")  # all/r0 is on both
+    rs = _items("rs", 5, "Rust")
+    out = merge_lists({"": overall, "python": py, "rust": rs}, limit=10)
+    names = [i.full_name for i in out]
+    assert len(out) == 10 and len(set(names)) == 10
+    assert names[:6] == [f"all/r{i}" for i in range(6)]          # 60% from the overall list, in order
+    assert names[6:] == ["py/r0", "rs/r0", "py/r1", "rs/r1"]     # then round-robin, skipping the duplicate
+    assert out[0].lists == ["all", "python"]
+    assert [i.rank for i in out] == list(range(1, 11))
+
+
+def test_merge_lists_overall_only():
+    from lfg.sources.github_trending import merge_lists
+
+    out = merge_lists({"": _items("all", 30)}, limit=25)
+    assert len(out) == 25 and out[-1].full_name == "all/r24"
+
+
+def test_balance_caps_one_category():
+    from types import SimpleNamespace
+
+    from lfg.run import balance
+
+    def rep(i, cat):
+        return SimpleNamespace(id=f"x/{i}", rank=i, guide=SimpleNamespace(category=cat))
+
+    reports = [rep(i, "agent-skill") for i in range(6)] + [rep(i, f"cat{i}") for i in range(6, 10)]
+    out = balance(reports, limit=6, cap_ratio=0.35)  # cap = 2
+    assert [r.id for r in out] == ["x/0", "x/1", "x/6", "x/7", "x/8", "x/9"]
+    assert [r.rank for r in out] == [1, 2, 3, 4, 5, 6]
+    # Not enough other projects → top up from the overflow, keeping the original order.
+    out = balance([rep(i, "agent-skill") for i in range(5)], limit=4)
+    assert [r.id for r in out] == ["x/0", "x/1", "x/2", "x/3"]

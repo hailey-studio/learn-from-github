@@ -36,6 +36,8 @@ export type Repo = {
   guide: Guide;
   /** Shell commands lifted from the README's install / quick start sections. Older weeks may lack it. */
   quickstart?: { label: string; code: string }[];
+  /** Trending lists it appeared on: "all" or a language slug like "python". */
+  lists?: string[];
 };
 
 export type Week = {
