@@ -16,7 +16,7 @@
 - [x] 7. 详情页：「同类项目」推荐（同分类/共同技术），上一个/下一个
 - [x] 8. 质量：网页加 vitest（i18n、`lib/trends.ts` 的 computeTrends、RepoGrid 的 haystack/matches、`lib/related.ts`），GitHub Actions 加 PR/push 时跑测试的 `ci.yml`
 - [x] 9. 规则分析器打磨：再看一遍本周项目的指南，挑出写得空泛/错的，改模板和关键词。已知错分：`petabyt/clanker-rkqemu`（QEMU 模拟器）被分成 web-app，`gary23w/f-ck_data_brokers`（隐私脚本）被分成 ai-agent；`one_liner` 开头重复了分类名（「开发者工具 · …」），卡片上和分类标签重复了
-- [ ] 10. 邮件模板：手机端排版、深色模式、退订链接位置；加一小节「本周 Show HN」（现在邮件只取前 8 名，HN 项目排在 25 名之后进不去）；用 preview 检查
+- [x] 10. 邮件模板：手机端排版、深色模式、退订链接位置；加一小节「本周 Show HN」（现在邮件只取前 8 名，HN 项目排在 25 名之后进不去）；用 preview 检查
 - [ ] 11. README / CLAUDE.md 更新：截图、架构图、部署说明
 
 ## 早上要奇奇做的事
@@ -33,3 +33,4 @@
 - 7 ✅ 详情页底部「同类项目」（`lib/related.ts`：同类 +3、每个共同技术 +1（最多 3）、同语言 +1，至少 2 分才推荐，跨所有周去重），每张卡写明原因（「同一类 ｜ 都用了 React · Vitest」）；再下面是本周「上一个 / 下一个」。
 - 8 ✅ 网页加了 vitest：13 个测试（`lib/__tests__/`：趋势计算、同类推荐、搜索、中英文案 key 一致）；搜索函数从 RepoGrid 挪到 `lib/search.ts` 方便测。`npm test` / `npm run typecheck` / `npm run lint`（lint 现在 0 警告）。新增 `.github/workflows/ci.yml`：每次 push / PR 自动跑 pytest + 邮件渲染 + 网页 typecheck/lint/test/build。（还没在 GitHub 上真跑过，推上去后看 Actions 页。）
 - 9 ✅ 分析器打磨（逐个看了本周 30 个）：修好 4 个错分——minimind→模型/训练、modern-web-guidance→Agent Skill、data_brokers→安全/隐私（分类名改成「安全 / 隐私」）、rkqemu→基础设施；顺手防住了 2 个改关键词带出来的新错分（HermesEnabler、token-tv）。一句话简介去掉了重复的分类名前缀，只取第一句；没描述的仓库用 README 第一句（openworker）；Show HN 项目的「为什么值得看」改成写 HN 分数和评论数（之前是「新增 ? 颗星」）；简历句改用通顺的名词（「一个安全 / 隐私工具」「一个 Agent Skill / MCP 插件」），中英文混排加空格。测试 21→23。
+- 10 ✅ 邮件：新增「本周 Show HN」小节（最多 4 个，带 HN 分数/评论链接）；主推只从热门榜选 8 个，开头写清「24 个热门 + 4 个 Show HN」。手机：窄屏自动缩小边距和标题、按钮变整行宽。深浅色：声明 color-scheme 防止 Apple Mail/Outlook 乱反色，浅色模式的客户端会看到浅色版本（其余保持深色）。退订改成「不想再收到？点这里退订」，底部加了「看趋势」。发信时附带纯文本版（`render_text`，预览存在 `data/digest-preview.txt`），有利于不进垃圾箱。在浏览器里按手机宽度 + 深色/浅色都看过。测试 23→25。

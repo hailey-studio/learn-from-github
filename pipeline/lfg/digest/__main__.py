@@ -26,35 +26,82 @@ COLORS = {"agent-skill": "#a78bfa", "ai-agent": "#7c9cff", "llm-app": "#5eead4",
 
 TEXT = {
     "zh": dict(title="本周 GitHub 上大家在做什么", trend="本周热门类型", learn="可以学：", difficulty="难度",
-               cta="看完整学习指南", all="在网页上看全部项目", unsubscribe="退订",
+               cta="看完整学习指南", all="在网页上看全部项目", trends="看趋势", unsubscribe="点这里退订",
+               unsub_lead="不想再收到？",
                footer="你收到这封邮件，是因为你订阅了 Learn from GitHub 周刊。",
-               intro="{n} 个热门项目，一共新增 {stars:,} 颗星。挑了最值得看的 {k} 个，每个都附了「一个人怎么做出类似的」。",
+               intro="本周 {n} 个热门项目，一共新增 {stars:,} 颗星。挑了最值得看的 {k} 个，每个都附了「一个人怎么做出类似的」。",
+               intro_hn="另外还有 {h} 个 Show HN 上大家自己做的新项目。",
+               hn_title="本周 Show HN", hn_note="Hacker News 上开发者自己做出来、拿出来展示的项目——比大厂项目更像你一个人能做的规模。",
+               hn_points="{p} 分 · {c} 条评论",
                subject="Learn from GitHub · {week}：{top}"),
     "en": dict(title="What GitHub is building this week", trend="Trending project types", learn="Learn:",
                difficulty="Difficulty", cta="Read the full guide", all="See every project on the web",
-               unsubscribe="Unsubscribe", footer="You're getting this because you subscribed to Learn from GitHub weekly.",
-               intro="{n} trending projects, {stars:,} new stars. Here are the {k} most worth your time, each with a solo build plan.",
+               trends="See the trends", unsubscribe="Unsubscribe here", unsub_lead="Had enough?",
+               footer="You're getting this because you subscribed to Learn from GitHub weekly.",
+               intro="{n} trending projects this week, {stars:,} new stars. Here are the {k} most worth your time, each with a solo build plan.",
+               intro_hn="Plus {h} things people built themselves, from Show HN.",
+               hn_title="Show HN this week", hn_note="Projects developers built and showed on Hacker News — closer to what one person can build than big-company repos.",
+               hn_points="{p} points · {c} comments",
                subject="Learn from GitHub · {week}: {top}"),
 }
 
 
-def render(week: dict, lang: str, site: str, top_k: int = 8, unsubscribe: str = "{{{RESEND_UNSUBSCRIBE_URL}}}") -> tuple[str, str]:
-    env = Environment(loader=FileSystemLoader(Path(__file__).parent), autoescape=select_autoescape(["html"]))
-    t = dict(TEXT[lang])
-    repos = week["repos"][:top_k]
-    t["intro"] = t["intro"].format(n=len(week["repos"]), stars=week["summary"]["total_new_stars"], k=len(repos))
-    subject = t["subject"].format(week=week["week"], top=", ".join(r["name"] for r in repos[:3]))
+def pick(week: dict, top_k: int = 8, hn_k: int = 4) -> tuple[list[dict], list[dict]]:
+    """Main picks = the trending list's top k; Show HN gets its own short section (it ranks after trending)."""
+    trending = [r for r in week["repos"] if r.get("source", "github_trending") != "hn_show"]
+    show_hn = [r for r in week["repos"] if r.get("source") == "hn_show" and r.get("meta", {}).get("hn_id")]
+    return trending[:top_k], show_hn[:hn_k]
 
-    def cat_label(k: str) -> str:
-        zh, en, _ = CATEGORIES.get(k, (k, k, {}))
-        return zh if lang == "zh" else en
+
+def _texts(week: dict, lang: str, top_k: int, hn_k: int):
+    t = dict(TEXT[lang])
+    repos, show_hn = pick(week, top_k, hn_k)
+    n_trending = sum(1 for r in week["repos"] if r.get("source", "github_trending") != "hn_show")
+    t["intro"] = t["intro"].format(n=n_trending, stars=week["summary"]["total_new_stars"], k=len(repos))
+    if show_hn:
+        t["intro"] += ("" if lang == "zh" else " ") + t["intro_hn"].format(h=len(show_hn))
+    subject = t["subject"].format(week=week["week"], top=", ".join(r["name"] for r in repos[:3]))
+    return t, repos, show_hn, subject
+
+
+def _cat_label(k: str, lang: str) -> str:
+    zh, en, _ = CATEGORIES.get(k, (k, k, {}))
+    return zh if lang == "zh" else en
+
+
+def render(week: dict, lang: str, site: str, top_k: int = 8, unsubscribe: str = "{{{RESEND_UNSUBSCRIBE_URL}}}",
+           hn_k: int = 4) -> tuple[str, str]:
+    env = Environment(loader=FileSystemLoader(Path(__file__).parent), autoescape=select_autoescape(["html"]))
+    t, repos, show_hn, subject = _texts(week, lang, top_k, hn_k)
 
     html = env.get_template("template.html").render(
-        lang=lang, t=t, week=week["week"], repos=repos, site=site.rstrip("/"), colors=COLORS, cat_label=cat_label,
-        categories=list(week["summary"]["categories"].items()), subject=subject, unsubscribe=unsubscribe,
-        preheader=t["intro"],
+        lang=lang, t=t, week=week["week"], repos=repos, show_hn=show_hn, site=site.rstrip("/"), colors=COLORS,
+        cat_label=lambda k: _cat_label(k, lang), categories=list(week["summary"]["categories"].items()),
+        subject=subject, unsubscribe=unsubscribe, preheader=t["intro"],
     )
     return subject, html
+
+
+def render_text(week: dict, lang: str, site: str, top_k: int = 8, unsubscribe: str = "{{{RESEND_UNSUBSCRIBE_URL}}}",
+                hn_k: int = 4) -> str:
+    """Plain-text alternative (some clients and spam filters look for one)."""
+    t, repos, show_hn, _ = _texts(week, lang, top_k, hn_k)
+    site = site.rstrip("/")
+    out = [f"Learn from GitHub · {week['week']}", t["title"], "", t["intro"], ""]
+    for r in repos:
+        out += [f"#{r['rank']} {r['id']}  [{_cat_label(r['guide']['category'], lang)}]",
+                f"   {r['guide']['one_liner'][lang] or r['description']}",
+                f"   {t['learn']} {r['guide']['learn'][lang][0]}",
+                f"   {site}/{lang}/repo/{r['owner']}/{r['name']}", ""]
+    if show_hn:
+        out += [f"— {t['hn_title']} —", ""]
+        for r in show_hn:
+            out += [f"{r['id']}  ({t['hn_points'].format(p=r['meta']['hn_points'], c=r['meta'].get('hn_comments', 0))})",
+                    f"   {r['guide']['one_liner'][lang] or r['description']}",
+                    f"   {site}/{lang}/repo/{r['owner']}/{r['name']}", ""]
+    out += [f"{t['all']}: {site}/{lang}", f"{t['trends']}: {site}/{lang}/trends", "", t["footer"],
+            f"{t['unsub_lead']} {t['unsubscribe']}: {unsubscribe}"]
+    return "\n".join(out) + "\n"
 
 
 def audience_contacts(resend, audience_id: str) -> list[dict]:
@@ -78,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     for lang, name in (("zh", "digest-preview.html"), ("en", "digest-preview.en.html")):
         subject, html = render(week, lang, site, unsubscribe="#")
         (DATA / name).write_text(html, encoding="utf-8")
+        (DATA / name.replace(".html", ".txt")).write_text(render_text(week, lang, site, unsubscribe="#"), encoding="utf-8")
         print(f"preview [{lang}] {subject} → data/{name}", file=sys.stderr)
 
     if not args.send:
@@ -107,7 +155,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         seen.add(email.lower())
         subject, html = render(week, lang, site)
-        resend.Emails.send({"from": sender, "to": [email], "subject": subject, "html": html})
+        resend.Emails.send({"from": sender, "to": [email], "subject": subject, "html": html,
+                            "text": render_text(week, lang, site)})
         sent += 1
     print(f"sent {sent} emails", file=sys.stderr)
     return 0

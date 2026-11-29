@@ -31,3 +31,33 @@ def test_learn_prefers_framework_over_language():
     w = _week()
     first = w["repos"][0]["guide"]["learn"]["en"][0]
     assert "Python" not in first.split()[1:3]  # not the generic "Written in Python" note
+
+
+def _with_hn(w):
+    import copy
+    hn = copy.deepcopy(w["repos"][0])
+    hn.update(id="me/side", owner="me", name="side", source="hn_show", rank=2,
+              meta={"hn_id": "4242", "hn_points": 120, "hn_comments": 33})
+    return {**w, "repos": w["repos"] + [hn]}
+
+
+def test_show_hn_gets_its_own_section():
+    from lfg.digest.__main__ import pick, render_text
+
+    w = _with_hn(_week())
+    main, hn = pick(w, top_k=8)
+    assert [r["id"] for r in main] == ["acme/tool<x>"] and [r["id"] for r in hn] == ["me/side"]
+    for lang in ("zh", "en"):
+        _, html = render(w, lang, "https://x.dev")
+        assert "news.ycombinator.com/item?id=4242" in html and "120" in html
+        assert "https://x.dev/" + lang + "/trends" in html
+        assert 'name="color-scheme"' in html and "@media (max-width: 520px)" in html
+        text = render_text(w, lang, "https://x.dev", unsubscribe="U")
+        assert "me/side" in text and "https://x.dev/" + lang + "/repo/me/side" in text and text.rstrip().endswith("U")
+        assert "<a " not in text and "<td" not in text and "&nbsp;" not in text  # plain text, no template markup
+    assert "Show HN" in render(w, "en", "https://x.dev")[1]
+
+
+def test_no_show_hn_section_when_none():
+    _, html = render(_week(), "en", "https://x.dev")
+    assert "news.ycombinator.com" not in html
