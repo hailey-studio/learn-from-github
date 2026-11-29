@@ -39,3 +39,14 @@ export function neighbors(target: Repo, week: Week): { prev: Repo | null; next: 
   const i = list.findIndex((r) => r.id === target.id);
   return { prev: i > 0 ? list[i - 1] : null, next: i >= 0 && i < list.length - 1 ? list[i + 1] : null };
 }
+
+/**
+ * Easier projects to warm up with before tackling `target`: lower difficulty, and either the same category
+ * or at least one shared technology. Easiest first, then most related, then newest week / best rank.
+ */
+export function easierAlternatives(target: Repo, weeks: Week[], n = 3): Related[] {
+  return relatedRepos(target, weeks, Infinity)
+    .filter((x) => x.repo.guide.difficulty < target.guide.difficulty && (x.sameCategory || x.sharedTech.length > 0))
+    .sort((a, b) => a.repo.guide.difficulty - b.repo.guide.difficulty || b.score - a.score)
+    .slice(0, n);
+}

@@ -97,6 +97,7 @@ export default function WeekView({ week, lang }: { week: Week; lang: Lang }) {
             sortBy: d.sortBy,
             sorts: d.sorts,
             showHn: d.showHn,
+            beginner: d.beginner,
             hnPoints: d.hnPoints,
           }}
         />

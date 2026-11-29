@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { neighbors, relatedRepos } from "../related";
+import { easierAlternatives, neighbors, relatedRepos } from "../related";
 import { repo, week } from "./fixtures";
 
 describe("relatedRepos", () => {
@@ -36,5 +36,26 @@ describe("relatedRepos", () => {
     expect(neighbors(first, w)).toEqual({ prev: null, next: second });
     expect(neighbors(second, w)).toEqual({ prev: first, next: third });
     expect(neighbors(w.repos[4], w).next).toBeNull();
+  });
+});
+
+describe("easierAlternatives", () => {
+  const hard = repo("me/hard", { category: "ai-agent", language: "Python", difficulty: 5, techs: ["FastAPI", "React"] });
+  const w = week("2026-W48", [
+    hard,
+    repo("a/easy-same-cat", { category: "ai-agent", difficulty: 2 }),
+    repo("b/easiest-shared", { category: "cli", language: "Python", difficulty: 1, techs: ["FastAPI"] }),
+    repo("c/harder", { category: "ai-agent", difficulty: 5 }),
+    repo("d/easy-unrelated", { category: "cli", difficulty: 1 }),
+    repo("e/mid-same-cat", { category: "ai-agent", difficulty: 4, techs: ["React"] }),
+  ]);
+
+  it("only suggests easier, related projects — easiest first", () => {
+    expect(easierAlternatives(hard, [w]).map((x) => x.repo.id)).toEqual(["b/easiest-shared", "a/easy-same-cat", "e/mid-same-cat"]);
+  });
+
+  it("returns nothing for the easiest project", () => {
+    const easiest = w.repos.find((r) => r.id === "b/easiest-shared")!;
+    expect(easierAlternatives(easiest, [w])).toEqual([]);
   });
 });

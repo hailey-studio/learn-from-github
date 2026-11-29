@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
 import { CategoryTag, Difficulty, SectionTitle, Star } from "@/components/ui";
 import { allRepoParams, findRepo, getAllWeeks } from "@/lib/data";
-import { neighbors, relatedRepos } from "@/lib/related";
+import { easierAlternatives, neighbors, relatedRepos } from "@/lib/related";
 import { KIND, LANGS, fmt, isLang, t } from "@/lib/i18n";
 import { langAlternates } from "@/lib/site";
 import type { Lang, Tech } from "@/lib/types";
@@ -54,7 +54,12 @@ export default async function RepoPage({ params }: P) {
   const g = r.guide;
   const d = t(lang);
 
-  const related = relatedRepos(r, getAllWeeks());
+  const allWeeks = getAllWeeks();
+  const easier = g.difficulty >= 3 ? easierAlternatives(r, allWeeks) : [];
+  const easierIds = new Set(easier.map((x) => x.repo.id));
+  const related = relatedRepos(r, allWeeks, 6)
+    .filter((x) => !easierIds.has(x.repo.id))
+    .slice(0, 3);
   const { prev, next } = neighbors(r, week);
 
   const byKind = new Map<string, Tech[]>();
@@ -219,6 +224,31 @@ export default async function RepoPage({ params }: P) {
           {g.analyzer === "rules" && <p className="px-1 text-xs leading-relaxed text-faint">{d.rulesNote}</p>}
         </aside>
       </div>
+
+      {easier.length > 0 && (
+        <section>
+          <SectionTitle note={d.easierNote}>{d.easier}</SectionTitle>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {easier.map((x) => (
+              <Link
+                key={x.repo.id}
+                href={`/${lang}/repo/${x.repo.owner}/${x.repo.name}`}
+                className="card card-hover flex flex-col gap-2 p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate text-sm font-medium">
+                    <span className="text-muted">{x.repo.owner} / </span>
+                    {x.repo.name}
+                  </span>
+                  <Difficulty value={x.repo.guide.difficulty} />
+                </div>
+                <p className="line-clamp-2 text-xs leading-relaxed text-muted">{x.repo.guide.one_liner[lang]}</p>
+                <p className="mt-auto text-xs text-faint">{x.repo.guide.hours[lang].split(/[（(]/)[0].trim()}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section>

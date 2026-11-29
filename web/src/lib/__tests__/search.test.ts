@@ -24,3 +24,10 @@ describe("search", () => {
     expect(matches(hay, "")).toBe(true);
   });
 });
+
+describe("isBeginnerFriendly", () => {
+  it("is difficulty ≤ 2", async () => {
+    const { isBeginnerFriendly } = await import("../../components/RepoGrid");
+    expect([1, 2, 3].map((d) => isBeginnerFriendly(repo("a/b", { difficulty: d })))).toEqual([true, true, false]);
+  });
+});

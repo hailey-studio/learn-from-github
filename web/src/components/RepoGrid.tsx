@@ -19,12 +19,15 @@ type Labels = {
   sortBy: string;
   sorts: { rank: string; stars: string; easy: string };
   showHn: string;
+  beginner: string;
   hnPoints: string; // template with {n}
 };
 
 type Sort = "rank" | "stars" | "easy";
 
 const HN = "__hn"; // pseudo-category for the Show HN chip
+const EASY = "__easy"; // pseudo-category: difficulty ≤ 2
+export const isBeginnerFriendly = (r: Repo) => r.guide.difficulty <= 2;
 
 
 export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang: Lang; labels: Labels }) {
@@ -35,6 +38,7 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [repos]);
   const hnCount = useMemo(() => repos.filter((r) => r.lists?.includes("hn")).length, [repos]);
+  const easyCount = useMemo(() => repos.filter(isBeginnerFriendly).length, [repos]);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("rank");
   const input = useRef<HTMLInputElement>(null);
@@ -54,7 +58,8 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
   }, []);
 
   const shown = useMemo(() => {
-    const inCat = (r: Repo) => !cat || (cat === HN ? !!r.lists?.includes("hn") : r.guide.category === cat);
+    const inCat = (r: Repo) =>
+      !cat || (cat === HN ? !!r.lists?.includes("hn") : cat === EASY ? isBeginnerFriendly(r) : r.guide.category === cat);
     const list = repos.filter((r) => inCat(r) && matches(hays.get(r.id)!, q));
     if (sort === "stars") list.sort((a, b) => b.stars_period - a.stars_period);
     else if (sort === "easy") list.sort((a, b) => a.guide.difficulty - b.guide.difficulty || a.rank - b.rank);
@@ -107,6 +112,11 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
         <button className={chip(cat === null)} onClick={() => setCat(null)} aria-pressed={cat === null}>
           {labels.all} <span className="text-faint">{repos.length}</span>
         </button>
+        {easyCount > 0 && (
+          <button className={chip(cat === EASY)} onClick={() => setCat(cat === EASY ? null : EASY)} aria-pressed={cat === EASY}>
+            <span className="text-accent-2">●</span> {labels.beginner} <span className="text-faint">{easyCount}</span>
+          </button>
+        )}
         {cats.map(([k, n]) => (
           <button key={k} className={chip(cat === k)} onClick={() => setCat(cat === k ? null : k)} aria-pressed={cat === k}>
             {CATEGORY[k]?.[lang] ?? k} <span className="text-faint">{n}</span>
