@@ -1,0 +1,26 @@
+# 夜班清单（Claude 自己跑）
+
+规则：
+- 每轮只做 **一项**，做完：`pytest` 全过 + `npm run build` 通过 + 浏览器里看一眼 → `git commit` → 在下面打勾、写一行结果。
+- 不发邮件、不碰账号/密码/token、不接 LLM、不改 GitHub/Vercel 设置。
+- push 试一次；失败就只留本地 commit，早上奇奇在 GitHub Desktop 里点 Push。
+- 一项做不动（缺权限/要人决定）就写进「早上要奇奇做的事」，跳到下一项。
+
+## 待做（从上往下）
+- [x] 1. 网页端：每页 SEO metadata（title/description/openGraph）、`sitemap.xml`、`robots.txt`、`/[lang]/feed.xml` RSS
+- [ ] 2. 网页端：首页搜索框（按名字/技术/分类过滤），手机宽度排版检查
+- [ ] 3. 流水线：README 里抽「快速开始」命令（install / run 代码块），详情页显示「5 分钟跑起来」
+- [ ] 4. 流水线：多抓几个榜（总榜 + python / typescript / rust 语言榜），去重后取前 N，分类更均衡
+- [ ] 5. 新数据源：Hacker News「Show HN」（Algolia 公开接口，不要 key），走 Source 接口；网页上标来源
+- [ ] 6. 趋势页 `/[lang]/trends`：跨周统计（分类/语言/技术的变化），只有一周时也能看
+- [ ] 7. 详情页：「同类项目」推荐（同分类/共同技术），上一个/下一个
+- [ ] 8. 质量：网页加 vitest（i18n、data 工具函数），GitHub Actions 加 PR/push 时跑测试的 `ci.yml`
+- [ ] 9. 规则分析器打磨：再看一遍本周 15 个项目的指南，挑出写得空泛/错的，改模板和关键词
+- [ ] 10. 邮件模板：手机端排版、深色模式、退订链接位置；用 preview 检查
+- [ ] 11. README / CLAUDE.md 更新：截图、架构图、部署说明
+
+## 早上要奇奇做的事
+- 把 Vercel 上的真实网址发给 Claude（vercel.com → learn-from-github 项目 → Domains）。`learn-from-github.vercel.app` 是别人的。
+
+## 进度记录
+- 1 ✅ SEO：每页 title/description/OG/hreflang，`/sitemap.xml`、`/robots.txt`、`/zh/feed.xml` `/en/feed.xml`。网址在 Vercel 上自动用项目的正式域名（`VERCEL_PROJECT_PRODUCTION_URL`），不用手动配。

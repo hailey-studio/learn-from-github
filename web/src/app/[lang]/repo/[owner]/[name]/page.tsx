@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
 import { CategoryTag, Difficulty, SectionTitle, Star } from "@/components/ui";
 import { allRepoParams, findRepo } from "@/lib/data";
-import { KIND, LANGS, fmt, t } from "@/lib/i18n";
+import { KIND, LANGS, fmt, isLang, t } from "@/lib/i18n";
+import { langAlternates } from "@/lib/site";
 import type { Lang, Tech } from "@/lib/types";
 
 type P = { params: Promise<{ lang: string; owner: string; name: string }> };
@@ -13,9 +14,21 @@ export const dynamicParams = false;
 export const generateStaticParams = () => LANGS.flatMap((lang) => allRepoParams().map((p) => ({ lang, ...p })));
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { owner, name } = await params;
+  const { lang: l, owner, name } = await params;
+  const lang: Lang = isLang(l) ? l : "zh";
   const hit = findRepo(owner, name);
-  return hit ? { title: hit.repo.id, description: hit.repo.description } : {};
+  if (!hit) return {};
+  const r = hit.repo;
+  const title = `${r.id} · ${t(lang).guideFor}`;
+  const description = r.guide.one_liner[lang];
+  const path = `/repo/${r.owner}/${r.name}`;
+  return {
+    title,
+    description,
+    alternates: langAlternates(path, lang),
+    openGraph: { type: "article", title, description, url: `/${lang}${path}` },
+    twitter: { card: "summary", title, description },
+  };
 }
 
 function Bullets({ items, marker = "•" }: { items: string[]; marker?: string }) {

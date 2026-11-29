@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getIndex } from "@/lib/data";
-import { t } from "@/lib/i18n";
+import { isLang, t } from "@/lib/i18n";
+import { langAlternates } from "@/lib/site";
 import type { Lang } from "@/lib/types";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang: l } = await params;
+  const lang: Lang = isLang(l) ? l : "zh";
+  return { title: t(lang).archiveTitle, alternates: langAlternates("/archive", lang) };
+}
 
 export default async function Archive({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = (await params) as { lang: Lang };

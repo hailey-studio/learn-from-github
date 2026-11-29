@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LANGS, isLang, t } from "@/lib/i18n";
+import { SITE_URL, langAlternates } from "@/lib/site";
 import "../globals.css";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -14,7 +15,22 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = t(isLang(lang) ? lang : "zh");
-  return { title: { default: d.brand, template: `%s · ${d.brand}` }, description: d.tagline };
+  const l = isLang(lang) ? lang : "zh";
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: d.brand, template: `%s · ${d.brand}` },
+    description: d.tagline,
+    alternates: langAlternates("", l),
+    openGraph: {
+      type: "website",
+      siteName: d.brand,
+      title: d.brand,
+      description: d.tagline,
+      locale: l === "zh" ? "zh_CN" : "en_US",
+      url: `/${l}`,
+    },
+    twitter: { card: "summary", title: d.brand, description: d.tagline },
+  };
 }
 
 export default async function LangLayout({
@@ -57,7 +73,12 @@ export default async function LangLayout({
           </div>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
-        <footer className="mx-auto max-w-6xl px-4 pb-10 text-xs text-faint sm:px-6">{d.footer}</footer>
+        <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pb-10 text-xs text-faint sm:px-6">
+          <span>{d.footer}</span>
+          <a href={`/${lang}/feed.xml`} className="hover:text-ink">
+            {d.rss}
+          </a>
+        </footer>
       </body>
     </html>
   );
