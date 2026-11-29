@@ -3,6 +3,8 @@
 **Every week, turn GitHub Trending and Show HN into learning guides and solo side-project plans.**
 每周把 GitHub 热门项目和 Show HN 新作变成「学习指南 + 一个人能做的项目方案」，中英双语。
 
+**Live: https://hailey-studio.github.io/learn-from-github/**
+
 ![This week's dashboard](docs/screenshots/home.jpg)
 
 | Per-repo guide | Trends across weeks |

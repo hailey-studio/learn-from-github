@@ -20,8 +20,8 @@
 - [x] 11. README / CLAUDE.md 更新：截图、架构图、部署说明
 
 ## 早上要奇奇做的事
-- **Vercel 上其实还没有这个项目**：Claude 在浏览器里看了你的 Vercel 账号（zihuiqz-5866），只有 my-calendar 和一个 6 月的 `--`。要部署：先 Push（下一条），然后 vercel.com → Add New → Project → Import `hailey-studio/learn-from-github` → **Root Directory 选 `web`** → Deploy。完成后把网址发给 Claude。（导入要授权 GitHub，所以留给你做。）`learn-from-github.vercel.app` 是别人的。
-- 打开 GitHub Desktop → learn-from-github → 点 **Push origin**（命令行没有推送权限，夜里的 commit 都在本地）。推上去 Vercel 会自动重新部署。
+- ~~**Vercel 上其实还没有这个项目**~~ 已改用 GitHub Pages 上线（见下方）。Vercel 连 GitHub 那一步没成功，以后想要「订阅」功能再接：Claude 在浏览器里看了你的 Vercel 账号（zihuiqz-5866），只有 my-calendar 和一个 6 月的 `--`。要部署：先 Push（下一条），然后 vercel.com → Add New → Project → Import `hailey-studio/learn-from-github` → **Root Directory 选 `web`** → Deploy。完成后把网址发给 Claude。（导入要授权 GitHub，所以留给你做。）`learn-from-github.vercel.app` 是别人的。
+- ~~打开 GitHub Desktop → 点 Push origin~~ 已推送（命令行没有推送权限，夜里的 commit 都在本地）。推上去 Vercel 会自动重新部署。
 
 ## 进度记录
 - 1 ✅ SEO：每页 title/description/OG/hreflang，`/sitemap.xml`、`/robots.txt`、`/zh/feed.xml` `/en/feed.xml`。网址在 Vercel 上自动用项目的正式域名（`VERCEL_PROJECT_PRODUCTION_URL`），不用手动配。
@@ -37,3 +37,9 @@
 - 11 ✅ README 重写：三张截图（首页 / 学习指南 / 趋势）、新的流程图、功能清单、部署步骤（Vercel Root Directory 选 web、GitHub 里要设的变量和密钥）。CLAUDE.md 按现在的结构更新（新数据源、--rebuild、web 的 lib 和测试、push 要用 GitHub Desktop 等）。`.env.example` 补了 `NEXT_PUBLIC_SITE_URL` 说明。
 
 **夜班结束：11 项全部完成。** 最终检查：pytest 25 个通过、vitest 13 个通过、typecheck / lint 0 问题、网页构建 77 页成功。
+
+## 上线（11-30 早上）
+- 网址：**https://hailey-studio.github.io/learn-from-github/**（自动跳到 /zh/）
+- 方式：GitHub Pages + `pages.yml`（静态导出）。每次 push、每周一数据更新后自动重新发布，不需要人管。
+- 验证：首页（中/英）、趋势页、往期、本周页、两个详情页、RSS（中英各 30 条）、sitemap（34 个网址）、robots 都是 200；`/` 跳转正常；CSS 加载；搜索、Show HN 筛选、卡片跳转、「5 分钟跑起来」在真浏览器里都能用；不存在的页面返回 404。GitHub 上的 CI 也跑通了。
+- 订阅框在静态版里显示「邮件订阅还没开通，敬请期待」（Pages 没有服务器跑 `/api/subscribe`）。
