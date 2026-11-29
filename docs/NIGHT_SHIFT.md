@@ -8,7 +8,7 @@
 
 ## 待做（从上往下）
 - [x] 1. 网页端：每页 SEO metadata（title/description/openGraph）、`sitemap.xml`、`robots.txt`、`/[lang]/feed.xml` RSS
-- [ ] 2. 网页端：首页搜索框（按名字/技术/分类过滤），手机宽度排版检查
+- [x] 2. 网页端：首页搜索框（按名字/技术/分类过滤），手机宽度排版检查
 - [ ] 3. 流水线：README 里抽「快速开始」命令（install / run 代码块），详情页显示「5 分钟跑起来」
 - [ ] 4. 流水线：多抓几个榜（总榜 + python / typescript / rust 语言榜），去重后取前 N，分类更均衡
 - [ ] 5. 新数据源：Hacker News「Show HN」（Algolia 公开接口，不要 key），走 Source 接口；网页上标来源
@@ -20,8 +20,9 @@
 - [ ] 11. README / CLAUDE.md 更新：截图、架构图、部署说明
 
 ## 早上要奇奇做的事
-- 把 Vercel 上的真实网址发给 Claude（vercel.com → learn-from-github 项目 → Domains）。`learn-from-github.vercel.app` 是别人的。
+- **Vercel 上其实还没有这个项目**：Claude 在浏览器里看了你的 Vercel 账号（zihuiqz-5866），只有 my-calendar 和一个 6 月的 `--`。要部署：先 Push（下一条），然后 vercel.com → Add New → Project → Import `hailey-studio/learn-from-github` → **Root Directory 选 `web`** → Deploy。完成后把网址发给 Claude。（导入要授权 GitHub，所以留给你做。）`learn-from-github.vercel.app` 是别人的。
 - 打开 GitHub Desktop → learn-from-github → 点 **Push origin**（命令行没有推送权限，夜里的 commit 都在本地）。推上去 Vercel 会自动重新部署。
 
 ## 进度记录
 - 1 ✅ SEO：每页 title/description/OG/hreflang，`/sitemap.xml`、`/robots.txt`、`/zh/feed.xml` `/en/feed.xml`。网址在 Vercel 上自动用项目的正式域名（`VERCEL_PROJECT_PRODUCTION_URL`），不用手动配。
+- 2 ✅ 首页搜索框（名字/描述/技术/分类/topics，多个词都要命中；按 `/` 聚焦，Esc 清空）+ 排序（热度 / 本周新增星 / 最容易上手）+ 无结果提示。手机 375px 宽检查：首页和详情页都没有横向溢出。

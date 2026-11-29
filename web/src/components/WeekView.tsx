@@ -79,7 +79,18 @@ export default function WeekView({ week, lang }: { week: Week; lang: Lang }) {
         <RepoGrid
           repos={week.repos}
           lang={lang}
-          labels={{ all: d.all, difficulty: d.difficulty, soloTime: d.soloTime, thisPeriod: d.thisPeriod, viewGuide: d.viewGuide }}
+          labels={{
+            all: d.all,
+            difficulty: d.difficulty,
+            soloTime: d.soloTime,
+            thisPeriod: d.thisPeriod,
+            viewGuide: d.viewGuide,
+            search: d.search,
+            noResults: d.noResults,
+            clear: d.clear,
+            sortBy: d.sortBy,
+            sorts: d.sorts,
+          }}
         />
       </section>
 

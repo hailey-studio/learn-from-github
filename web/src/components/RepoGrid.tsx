@@ -1,12 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORY, fmt } from "@/lib/i18n";
 import type { Lang, Repo } from "@/lib/types";
 import { CategoryTag, Difficulty, Star } from "./ui";
 
-type Labels = { all: string; difficulty: string; soloTime: string; thisPeriod: string; viewGuide: string };
+type Labels = {
+  all: string;
+  difficulty: string;
+  soloTime: string;
+  thisPeriod: string;
+  viewGuide: string;
+  search: string;
+  noResults: string;
+  clear: string;
+  sortBy: string;
+  sorts: { rank: string; stars: string; easy: string };
+};
+
+type Sort = "rank" | "stars" | "easy";
+
+/** Lower-cased text a repo can be found by: name, description, language, stack, topics, category in both languages. */
+export function haystack(r: Repo): string {
+  const cat = CATEGORY[r.guide.category];
+  return [
+    r.id,
+    r.description,
+    r.language ?? "",
+    ...r.stack.map((s) => s.name),
+    ...r.topics,
+    cat?.zh ?? "",
+    cat?.en ?? "",
+    r.guide.one_liner.zh,
+    r.guide.one_liner.en,
+  ]
+    .join(" \n ")
+    .toLowerCase();
+}
+
+/** Every whitespace-separated term must match somewhere. */
+export function matches(hay: string, query: string): boolean {
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return terms.every((t) => hay.includes(t));
+}
 
 export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang: Lang; labels: Labels }) {
   const [cat, setCat] = useState<string | null>(null);
@@ -15,7 +52,31 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
     repos.forEach((r) => m.set(r.guide.category, (m.get(r.guide.category) ?? 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [repos]);
-  const shown = cat ? repos.filter((r) => r.guide.category === cat) : repos;
+  const [q, setQ] = useState("");
+  const [sort, setSort] = useState<Sort>("rank");
+  const input = useRef<HTMLInputElement>(null);
+  const hays = useMemo(() => new Map(repos.map((r) => [r.id, haystack(r)])), [repos]);
+
+  // "/" focuses the search box, like GitHub.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !el.isContentEditable) {
+        e.preventDefault();
+        input.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const shown = useMemo(() => {
+    const list = repos.filter((r) => (!cat || r.guide.category === cat) && matches(hays.get(r.id)!, q));
+    if (sort === "stars") list.sort((a, b) => b.stars_period - a.stars_period);
+    else if (sort === "easy") list.sort((a, b) => a.guide.difficulty - b.guide.difficulty || a.rank - b.rank);
+    else list.sort((a, b) => a.rank - b.rank);
+    return list;
+  }, [repos, hays, cat, q, sort]);
 
   const chip = (active: boolean) =>
     `rounded-full border px-3 py-1 text-sm transition-colors ${
@@ -24,6 +85,40 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
 
   return (
     <div>
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <label className="relative flex-1">
+          <span className="sr-only">{labels.search}</span>
+          <svg aria-hidden viewBox="0 0 20 20" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="9" cy="9" r="6" />
+            <path d="m14 14 4 4" strokeLinecap="round" />
+          </svg>
+          <input
+            ref={input}
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setQ("")}
+            placeholder={labels.search}
+            className="w-full rounded-xl border border-line bg-surface py-2.5 pl-9 pr-10 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none"
+          />
+          <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line px-1.5 font-mono text-[11px] text-faint sm:block">
+            /
+          </kbd>
+        </label>
+        <label className="flex items-center gap-2 text-sm text-muted">
+          <span className="shrink-0">{labels.sortBy}</span>
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as Sort)}
+            className="rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+          >
+            <option value="rank">{labels.sorts.rank}</option>
+            <option value="stars">{labels.sorts.stars}</option>
+            <option value="easy">{labels.sorts.easy}</option>
+          </select>
+        </label>
+      </div>
+
       <div className="mb-5 flex flex-wrap gap-2" role="toolbar">
         <button className={chip(cat === null)} onClick={() => setCat(null)} aria-pressed={cat === null}>
           {labels.all} <span className="text-faint">{repos.length}</span>
@@ -34,6 +129,21 @@ export default function RepoGrid({ repos, lang, labels }: { repos: Repo[]; lang:
           </button>
         ))}
       </div>
+
+      {shown.length === 0 && (
+        <div className="card flex flex-col items-center gap-3 p-10 text-center text-sm text-muted">
+          <p>{labels.noResults}</p>
+          <button
+            className="rounded-lg border border-line px-3 py-1.5 text-ink hover:border-accent"
+            onClick={() => {
+              setQ("");
+              setCat(null);
+            }}
+          >
+            {labels.clear}
+          </button>
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((r) => (
