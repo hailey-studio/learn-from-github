@@ -326,3 +326,64 @@ def test_every_detectable_tech_has_a_learning_note():
     assert not missing, f"add notes to lfg/analyze/tech_notes_extra.py for: {missing}"
     for name, (zh, en) in TECH_NOTES.items():
         assert zh.strip() and en.strip(), name
+
+
+def _valid_week():
+    import json as _json
+    return _json.loads((Path(__file__).parents[2] / "data" / "weeks" / "2026-W48.json").read_text(encoding="utf-8"))
+
+
+def test_validate_accepts_real_week_and_catches_breakage():
+    import copy
+
+    from lfg.validate import validate_week
+
+    good = _valid_week()
+    assert validate_week(good) == []
+
+    def broken(fn):
+        doc = copy.deepcopy(good)
+        fn(doc)
+        return " | ".join(validate_week(doc))
+
+    assert "difficulty: must be 1–5" in broken(lambda d: d["repos"][0]["guide"].update(difficulty=9))
+    assert "unknown 'nonsense'" in broken(lambda d: d["repos"][0]["guide"].update(category="nonsense"))
+    assert "one_liner.zh: empty" in broken(lambda d: d["repos"][0]["guide"]["one_liner"].update(zh=""))
+    assert "needs both zh and en" in broken(lambda d: d["repos"][0]["guide"].update(learn={"zh": ["x"]}))
+    assert "ranks must be" in broken(lambda d: d["repos"][1].update(rank=7))
+    assert "duplicate repo ids" in broken(lambda d: d["repos"][1].update(id=d["repos"][0]["id"]))
+    assert "!= owner/name" in broken(lambda d: d["repos"][0].update(id="x/y"))
+    assert "no repos" in broken(lambda d: d.update(repos=[]))
+    assert "stars: expected int" in broken(lambda d: d["repos"][0].update(stars="12k"))
+    hn = next(i for i, r in enumerate(good["repos"]) if r["source"] == "hn_show")
+    assert "Show HN item without" in broken(lambda d: d["repos"][hn].update(meta={}))
+
+
+def test_validate_all_checks_index(tmp_path):
+    import json as _json
+
+    from lfg.validate import validate_all
+
+    (tmp_path / "weeks").mkdir()
+    week = _valid_week()
+    (tmp_path / "weeks" / "2026-W48.json").write_text(_json.dumps(week), encoding="utf-8")
+    idx = {"latest": "2026-W48", "weeks": [{"week": "2026-W48", "count": len(week["repos"])}]}
+    (tmp_path / "index.json").write_text(_json.dumps(idx), encoding="utf-8")
+    assert validate_all(tmp_path) == []
+
+    idx["weeks"].append({"week": "2026-W47", "count": 3})
+    (tmp_path / "index.json").write_text(_json.dumps(idx), encoding="utf-8")
+    assert any("2026-W47.json is missing" in m for m in validate_all(tmp_path))
+
+
+def test_write_week_refuses_bad_data(tmp_path, monkeypatch):
+    import pytest
+
+    import lfg.run as run
+
+    monkeypatch.setattr(run, "DATA", tmp_path)
+    bad = _valid_week()["repos"][:1]
+    bad[0]["guide"]["difficulty"] = 0
+    with pytest.raises(ValueError, match="refusing to write"):
+        run.write_week("2026-W48", "weekly", ["github_trending"], bad, __import__("datetime").datetime.now())
+    assert not (tmp_path / "weeks" / "2026-W48.json").exists()

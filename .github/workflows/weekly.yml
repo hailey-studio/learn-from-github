@@ -33,6 +33,8 @@ jobs:
       - run: python -m lfg.run --since weekly
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate data before publishing it
+        run: python -m lfg.validate
       - name: Commit data
         working-directory: .
         run: |

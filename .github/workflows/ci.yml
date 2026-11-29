@@ -24,6 +24,8 @@ jobs:
           cache-dependency-path: pipeline/pyproject.toml
       - run: pip install -e ".[dev]"
       - run: pytest -q
+      - name: Committed data is valid
+        run: python -m lfg.validate
       - name: Digest renders from the committed data
         run: python -m lfg.digest
 

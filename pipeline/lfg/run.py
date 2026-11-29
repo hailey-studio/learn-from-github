@@ -20,6 +20,7 @@ from .enrich import enrich
 from .http import client
 from .models import RawItem, RepoReport
 from .narrative import narrative
+from .validate import validate_week
 from .sources import SOURCES
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -119,6 +120,9 @@ def write_week(week: str, since: str, sources: list[str], reports: list[dict], n
     summary["narrative"] = narrative(reports, previous_week(week))
     doc = {"week": week, "since": since, "sources": sources, "generated_at": now.isoformat(timespec="seconds"),
            "summary": summary, "repos": reports}
+    problems = validate_week(json.loads(json.dumps(doc)))  # round-trip so we check exactly what lands on disk
+    if problems:
+        raise ValueError(f"refusing to write {week}: " + "; ".join(problems[:10]))
     path = DATA / "weeks" / f"{week}.json"
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
