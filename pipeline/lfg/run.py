@@ -19,6 +19,7 @@ from .analyze.stack import detect_stack, guess_language, guess_language_from_rea
 from .enrich import enrich
 from .http import client
 from .models import RawItem, RepoReport
+from .narrative import narrative
 from .sources import SOURCES
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -104,10 +105,20 @@ def summarize(reports: list[dict]) -> dict:
     }
 
 
+def previous_week(week: str) -> list[dict] | None:
+    """Repos of the newest saved week before `week`, for week-over-week comparisons."""
+    older = sorted(p.stem for p in (DATA / "weeks").glob("*.json") if p.stem < week)
+    if not older:
+        return None
+    return json.loads((DATA / "weeks" / f"{older[-1]}.json").read_text(encoding="utf-8"))["repos"]
+
+
 def write_week(week: str, since: str, sources: list[str], reports: list[dict], now: datetime) -> Path:
     (DATA / "weeks").mkdir(parents=True, exist_ok=True)
+    summary = summarize(reports)
+    summary["narrative"] = narrative(reports, previous_week(week))
     doc = {"week": week, "since": since, "sources": sources, "generated_at": now.isoformat(timespec="seconds"),
-           "summary": summarize(reports), "repos": reports}
+           "summary": summary, "repos": reports}
     path = DATA / "weeks" / f"{week}.json"
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

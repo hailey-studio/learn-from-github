@@ -44,6 +44,9 @@
     <div class="accent" style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7c9cff;font-family:Menlo,Consolas,monospace;">Learn from GitHub · {{ week }}</div>
     <h1 class="h1 ink" style="margin:10px 0 8px;font-size:26px;line-height:1.3;font-weight:600;color:#e7e9f0;">{{ t.title }}</h1>
     <p class="muted" style="margin:0;font-size:15px;line-height:1.6;color:#8a92a6;">{{ t.intro }}</p>
+    {% if summary_text %}
+    <p class="ink card" style="margin:14px 0 0;padding:14px 16px;border-left:3px solid #7c9cff;background:#11141b;border-radius:8px;font-size:14px;line-height:1.7;color:#c9cdd8;">{{ summary_text }}</p>
+    {% endif %}
   </td></tr>
 
   <tr><td style="padding:0 8px 24px;">

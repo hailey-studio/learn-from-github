@@ -281,3 +281,33 @@ def test_guide_text_quality():
     g3 = RuleBasedAnalyzer().analyze(empty, Enriched(readme=readme), [], "ai-agent")
     assert g3.one_liner.en.startswith("OpenWorker is a framework")                # README fills a missing description
     assert first_sentence("word " * 60, 40).endswith("…") and len(first_sentence("word " * 60, 40)) <= 41
+
+
+def _rep(i, cat, lang="Python", diff=3, techs=(), source="github_trending", meta=None):
+    return {"id": f"o/r{i}", "rank": i, "source": source, "language": lang, "meta": meta or {},
+            "stack": [{"name": t, "kind": "frontend"} for t in techs], "guide": {"category": cat, "difficulty": diff}}
+
+
+def test_narrative_single_week():
+    from lfg.narrative import narrative
+
+    repos = [_rep(1, "agent-skill", techs=["React", "Vite"]), _rep(2, "agent-skill", "TypeScript", 1, ["React", "Vite"]),
+             _rep(3, "cli", "Go"), _rep(4, "cli", "Go", 2),
+             _rep(5, "web-app", source="hn_show", meta={"hn_points": 90})]
+    n = narrative(repos)
+    zh, en = " ".join(n["zh"]), " ".join(n["en"])
+    assert "Agent Skill / MCP" in zh and "4 个里占了 2 个（50%）" in zh and "其次是「命令行工具」" in zh
+    assert "Go" in zh and "React" in zh                     # top language / tech
+    assert "o/r2" in zh and "2 个项目难度不超过 2" in zh       # easiest, best rank first
+    assert "Show HN" in zh and "o/r5" in zh and "90" in en
+    assert "上周" not in zh and len(n["zh"]) == len(n["en"])  # no comparison without a previous week
+
+
+def test_narrative_compares_with_previous_week():
+    from lfg.narrative import narrative
+
+    prev = [_rep(i, "cli") for i in range(1, 5)]
+    now = [_rep(1, "ai-agent", techs=["Bun"]), _rep(2, "ai-agent", techs=["Bun"]), _rep(3, "ai-agent"), _rep(4, "cli")]
+    zh = " ".join(narrative(now, prev)["zh"])
+    assert "「AI Agent」涨得最快（+75 个百分点）" in zh and "「命令行工具」少了 75 个百分点" in zh
+    assert "Bun" in zh

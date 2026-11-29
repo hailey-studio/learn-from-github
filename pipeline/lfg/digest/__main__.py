@@ -64,6 +64,11 @@ def _texts(week: dict, lang: str, top_k: int, hn_k: int):
     return t, repos, show_hn, subject
 
 
+def _summary_text(week: dict, lang: str) -> str:
+    sentences = week.get("summary", {}).get("narrative", {}).get(lang, [])
+    return ("" if lang == "zh" else " ").join(sentences)
+
+
 def _cat_label(k: str, lang: str) -> str:
     zh, en, _ = CATEGORIES.get(k, (k, k, {}))
     return zh if lang == "zh" else en
@@ -77,7 +82,7 @@ def render(week: dict, lang: str, site: str, top_k: int = 8, unsubscribe: str = 
     html = env.get_template("template.html").render(
         lang=lang, t=t, week=week["week"], repos=repos, show_hn=show_hn, site=site.rstrip("/"), colors=COLORS,
         cat_label=lambda k: _cat_label(k, lang), categories=list(week["summary"]["categories"].items()),
-        subject=subject, unsubscribe=unsubscribe, preheader=t["intro"],
+        subject=subject, unsubscribe=unsubscribe, preheader=t["intro"], summary_text=_summary_text(week, lang),
     )
     return subject, html
 
@@ -88,6 +93,8 @@ def render_text(week: dict, lang: str, site: str, top_k: int = 8, unsubscribe: s
     t, repos, show_hn, _ = _texts(week, lang, top_k, hn_k)
     site = site.rstrip("/")
     out = [f"Learn from GitHub · {week['week']}", t["title"], "", t["intro"], ""]
+    if _summary_text(week, lang):
+        out += [_summary_text(week, lang), ""]
     for r in repos:
         out += [f"#{r['rank']} {r['id']}  [{_cat_label(r['guide']['category'], lang)}]",
                 f"   {r['guide']['one_liner'][lang] or r['description']}",

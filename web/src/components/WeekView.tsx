@@ -33,6 +33,12 @@ export default function WeekView({ week, lang }: { week: Week; lang: Lang }) {
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{d.weekTitle(week.week)}</h1>
           <p className="mt-3 max-w-2xl text-muted">{d.tagline}</p>
+          {!!s.narrative?.[lang]?.length && (
+            <div className="mt-6 max-w-3xl rounded-2xl border border-line bg-surface/60 p-5">
+              <p className="mb-2 text-xs font-medium uppercase tracking-wider text-accent">{d.weekSummary}</p>
+              <p className="text-[15px] leading-relaxed text-ink/90">{s.narrative[lang].join(lang === "zh" ? "" : " ")}</p>
+            </div>
+          )}
 
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((x) => (

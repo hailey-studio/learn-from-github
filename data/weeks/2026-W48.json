@@ -79,7 +79,21 @@
         3
       ]
     ],
-    "total_new_stars": 37552
+    "total_new_stars": 37552,
+    "narrative": {
+      "zh": [
+        "本周热门里最多的是「Agent Skill / MCP」，24 个里占了 7 个（29%），其次是「AI Agent」（4 个）。",
+        "语言上 TypeScript 最多（11 个），Python 第二（6 个）；最常见的技术是 Playwright、Zod、MCP。",
+        "想动手的话，有 13 个项目难度不超过 2，可以从 google-labs-code/stitch-skills 开始。",
+        "Show HN 上还有 6 个个人作品，最受欢迎的是 gary23w/f-ck_data_brokers（249 分）。"
+      ],
+      "en": [
+        "The biggest group this week is Agent skill / MCP: 7 of 24 trending projects (29%), followed by AI agent (4).",
+        "TypeScript is the most common language (11), then Python (6); the most used tech: Playwright, Zod, MCP.",
+        "13 projects are rated difficulty 2 or lower — google-labs-code/stitch-skills is a good first one to rebuild.",
+        "Plus 6 solo projects from Show HN; the most upvoted is gary23w/f-ck_data_brokers (249 points)."
+      ]
+    }
   },
   "repos": [
     {

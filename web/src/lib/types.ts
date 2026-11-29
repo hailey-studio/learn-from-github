@@ -52,6 +52,8 @@ export type Week = {
     languages: Record<string, number>;
     techs: [string, number][];
     total_new_stars: number;
+    /** Rule-written "what happened this week" sentences (older weeks may lack it). */
+    narrative?: Bi<string[]>;
   };
   repos: Repo[];
 };
