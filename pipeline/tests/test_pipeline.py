@@ -311,3 +311,18 @@ def test_narrative_compares_with_previous_week():
     zh = " ".join(narrative(now, prev)["zh"])
     assert "「AI Agent」涨得最快（+75 个百分点）" in zh and "「命令行工具」少了 75 个百分点" in zh
     assert "Bun" in zh
+
+
+def test_every_detectable_tech_has_a_learning_note():
+    """Every technology stack.py can report (and every language it can guess) gets a 'what to learn' note."""
+    from lfg.analyze import stack as S
+    from lfg.analyze.guide import TECH_NOTES
+
+    names = {v[0] for tbl in (S.JS, S.PY, S.RUST, S.GO) for v in tbl.values()}
+    names |= {v[0] for v in S.FILE_HINTS.values()}
+    names |= {lang for _, lang in S.LANG_FROM_MANIFEST} | set(S.FENCE_LANG.values())
+    names |= {"TypeScript", "JavaScript", "Python", "Go", "Rust", "C", "C++", "Swift", "Ruby", "Shell", "Objective-C"}
+    missing = sorted(n for n in names if n not in TECH_NOTES)
+    assert not missing, f"add notes to lfg/analyze/tech_notes_extra.py for: {missing}"
+    for name, (zh, en) in TECH_NOTES.items():
+        assert zh.strip() and en.strip(), name

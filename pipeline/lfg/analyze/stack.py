@@ -118,8 +118,6 @@ def deps_from_manifest(path: str, text: str) -> tuple[str, list[str]]:
     return "", []
 
 
-LANG_FROM_MANIFEST = {"package.json": "JavaScript/TypeScript", "pyproject.toml": "Python", "requirements.txt": "Python",
-                      "setup.py": "Python", "Cargo.toml": "Rust", "go.mod": "Go"}
 TABLES = {"js": JS, "py": PY, "rust": RUST, "go": GO}
 
 

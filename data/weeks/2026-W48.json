@@ -164,12 +164,14 @@
         "learn": {
           "zh": [
             "用了 Claude Agent SDK，可以学 agent 循环和工具权限是怎么配置的",
+            "用 Bun 运行，看它怎么同时当运行时、包管理器和测试工具",
             "用 Playwright 控制浏览器，可以学自动化和端到端测试",
             "全项目 TypeScript，看类型怎么定义能学到很多",
             "看 backnotprop/plannotator 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Uses the Claude Agent SDK — learn how the agent loop and tool permissions are configured",
+            "Runs on Bun — see how one tool is runtime, package manager and test runner",
             "Drives a browser with Playwright — learn automation and E2E testing",
             "TypeScript throughout — the type definitions teach a lot",
             "Read the earliest commits of backnotprop/plannotator: the first version is usually the easiest to follow"
@@ -674,17 +676,17 @@
           "zh": [
             "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
             "看组件怎么拆分、状态放在哪里",
+            "用 Radix UI，看无样式组件怎么保证键盘操作和无障碍",
             "界面用 Tailwind 写，可以直接抄它的样式组合",
-            "数据存在 PostgreSQL，看表结构怎么设计",
-            "用 Zod 校验数据，前后端共享类型",
+            "用 Fastify，看插件和 JSON schema 校验怎么让接口又快又安全",
             "看 n8n-io/nod 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Uses MCP: see how it exposes capabilities to AI clients",
             "Notice how components are split and where state lives",
+            "Uses Radix UI — see how unstyled primitives handle keyboard and accessibility for you",
             "UI uses Tailwind — you can borrow its class combos directly",
-            "Data in PostgreSQL — study the table design",
-            "Validates data with Zod and shares types across the stack",
+            "Uses Fastify — see how plugins and JSON-schema validation keep routes fast and safe",
             "Read the earliest commits of n8n-io/nod: the first version is usually the easiest to follow"
           ]
         },
@@ -832,10 +834,14 @@
         },
         "learn": {
           "zh": [
+            "用 gRPC，先看 .proto 文件：接口和数据结构都定义在那里",
+            "用 Cobra 写命令行，看子命令一个文件一个是怎么组织的",
             "用 Go 写，看它的并发（goroutine）和项目结构",
             "看 alibaba/open-code-review 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
+            "Uses gRPC — start with the .proto files: the whole API is defined there",
+            "Uses Cobra — see one-file-per-subcommand organization",
             "Written in Go — study goroutines and project layout",
             "Read the earliest commits of alibaba/open-code-review: the first version is usually the easiest to follow"
           ]
@@ -1150,11 +1156,17 @@
         },
         "learn": {
           "zh": [
+            "调用了 Gemini API，看提示词怎么写、返回结果怎么解析",
+            "用 Puppeteer 控制 Chrome，看怎么等页面加载、怎么截图和抓数据",
+            "用 yargs 写命令行，看参数解析和帮助信息怎么自动生成",
             "用 Zod 校验数据，前后端共享类型",
             "全项目 TypeScript，看类型怎么定义能学到很多",
             "看 ChromeDevTools/chrome-devtools-mcp 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
+            "Calls the Gemini API — study the prompts and how responses are parsed",
+            "Drives Chrome with Puppeteer — see how it waits for pages, screenshots and scrapes",
+            "Uses yargs — see how argument parsing and --help are generated",
             "Validates data with Zod and shares types across the stack",
             "TypeScript throughout — the type definitions teach a lot",
             "Read the earliest commits of ChromeDevTools/chrome-devtools-mcp: the first version is usually the easiest to follow"
@@ -1307,10 +1319,16 @@
         },
         "learn": {
           "zh": [
+            "用 OpenCV 处理图像/视频，看读帧、转换颜色、画框这些基本操作",
+            "用 requests 调外部接口，看错误处理和超时有没有写好（很多项目这里会偷懒）",
+            "用 pytest 写测试，看 fixture 和参数化测试怎么组织",
             "用 Python 写，上手门槛最低",
             "看 tradermonty/claude-trading-skills 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
+            "Uses OpenCV — see the basics: reading frames, color conversion, drawing boxes",
+            "Calls APIs with requests — check error handling and timeouts (a common corner to cut)",
+            "Tested with pytest — look at fixtures and parametrized tests",
             "Written in Python — the lowest barrier to entry",
             "Read the earliest commits of tradermonty/claude-trading-skills: the first version is usually the easiest to follow"
           ]
@@ -1611,13 +1629,17 @@
         "learn": {
           "zh": [
             "看组件怎么拆分、状态放在哪里",
+            "用 Vite 构建，看 vite.config 里配了哪些插件和代理，开发服务器为什么这么快",
             "用 Playwright 控制浏览器，可以学自动化和端到端测试",
+            "用 Vitest 写测试，翻 *.test.ts 看它测了哪些边界情况",
             "全项目 TypeScript，看类型怎么定义能学到很多",
             "看 meta/astryx 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Notice how components are split and where state lives",
+            "Built with Vite — read vite.config for plugins and dev proxies; learn why the dev server is so fast",
             "Drives a browser with Playwright — learn automation and E2E testing",
+            "Tested with Vitest — read the *.test.ts files to see which edge cases they cover",
             "TypeScript throughout — the type definitions teach a lot",
             "Read the earliest commits of meta/astryx: the first version is usually the easiest to follow"
           ]
@@ -1760,13 +1782,11 @@
         },
         "learn": {
           "zh": [
-            "先读 README 和目录结构，找到入口文件（main / index / app）",
-            "看 issues 里最多人讨论的问题，了解它的难点",
+            "用 Objective-C 写，看它怎么调用苹果的系统框架（很多 macOS 私有能力只能这样用）",
             "看 pookjw/HermesEnabler 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
-            "Read the README and folder layout; find the entry file (main / index / app)",
-            "Skim the most-discussed issues to learn where the hard parts are",
+            "Written in Objective-C — see how it calls Apple system frameworks (some macOS internals are only reachable this way)",
             "Read the earliest commits of pookjw/HermesEnabler: the first version is usually the easiest to follow"
           ]
         },
@@ -1904,10 +1924,12 @@
         "learn": {
           "zh": [
             "有 Dockerfile，可以学怎么把服务打包",
+            "用 Ruby 写，看它的目录约定（Rails 风格）和测试怎么写",
             "看 we-promise/sure 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Has a Dockerfile — learn how the service is containerized",
+            "Written in Ruby — notice the directory conventions (Rails-style) and how tests are written",
             "Read the earliest commits of we-promise/sure: the first version is usually the easiest to follow"
           ]
         },
@@ -2041,13 +2063,11 @@
         },
         "learn": {
           "zh": [
-            "先读 README 和目录结构，找到入口文件（main / index / app）",
-            "看 issues 里最多人讨论的问题，了解它的难点",
+            "主要是 Shell 脚本，看它怎么处理参数、出错时怎么退出（set -euo pipefail）",
             "看 obsidianmd/obsidian-skills 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
-            "Read the README and folder layout; find the entry file (main / index / app)",
-            "Skim the most-discussed issues to learn where the hard parts are",
+            "Mostly shell scripts — see how it parses arguments and fails safely (set -euo pipefail)",
             "Read the earliest commits of obsidianmd/obsidian-skills: the first version is usually the easiest to follow"
           ]
         },
@@ -2203,12 +2223,14 @@
           "zh": [
             "看组件怎么拆分、状态放在哪里",
             "界面用 Tailwind 写，可以直接抄它的样式组合",
+            "用 Vitest 写测试，翻 *.test.ts 看它测了哪些边界情况",
             "全项目 TypeScript，看类型怎么定义能学到很多",
             "看 dream-num/univer 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Notice how components are split and where state lives",
             "UI uses Tailwind — you can borrow its class combos directly",
+            "Tested with Vitest — read the *.test.ts files to see which edge cases they cover",
             "TypeScript throughout — the type definitions teach a lot",
             "Read the earliest commits of dream-num/univer: the first version is usually the easiest to follow"
           ]
@@ -2539,12 +2561,18 @@
         "learn": {
           "zh": [
             "后端是 FastAPI：看路由、Pydantic 模型和依赖注入怎么写",
-            "用 Python 写，上手门槛最低",
+            "用 Uvicorn 跑异步服务，看服务是怎么启动的（入口在哪、开了几个 worker）",
+            "用 SQLAlchemy，看表怎么用 Python 类定义、查询怎么写",
+            "用 pandas 处理表格数据，看数据清洗那几步是怎么写的",
+            "用 NumPy，看它怎么用向量化代替 for 循环",
             "看 ZhuLinsen/daily_stock_analysis 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Backend is FastAPI: study routes, Pydantic models and dependency injection",
-            "Written in Python — the lowest barrier to entry",
+            "Served by Uvicorn — find the entry point and how workers are configured",
+            "Uses SQLAlchemy — see tables as Python classes and how queries are built",
+            "Uses pandas — follow the data-cleaning steps",
+            "Uses NumPy — see vectorized operations replacing Python loops",
             "Read the earliest commits of ZhuLinsen/daily_stock_analysis: the first version is usually the easiest to follow"
           ]
         },
@@ -2699,11 +2727,15 @@
         },
         "learn": {
           "zh": [
+            "用 Flutter，看 Widget 怎么组合、一套代码怎么跑多个平台",
             "全项目 TypeScript，看类型怎么定义能学到很多",
+            "用 Swift 写，看它怎么用 SwiftUI / AppKit 搭界面，以及 async/await 怎么用",
             "看 a2ui-project/a2ui 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
+            "Uses Flutter — see how widgets compose and one codebase targets many platforms",
             "TypeScript throughout — the type definitions teach a lot",
+            "Written in Swift — see how it builds UI with SwiftUI / AppKit and uses async/await",
             "Read the earliest commits of a2ui-project/a2ui: the first version is usually the easiest to follow"
           ]
         },
@@ -3010,17 +3042,19 @@
         },
         "learn": {
           "zh": [
+            "用 SvelteKit，看 +page / +server 文件怎么对应路由和接口",
+            "用 Svelte，看它怎么用编译代替虚拟 DOM，组件写起来更短",
             "界面用 Tailwind 写，可以直接抄它的样式组合",
+            "用 Vite 构建，看 vite.config 里配了哪些插件和代理，开发服务器为什么这么快",
             "用 Zod 校验数据，前后端共享类型",
-            "用 Go 写，看它的并发（goroutine）和项目结构",
-            "全项目 TypeScript，看类型怎么定义能学到很多",
             "看 getarcaneapp/arcane 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
+            "Uses SvelteKit — see how +page / +server files map to routes and endpoints",
+            "Uses Svelte — see how compiling away the virtual DOM makes components shorter",
             "UI uses Tailwind — you can borrow its class combos directly",
+            "Built with Vite — read vite.config for plugins and dev proxies; learn why the dev server is so fast",
             "Validates data with Zod and shares types across the stack",
-            "Written in Go — study goroutines and project layout",
-            "TypeScript throughout — the type definitions teach a lot",
             "Read the earliest commits of getarcaneapp/arcane: the first version is usually the easiest to follow"
           ]
         },
@@ -3202,7 +3236,7 @@
             "看它怎么调用 Claude API：prompt 怎么写、工具怎么定义",
             "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
             "后端是 FastAPI：看路由、Pydantic 模型和依赖注入怎么写",
-            "用 Playwright 控制浏览器，可以学自动化和端到端测试",
+            "用 Uvicorn 跑异步服务，看服务是怎么启动的（入口在哪、开了几个 worker）",
             "看 andrewyng/openworker 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
@@ -3210,7 +3244,7 @@
             "See how it calls the Claude API: prompts and tool definitions",
             "Uses MCP: see how it exposes capabilities to AI clients",
             "Backend is FastAPI: study routes, Pydantic models and dependency injection",
-            "Drives a browser with Playwright — learn automation and E2E testing",
+            "Served by Uvicorn — find the entry point and how workers are configured",
             "Read the earliest commits of andrewyng/openworker: the first version is usually the easiest to follow"
           ]
         },
@@ -3410,17 +3444,17 @@
           "zh": [
             "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
             "看它怎么调用 Claude API：prompt 怎么写、工具怎么定义",
+            "调用了 Gemini API，看提示词怎么写、返回结果怎么解析",
             "看它怎么调用模型 API、怎么处理流式输出",
-            "有 Dockerfile，可以学怎么把服务打包",
-            "用 Ink 拿 React 写终端界面",
+            "用 WebSocket 做实时通信，看连接断了怎么重连、消息格式怎么定",
             "看 QwenLM/qwen-code 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Uses MCP: see how it exposes capabilities to AI clients",
             "See how it calls the Claude API: prompts and tool definitions",
+            "Calls the Gemini API — study the prompts and how responses are parsed",
             "See how it calls the model API and handles streaming",
-            "Has a Dockerfile — learn how the service is containerized",
-            "Uses Ink to write terminal UIs in React",
+            "Uses WebSockets — check reconnection logic and the message format",
             "Read the earliest commits of QwenLM/qwen-code: the first version is usually the easiest to follow"
           ]
         },
@@ -3743,14 +3777,18 @@
         "learn": {
           "zh": [
             "Rust 异步运行时 Tokio，学 async/await 并发",
+            "用 Axum 写 Web 服务，看路由和「提取器（extractor）」怎么从请求里拿数据",
             "有 Dockerfile，可以学怎么把服务打包",
-            "用 Rust 写，适合学所有权和性能优化",
+            "用 clap 写命令行，看结构体 + derive 怎么直接变成参数解析",
+            "用 Serde 做序列化，看结构体上的 #[derive] 和属性怎么控制 JSON 格式",
             "看 ModernRelay/omnigraph 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "Tokio async runtime — learn async/await concurrency in Rust",
+            "Uses Axum — see routing and how extractors pull data out of requests",
             "Has a Dockerfile — learn how the service is containerized",
-            "Written in Rust — good for learning ownership and performance",
+            "Uses clap — see how a struct with derive becomes the argument parser",
+            "Uses Serde — see how #[derive] and attributes shape the JSON format",
             "Read the earliest commits of ModernRelay/omnigraph: the first version is usually the easiest to follow"
           ]
         },
@@ -3936,15 +3974,17 @@
           "zh": [
             "看它怎么调用模型 API、怎么处理流式输出",
             "基于 Transformers 加载预训练模型",
+            "用 Streamlit，几十行 Python 就是一个数据小网页，适合快速做演示",
+            "用 Flask，看最小的 Web 服务怎么写，路由和蓝图（blueprint）怎么拆",
             "后端是 FastAPI：看路由、Pydantic 模型和依赖注入怎么写",
-            "用 Python 写，上手门槛最低",
             "看 jingyaogong/minimind 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
             "See how it calls the model API and handles streaming",
             "Loads pretrained models via Transformers",
+            "Uses Streamlit — a data web app in a few dozen lines of Python; great for demos",
+            "Uses Flask — see a minimal web service and how routes / blueprints are split",
             "Backend is FastAPI: study routes, Pydantic models and dependency injection",
-            "Written in Python — the lowest barrier to entry",
             "Read the earliest commits of jingyaogong/minimind: the first version is usually the easiest to follow"
           ]
         },
@@ -4291,17 +4331,19 @@
         },
         "learn": {
           "zh": [
+            "用 Axum 写 Web 服务，看路由和「提取器（extractor）」怎么从请求里拿数据",
             "Rust 异步运行时 Tokio，学 async/await 并发",
             "数据存在 PostgreSQL，看表结构怎么设计",
             "有 Dockerfile，可以学怎么把服务打包",
-            "用 Rust 写，适合学所有权和性能优化",
+            "用 requests 调外部接口，看错误处理和超时有没有写好（很多项目这里会偷懒）",
             "看 Zabaca/peat 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
+            "Uses Axum — see routing and how extractors pull data out of requests",
             "Tokio async runtime — learn async/await concurrency in Rust",
             "Data in PostgreSQL — study the table design",
             "Has a Dockerfile — learn how the service is containerized",
-            "Written in Rust — good for learning ownership and performance",
+            "Calls APIs with requests — check error handling and timeouts (a common corner to cut)",
             "Read the earliest commits of Zabaca/peat: the first version is usually the easiest to follow"
           ]
         },
@@ -4724,13 +4766,11 @@
         },
         "learn": {
           "zh": [
-            "先读 README 和目录结构，找到入口文件（main / index / app）",
-            "看 issues 里最多人讨论的问题，了解它的难点",
+            "用 C 写，看它怎么手动管理内存（malloc/free）、怎么组织头文件",
             "看 stass/type-c 最早的几次 commit：最初的版本往往最容易读懂"
           ],
           "en": [
-            "Read the README and folder layout; find the entry file (main / index / app)",
-            "Skim the most-discussed issues to learn where the hard parts are",
+            "Written in C — watch how it manages memory by hand (malloc/free) and organizes headers",
             "Read the earliest commits of stass/type-c: the first version is usually the easiest to follow"
           ]
         },

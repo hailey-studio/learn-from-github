@@ -346,6 +346,10 @@ TECH_NOTES = {
     "Python": ("用 Python 写，上手门槛最低", "Written in Python — the lowest barrier to entry"),
 }
 
+from .tech_notes_extra import EXTRA_NOTES  # noqa: E402
+
+TECH_NOTES = {**EXTRA_NOTES, **TECH_NOTES}  # the hand-tuned core notes win on overlap
+
 HARD_LANGS = {"Rust", "C++", "C", "Zig", "Go", "CUDA", "Haskell", "OCaml"}
 
 HOURS = {
