@@ -22,7 +22,9 @@
   - `src/lib/`：`data.ts`（读 JSON，server-only）、`trends.ts`、`related.ts`、`search.ts`（纯函数，有 vitest）、`i18n.ts`（中英文案，两种语言的 key 必须一致，有测试检查）、`site.ts`（站点网址：`NEXT_PUBLIC_SITE_URL` → Vercel 的 `VERCEL_PROJECT_PRODUCTION_URL` → localhost）。
   - 客户端组件（`"use client"`）的 props 不能传函数，文案要传字符串（需要数字就用 `{n}` 占位）。
   - 构建前 `scripts/copy-data.mjs` 把 `../data` 拷到 `web/data`。
-- `.github/workflows/`：`weekly.yml`（每周一抓数据、commit、发邮件）、`ci.yml`（每次 push / PR 跑全部测试和构建）。
+- `.github/workflows/`：`weekly.yml`（每周一抓数据、commit、发邮件）、`ci.yml`（每次 push / PR 跑全部测试和构建）、`pages.yml`（静态导出发布到 GitHub Pages：`STATIC_EXPORT=1` + `BASE_PATH=/learn-from-github`，构建前删掉 `src/app/api`，push 和每周数据更新后都会自动发布）。
+- 线上网址：https://hailey-studio.github.io/learn-from-github/ （GitHub Pages）。Vercel 没接上（需要用户在 Vercel 里连 GitHub 账号）。
+- 静态版里网页内不要写死以 `/` 开头的 `<a href>`：用 `next/link`，或者拼上 `process.env.NEXT_PUBLIC_BASE_PATH`。
 - `docs/NIGHT_SHIFT.md`：夜里自动做的任务清单和进度记录。`docs/screenshots/`：README 用的截图。
 
 ## 常用命令

@@ -67,6 +67,9 @@ npm run build
 ```
 
 ## Deploy
+**GitHub Pages (zero setup, what this repo uses):** Settings → Pages → Source: **GitHub Actions**. The `pages.yml` workflow builds a static export on every push and after every weekly run → `https://<owner>.github.io/<repo>/`. The email subscribe box shows "coming soon" there (no server for `/api/subscribe`).
+
+**Or Vercel (adds the subscribe API):**
 1. **Vercel** → *Add New → Project* → import this repo → set **Root Directory to `web`** → Deploy.
    The site's own URL is picked up automatically at build time (`VERCEL_PROJECT_PRODUCTION_URL`), so sitemap, RSS and share links are right without extra setup. Set `NEXT_PUBLIC_SITE_URL` only if you add a custom domain.
 2. **GitHub → Settings → Secrets and variables → Actions**

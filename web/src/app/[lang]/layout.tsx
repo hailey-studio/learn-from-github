@@ -78,7 +78,7 @@ export default async function LangLayout({
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
         <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pb-10 text-xs text-faint sm:px-6">
           <span>{d.footer}</span>
-          <a href={`/${lang}/feed.xml`} className="hover:text-ink">
+          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${lang}/feed.xml`} className="hover:text-ink">
             {d.rss}
           </a>
         </footer>

@@ -49,4 +49,5 @@ jobs:
           RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
           DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
-          SITE_URL: ${{ vars.SITE_URL }}
+          # Defaults to the GitHub Pages site; set the repo variable SITE_URL to override (e.g. a Vercel domain).
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}

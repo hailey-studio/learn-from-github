@@ -1,0 +1,70 @@
+name: pages
+
+# Publish the dashboard to GitHub Pages as a static site:
+#   https://<owner>.github.io/<repo>/  (forwards to /zh/)
+# Runs on every push to main that touches the site or its data, and after each weekly data run
+# (pushes made by the weekly job's GITHUB_TOKEN don't trigger workflows by themselves).
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "data/**", ".github/workflows/pages.yml"]
+  workflow_run:
+    workflows: [weekly]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      STATIC_EXPORT: "1"
+      BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # after a weekly run, build the commit it just pushed
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      # No server on Pages: drop the subscribe API route (the form shows "coming soon" in this build).
+      - run: rm -rf src/app/api
+      - run: npm run build
+      - name: Forward / to /zh/ and keep Jekyll away from _next/
+        run: |
+          cat > out/index.html <<HTML
+          <!doctype html><meta charset="utf-8"><title>Learn from GitHub</title>
+          <meta http-equiv="refresh" content="0; url=${BASE_PATH}/zh/">
+          <link rel="canonical" href="${NEXT_PUBLIC_SITE_URL}/zh/">
+          <a href="${BASE_PATH}/zh/">Learn from GitHub →</a>
+          HTML
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

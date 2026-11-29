@@ -3,6 +3,8 @@ import { allRepoParams, getIndex } from "@/lib/data";
 import { LANGS } from "@/lib/i18n";
 import { abs } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const idx = getIndex();
   const latest = new Date(idx.weeks.find((w) => w.week === idx.latest)?.generated_at ?? Date.now());

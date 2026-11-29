@@ -19,6 +19,11 @@ export default function SubscribeForm({ lang, labels }: { lang: Lang; labels: La
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    // The GitHub Pages build is static files only — there is no /api/subscribe to call.
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
+      setState("off");
+      return;
+    }
     setState("busy");
     try {
       const res = await fetch("/api/subscribe", {
