@@ -14,10 +14,13 @@ on:
 
 permissions:
   contents: write
+  issues: write # to open / close the "weekly workflow failed" issue
 
 jobs:
   run:
     runs-on: ubuntu-latest
+    env:
+      HAS_RESEND: ${{ secrets.RESEND_API_KEY != '' && secrets.DIGEST_FROM != '' }}
     defaults:
       run:
         working-directory: pipeline
@@ -44,7 +47,8 @@ jobs:
           git diff --cached --quiet || git commit -m "data: $(date -u +%G-W%V)"
           git push
       - name: Send digest
-        if: github.event_name == 'schedule' || inputs.send
+        # Skipped (not failed) until the Resend secrets exist, so an unconfigured email doesn't raise an alert.
+        if: (github.event_name == 'schedule' || inputs.send) && env.HAS_RESEND == 'true'
         run: python -m lfg.digest --send
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -53,3 +57,15 @@ jobs:
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
           # Defaults to the GitHub Pages site; set the repo variable SITE_URL to override (e.g. a Vercel domain).
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      - name: Open an issue if anything above failed
+        if: failure()
+        working-directory: .
+        run: .github/scripts/report-run.sh failure weekly
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Close that issue once a run succeeds
+        if: success()
+        working-directory: .
+        run: .github/scripts/report-run.sh success weekly
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

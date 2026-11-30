@@ -68,3 +68,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  report:
+    # Only for automatic runs (weekly data / pushes); a red X on a manual run is visible enough.
+    needs: [build, deploy]
+    if: always() && github.event_name != 'workflow_dispatch' && needs.build.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - run: |
+          if [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.deploy.result }}" = "success" ]; then
+            .github/scripts/report-run.sh success pages
+          else
+            .github/scripts/report-run.sh failure pages
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
