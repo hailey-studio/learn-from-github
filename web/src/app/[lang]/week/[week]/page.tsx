@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!w) return {};
   const title = t(lang).weekTitle(week);
   const description = w.repos.slice(0, 5).map((r) => r.id).join(" · ");
-  return { title, description, alternates: langAlternates(`/week/${week}`, lang), openGraph: { title, description } };
+  return { title, description, alternates: langAlternates(`/week/${week}`, lang), openGraph: { title, description, images: [{ url: `/${lang}/og.png`, width: 1200, height: 630 }] } };
 }
 
 export default async function WeekPage({ params }: { params: Promise<{ lang: string; week: string }> }) {

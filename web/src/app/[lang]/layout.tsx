@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+// Fonts ship with the `geist` package (next/font/local under the hood), so builds never depend on
+// reaching Google Fonts — a flaky connection used to fail the whole build.
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LANGS, isLang, t } from "@/lib/i18n";
 import { SITE_URL, langAlternates } from "@/lib/site";
 import "../globals.css";
 
-const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const sans = GeistSans;
+const mono = GeistMono;
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 export const dynamicParams = false;
@@ -28,8 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       description: d.tagline,
       locale: l === "zh" ? "zh_CN" : "en_US",
       url: `/${l}`,
+      images: [{ url: `/${l}/og.png`, width: 1200, height: 630 }],
     },
-    twitter: { card: "summary", title: d.brand, description: d.tagline },
+    twitter: { card: "summary_large_image", title: d.brand, description: d.tagline, images: [`/${l}/og.png`] },
   };
 }
 

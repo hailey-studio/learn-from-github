@@ -31,3 +31,16 @@ describe("isBeginnerFriendly", () => {
     expect([1, 2, 3].map((d) => isBeginnerFriendly(repo("a/b", { difficulty: d })))).toEqual([true, true, false]);
   });
 });
+
+describe("latinOnly (social card text)", () => {
+  it("keeps the English part of bilingual descriptions and drops emoji", async () => {
+    const { latinOnly } = await import("../og");
+    expect(latinOnly("🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.")).toBe(
+      "Train your own 64M LLM from scratch in 2 hours.",
+    );
+    expect(latinOnly("LLM 驱动的多市场股票智能分析系统。 LLM-powered multi-market stock analysis")).toBe(
+      "LLM-powered multi-market stock analysis",
+    );
+    expect(latinOnly("Plain English — stays as is")).toBe("Plain English — stays as is");
+  });
+});
