@@ -12,11 +12,11 @@
 | ![Guide page](docs/screenshots/guide.jpg) | ![Trends page](docs/screenshots/trends.jpg) |
 
 ## What you get
-- **Dashboard** (`/zh`, `/en`): this week's projects with search, sort and category / Show HN filters.
-- **A guide per repo**: detected tech stack (with evidence), how it works, what to learn, *Run it in 5 minutes* (install commands lifted from the README), a 4-step solo build plan, a resume line, ideas to make it your own, similar projects.
+- **Dashboard** (`/zh`, `/en`): a rule-written *this week in short* summary, then this week's projects with search, sort and category / Show HN / beginner-friendly filters.
+- **A guide per repo**: detected tech stack (with evidence), how it works, what to learn, *Run it in 5 minutes* (install commands lifted from the README), a 4-step solo build plan, a resume line, ideas to make it your own, easier warm-up projects (for hard repos) and similar projects.
 - **Trends** (`/trends`): category and language share with week-over-week change, a category × week heatmap, most-used tech (and what's new), difficulty spread, repos that keep coming back.
-- **Weekly email**: top 8 trending + a Show HN section; dark and light, phone-friendly, with a plain-text part.
-- **RSS** (`/zh/feed.xml`, `/en/feed.xml`), sitemap, Open Graph and hreflang on every page.
+- **Weekly email**: the weekly summary, top 8 trending + a Show HN section; dark and light, phone-friendly, with a plain-text part.
+- **RSS** (`/zh/feed.xml`, `/en/feed.xml`), sitemap, hreflang, and a generated 1200×630 share image for every page.
 
 ## How it works
 ```
@@ -32,6 +32,8 @@ Hacker News "Show HN" (Algolia API, GitHub links only) ───────┤ 
                                                               ▼
         balance: at most 25% of the main list per category, then Show HN appended
                                                               ▼
+          narrative + validate: weekly summary sentences; refuse to write malformed data
+                                                              ▼
                             data/weeks/<ISO week>.json  +  data/index.json
                               │                                   │
                   web/ (Next.js, static)                lfg.digest (Jinja → Resend)
@@ -41,7 +43,7 @@ Hacker News "Show HN" (Algolia API, GitHub links only) ───────┤ 
 - **Pipeline**: Python 3.12, httpx, BeautifulSoup, Jinja2, pytest
 - **Web**: Next.js 15 (App Router, fully static except `/api/subscribe`), TypeScript, Tailwind CSS v4, Vitest
 - **Email**: Resend (audience for subscribers)
-- **Automation**: GitHub Actions — `weekly.yml` (Monday 00:30 UTC: fetch → commit data → send email) and `ci.yml` (tests, lint, typecheck, build on every push / PR). Vercel redeploys on push.
+- **Automation**: GitHub Actions — `weekly.yml` (Monday 00:30 UTC: fetch → validate → commit data → send email once Resend is configured), `pages.yml` (static export → GitHub Pages after every push and weekly run) and `ci.yml` (tests, data validation, lint, typecheck, build on every push / PR). A failed weekly or Pages run opens an issue and closes it again on the next success.
 
 ## Design notes
 - **Pluggable sources**: each implements `Source.fetch()`; the first source is the main list, the others are appended as extras. If an extra source fails, the week still ships.
@@ -49,7 +51,10 @@ Hacker News "Show HN" (Algolia API, GitHub links only) ───────┤ 
 - **Rate-limit aware**: everything comes from `raw.githubusercontent.com` / public HTML / Algolia, not the GitHub REST API (60 req/h unauthenticated).
 - **Evidence, not guesses**: every detected technology keeps where it was found (e.g. `package.json: next`); guessed languages say so.
 - **No category floods**: one hot topic can't take more than a quarter of the list.
-- **Charts don't rely on color alone**: the trends page uses single-hue bars and labeled cells.
+- **Charts don't rely on color alone**: the trends page uses single-hue bars and labeled cells; every text color meets WCAG AA (4.5:1), enforced by a test.
+- **Bad data never ships**: `lfg.validate` runs before writing, in the weekly job and in CI.
+- **Builds don't need the network**: fonts ship with the `geist` package instead of being fetched from Google Fonts.
+- **Every detectable technology has a learning note** (≈130), enforced by a test.
 
 ## Run it locally
 ```bash
@@ -83,4 +88,4 @@ npm run build
 ## Roadmap
 - [ ] Claude-powered analyzer (repo-specific summaries, real Chinese translations)
 - [ ] More sources: Product Hunt, arXiv
-- [ ] Per-week trend write-up ("why is everyone building browser agents?")
+- [x] Weekly summary (rule-based) — an LLM version could explain *why* a trend is happening

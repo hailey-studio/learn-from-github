@@ -13,7 +13,9 @@ const CJK = /[⺀-鿿가-힯豈-﫿＀-￯　-〿]+/;
 export const latinOnly = (s: string) => {
   const parts = s.split(CJK);
   return parts[parts.length - 1]
-    .replace(/[^ -ɏ‐-‧]/g, "")
+    // Only glyphs the bundled Latin font really has — anything else makes next/og try to download a fallback
+    // font from a CDN at build time, which fails offline.
+    .replace(/[^ -ÿ–—‘’“”•…]/g, "")
     .replace(/\s+/g, " ")
     .replace(/^[\s.,;:!?·-]+/, "")
     .trim();
@@ -56,12 +58,12 @@ export function ogCard(opts: {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#0a0c11",
-              fontSize: 30,
-              fontWeight: 700,
             }}
           >
-            ↗
+            {/* Drawn, not a "↗" character: the built-in font has no arrows. */}
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a0c11" strokeWidth="3" strokeLinecap="round">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
           </div>
           <div style={{ fontSize: 30, fontWeight: 600 }}>Learn from GitHub</div>
           <div style={{ marginLeft: "auto", fontSize: 24, color: "#7c9cff", letterSpacing: 2 }}>{opts.kicker}</div>

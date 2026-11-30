@@ -14,15 +14,21 @@
     - `category.py`：加权关键词分类（简介 ×3，README 只轻推）。`RESUME_NOUN` 是简历句里的说法。改关键词后**一定要跑测试**，`test_classify_regressions_w48` 记录了真实错分过的例子。
     - `quickstart.py`：从 README 的 Install / Quick start 段落抽命令（「5 分钟跑起来」）。
     - `guide.py`：`Analyzer` 接口 + `RuleBasedAnalyzer`（规则 + 模板，不调 LLM）。以后接 Claude 就加一个 Analyzer，输出同样的 `Guide`。
-  - `lfg/run.py`：入口。`merge_sources` 跨源去重，`balance` 每类最多 25%。
+    - `tech_notes_extra.py`：约 130 种技术 / 语言的「可以学什么」说明。加了新的技术识别就要在这里补说明，否则 `test_every_detectable_tech_has_a_learning_note` 会失败。
+  - `lfg/run.py`：入口。`merge_sources` 跨源去重，`balance` 每类最多 25%。`write_week` 写之前会生成小结并校验，不合格直接报错不写。
+  - `lfg/narrative.py`：按数据写「本周小结」（中英文各几句，存在 `summary.narrative`，首页和邮件都用）。有上一周数据时才写涨跌。
+  - `lfg/validate.py`：数据校验。`python -m lfg.validate` 检查 `data/` 下全部周和 index.json；CI 和每周任务都会跑。
   - `lfg/digest/`：周刊邮件。HTML（`template.html`，深色为主、浅色模式客户端有浅色版、手机自适应）+ 纯文本（`render_text`）。`--send` 才真的发。
 - `data/`：pipeline 输出，进 git（网页构建时读它）。`data/weeks/<ISO 周>.json`、`data/index.json`。`digest-preview*` 不进 git。
 - `web/`：Next.js（App Router，TypeScript，Tailwind v4），全静态（除了 `/api/subscribe`）。
   - 路由：`/[lang]`（本周）、`/[lang]/repo/[owner]/[name]`、`/[lang]/week/[week]`、`/[lang]/archive`、`/[lang]/trends`、`/[lang]/feed.xml`、`/sitemap.xml`、`/robots.txt`。
-  - `src/lib/`：`data.ts`（读 JSON，server-only）、`trends.ts`、`related.ts`、`search.ts`（纯函数，有 vitest）、`i18n.ts`（中英文案，两种语言的 key 必须一致，有测试检查）、`site.ts`（站点网址：`NEXT_PUBLIC_SITE_URL` → Vercel 的 `VERCEL_PROJECT_PRODUCTION_URL` → localhost）。
+  - `src/lib/`：`data.ts`（读 JSON，server-only）、`trends.ts`、`related.ts`（同类项目 + `easierAlternatives` 更容易的练手项目）、`search.ts`（纯函数，有 vitest）、`og.tsx`（分享图样式；图片字体没有中文，只放英文）、`i18n.ts`（中英文案，两种语言的 key 必须一致，有测试检查）、`site.ts`（站点网址：`NEXT_PUBLIC_SITE_URL` → Vercel 的 `VERCEL_PROJECT_PRODUCTION_URL` → localhost）。
   - 客户端组件（`"use client"`）的 props 不能传函数，文案要传字符串（需要数字就用 `{n}` 占位）。
+  - 分享图是 `og.png/route.tsx` 路由（不是 opengraph-image 约定）：这样静态版会生成真正的 .png，网址也不会重复 basePath。
+  - 字体用 `geist` 包（本地文件），**不要改回 `next/font/google`**：构建时连不上 Google 会整站失败。
+  - 颜色：`globals.css` 里的文字色都要对背景 ≥ 4.5:1，`contrast.test.ts` 会检查。
   - 构建前 `scripts/copy-data.mjs` 把 `../data` 拷到 `web/data`。
-- `.github/workflows/`：`weekly.yml`（每周一抓数据、commit、发邮件）、`ci.yml`（每次 push / PR 跑全部测试和构建）、`pages.yml`（静态导出发布到 GitHub Pages：`STATIC_EXPORT=1` + `BASE_PATH=/learn-from-github`，构建前删掉 `src/app/api`，push 和每周数据更新后都会自动发布）。
+- `.github/workflows/`：`weekly.yml`（每周一抓数据、校验、commit；配了 Resend 密钥才发邮件，没配就跳过）、`ci.yml`（每次 push / PR 跑全部测试和构建）、`pages.yml`（静态导出发布到 GitHub Pages：`STATIC_EXPORT=1` + `BASE_PATH=/learn-from-github`，构建前删掉 `src/app/api`，push 和每周数据更新后都会自动发布）。weekly / pages 失败会用 `.github/scripts/report-run.sh` 自动开 issue，下次成功自动关。
 - 线上网址：https://hailey-studio.github.io/learn-from-github/ （GitHub Pages）。Vercel 没接上（需要用户在 Vercel 里连 GitHub 账号）。
 - 静态版里网页内不要写死以 `/` 开头的 `<a href>`：用 `next/link`，或者拼上 `process.env.NEXT_PUBLIC_BASE_PATH`。
 - `docs/NIGHT_SHIFT.md`：夜里自动做的任务清单和进度记录。`docs/screenshots/`：README 用的截图。
@@ -31,8 +37,8 @@
 - `cd pipeline && .venv/bin/python -m lfg.run`：抓本周数据。`--since daily|weekly|monthly`、`--limit 24`、`--extra-limit 6`、`--source github_trending`（只跑某个源）。
 - `cd pipeline && .venv/bin/python -m lfg.run --rebuild 2026-W48`：不重新抓榜，只重新读 README、重新分析（改了分析器之后用）。
 - `cd pipeline && .venv/bin/python -m lfg.digest`：生成邮件预览（`data/digest-preview.html` / `.en.html` / `.txt`）；加 `--send` 才发。
-- `cd pipeline && .venv/bin/pytest`：25 个测试，离线（`tests/fixtures/`）。
-- `cd web && npm run dev` / `npm test`（vitest）/ `npm run typecheck` / `npm run lint` / `npm run build`。
+- `cd pipeline && .venv/bin/pytest`：31 个测试，离线（`tests/fixtures/`）。`.venv/bin/python -m lfg.validate`：检查数据。
+- `cd web && npm run dev` / `npm test`（vitest，35 个）/ `npm run typecheck` / `npm run lint` / `npm run build`。
 - 网页 dev 和 build 不要同时跑（共用 `.next`，会把 dev 弄坏，报 `Cannot find module './586.js'`）；坏了就删 `.next` 重启。
 
 ## 注意
