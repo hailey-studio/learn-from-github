@@ -60,7 +60,10 @@ class Guide:
     starter_stack: Bilingual            # list[str]
     resume_line: Bilingual
     twist_ideas: Bilingual              # list[str]
-    analyzer: str                       # "rules" | "claude"
+    analyzer: str                       # "rules" | "claude:<model>" | "deepseek:<model>"
+    # AI analyzers only: a repo-specific small project one person can build in 1–2 days.
+    # {"title": str, "days": int, "pitch": {"zh","en"}, "features": {"zh": [...], "en": [...]}}
+    side_project: dict | None = None
 
 
 @dataclass

@@ -161,6 +161,25 @@ export default async function RepoPage({ params }: P) {
             <Bullets items={g.learn[lang]} marker="→" />
           </section>
 
+          {g.side_project && (
+            <section className="card relative overflow-hidden p-6">
+              <div className="glow pointer-events-none absolute inset-0 opacity-40" />
+              <div className="relative">
+                <SectionTitle note={d.sideProjectNote}>{d.sideProject(g.side_project.days)}</SectionTitle>
+                <h3 className="text-xl font-semibold tracking-tight text-accent-2">{g.side_project.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink/90">{g.side_project.pitch[lang]}</p>
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {g.side_project.features[lang].map((f, i) => (
+                    <li key={i} className="flex gap-2 rounded-lg bg-bg/60 px-3 py-2 text-sm text-ink/90 ring-1 ring-line">
+                      <span className="text-accent-2">✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
           <section className="card p-6">
             <SectionTitle>{d.plan}</SectionTitle>
             <ol className="relative space-y-6 border-l border-line pl-6">
@@ -227,7 +246,9 @@ export default async function RepoPage({ params }: P) {
             </section>
           )}
 
-          {g.analyzer === "rules" && <p className="px-1 text-xs leading-relaxed text-faint">{d.rulesNote}</p>}
+          <p className="px-1 text-xs leading-relaxed text-faint">
+            {g.analyzer === "rules" ? d.rulesNote : d.aiNote(g.analyzer.replace(/^(claude|deepseek):/, ""))}
+          </p>
         </aside>
       </div>
 

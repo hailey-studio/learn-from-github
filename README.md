@@ -47,7 +47,8 @@ Hacker News "Show HN" (Algolia API, GitHub links only) ───────┤ 
 
 ## Design notes
 - **Pluggable sources**: each implements `Source.fetch()`; the first source is the main list, the others are appended as extras. If an extra source fails, the week still ships.
-- **Pluggable analyzers**: `RuleBasedAnalyzer` works offline with no API key.
+- **Pluggable analyzers**: `RuleBasedAnalyzer` works offline with no API key. Add `ANTHROPIC_API_KEY` (Claude, default `claude-opus-5-5`, structured JSON output + server-side refusal fallback) or `DEEPSEEK_API_KEY` and the guides are written by the model instead — real Chinese text, evidence-only (README + dependency files), plus a repo-specific *build it in 1–2 days* project. The rule-based guide is always computed first and kept whenever the model call fails, is refused, or doesn't validate.
+- **Safe weekly runs**: fewer than 10 surviving projects → the previous week stays up; `--smoke` tries one project per source without touching the published data; the email is only sent after the live site shows every project of the new week.
 - **Rate-limit aware**: everything comes from `raw.githubusercontent.com` / public HTML / Algolia, not the GitHub REST API (60 req/h unauthenticated).
 - **Evidence, not guesses**: every detected technology keeps where it was found (e.g. `package.json: next`); guessed languages say so.
 - **No category floods**: one hot topic can't take more than a quarter of the list.
@@ -63,6 +64,8 @@ cd pipeline
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m lfg.run                     # fetch this week → data/weeks/<week>.json
 .venv/bin/python -m lfg.run --rebuild 2026-W48  # re-analyze a saved week without refetching
+.venv/bin/python -m lfg.run --smoke             # 1 project per source → data/smoke/, nothing published
+.venv/bin/python -m lfg.run --analyzer claude   # force an analyzer: auto (default) | rules | claude | deepseek
 .venv/bin/python -m lfg.digest                  # → data/digest-preview.html / .en.html / .txt
 .venv/bin/pytest
 
@@ -82,10 +85,12 @@ npm run build
 2. **GitHub → Settings → Secrets and variables → Actions**
    - Variable `SITE_URL` = your site URL (used for links in the email).
    - Secrets (only when you want to send email): `RESEND_API_KEY`, `RESEND_AUDIENCE_ID`, `DIGEST_FROM`, optional `DIGEST_TO`.
+   - Secret for AI-written guides (optional): `ANTHROPIC_API_KEY` or `DEEPSEEK_API_KEY`.
 3. **Vercel → Project → Environment Variables** (only for the subscribe form): `RESEND_API_KEY`, `RESEND_AUDIENCE_ID`.
 4. Trigger **Actions → weekly → Run workflow** once to check everything; leave *send* unticked until the email looks right.
 
 ## Roadmap
-- [ ] Claude-powered analyzer (repo-specific summaries, real Chinese translations)
+- [x] AI analyzer (Claude / DeepSeek) — switch on by adding an API key
+- [ ] Show the 1–2 day project in the email too
 - [ ] More sources: Product Hunt, arXiv
 - [x] Weekly summary (rule-based) — an LLM version could explain *why* a trend is happening

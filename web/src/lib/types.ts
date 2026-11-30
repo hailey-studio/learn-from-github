@@ -15,7 +15,9 @@ export type Guide = {
   starter_stack: Bi<string[]>;
   resume_line: Bi<string>;
   twist_ideas: Bi<string[]>;
-  analyzer: string;
+  analyzer: string; // "rules" | "claude:<model>" | "deepseek:<model>"
+  /** AI analyzers only: a repo-specific project one person can build in 1–2 days. */
+  side_project?: { title: string; days: number; pitch: Bi<string>; features: Bi<string[]> } | null;
 };
 
 export type Repo = {

@@ -13,7 +13,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from .analyze.category import classify
-from .analyze.guide import ANALYZERS, first_sentence, readme_excerpt
+from .analyze.guide import first_sentence, readme_excerpt
+from .analyze.llm import auto_analyzer, claude_analyzer, deepseek_analyzer
+from .analyze.guide import RuleBasedAnalyzer
 from .analyze.quickstart import quickstart
 from .analyze.stack import detect_stack, guess_language, guess_language_from_readme
 from .enrich import enrich
@@ -25,6 +27,18 @@ from .sources import SOURCES
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
+
+
+# Callables so optional dependencies (the anthropic SDK) are only imported when that analyzer is chosen.
+ANALYZERS = {"auto": auto_analyzer, "rules": RuleBasedAnalyzer, "claude": claude_analyzer, "deepseek": deepseek_analyzer}
+
+
+def _rel(path: Path) -> str:
+    """Path relative to the repo for log lines (falls back to absolute, e.g. for test temp dirs)."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def week_id(dt: datetime) -> str:
@@ -145,7 +159,7 @@ def _raw_from_report(r: dict) -> RawItem:
 def rebuild(week: str, analyzer) -> int:
     path = DATA / "weeks" / f"{week}.json"
     if not path.exists():
-        print(f"no such week: {path.relative_to(ROOT)}", file=sys.stderr)
+        print(f"no such week: {_rel(path)}", file=sys.stderr)
         return 1
     doc = json.loads(path.read_text(encoding="utf-8"))
     old = {r["id"]: r for r in doc["repos"]}
@@ -161,8 +175,23 @@ def rebuild(week: str, analyzer) -> int:
             reports = list(ex.map(one, doc["repos"]))
     generated = datetime.fromisoformat(doc["generated_at"])
     write_week(week, doc["since"], doc["sources"], reports, generated)
-    print(f"rebuilt {path.relative_to(ROOT)} ({len(reports)} repos)", file=sys.stderr)
+    print(f"rebuilt {_rel(path)} ({len(reports)} repos)", file=sys.stderr)
     return 0
+
+
+def write_smoke(week: str, reports: list[RepoReport]) -> int:
+    """Smoke-test output: a separate file, never data/weeks or index.json, so trying a new analyzer is safe."""
+    out = DATA / "smoke" / f"{week}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    docs = [r.to_dict() for r in reports]
+    out.write_text(json.dumps({"week": week, "repos": docs}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for r in reports:
+        g = r.guide
+        print(f"\n== {r.id}  [{g.category} · d{g.difficulty} · analyzer={g.analyzer}]", file=sys.stderr)
+        print(f"   {g.one_liner.zh}", file=sys.stderr)
+        print(f"   {g.why_it_matters.zh[:160]}", file=sys.stderr)
+    print(f"\nsmoke test: {len(reports)} project(s) → {_rel(out)} (data/weeks untouched)", file=sys.stderr)
+    return 0 if reports else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -172,7 +201,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=24, help="size of the main (trending) list")
     ap.add_argument("--extra-limit", type=int, default=6, help="max items from each extra source, e.g. Show HN")
     ap.add_argument("--source", action="append", choices=list(SOURCES), help="default: all sources")
-    ap.add_argument("--analyzer", default="rules", choices=list(ANALYZERS))
+    ap.add_argument("--analyzer", default="auto", choices=list(ANALYZERS),
+                    help="auto = Claude if ANTHROPIC_API_KEY is set, else DeepSeek if DEEPSEEK_API_KEY, else rules")
+    ap.add_argument("--min-repos", type=int, default=10,
+                    help="refuse to replace the week if fewer main-list projects survive (keeps last good data)")
+    ap.add_argument("--smoke", action="store_true",
+                    help="quick check: 1 project per source, written to data/smoke/<week>.json; data/weeks untouched")
     ap.add_argument("--rebuild", metavar="WEEK", help="re-enrich and re-analyze the repos already in data/weeks/WEEK.json "
                     "(keeps that week's list and star counts; use after improving the analyzer)")
     args = ap.parse_args(argv)
@@ -181,12 +215,13 @@ def main(argv: list[str] | None = None) -> int:
 
     now = datetime.now(timezone.utc)
     analyzer = ANALYZERS[args.analyzer]()
+    print(f"analyzer: {getattr(getattr(analyzer, 'backend', None), 'label', None) or 'rules'}", file=sys.stderr)
     sources = args.source or list(SOURCES)
     with client() as c:
         per_source: list[list[RawItem]] = []
         for i, key in enumerate(sources):
             # Over-fetch the main list so balance() has something to swap in when one category dominates.
-            limit = round(args.limit * 1.5) if i == 0 else args.extra_limit
+            limit = 1 if args.smoke else round(args.limit * 1.5) if i == 0 else args.extra_limit
             try:
                 got = SOURCES[key].fetch(c, since=args.since, limit=limit)
             except Exception as exc:  # an extra source being down shouldn't cost us the week
@@ -212,7 +247,13 @@ def main(argv: list[str] | None = None) -> int:
         with ThreadPoolExecutor(max_workers=4) as ex:
             built = [r for r in ex.map(one, items) if r]
     main_key = sources[0]
+    if args.smoke:
+        return write_smoke(week_id(now), built)
     reports = balance([r for r in built if r.source == main_key], args.limit)
+    if len(reports) < args.min_repos:
+        print(f"Only {len(reports)} main-list projects survived (need {args.min_repos}); keeping the previous data.",
+              file=sys.stderr)
+        return 1
     extras = [r for r in built if r.source != main_key]
     for i, r in enumerate(extras, start=len(reports) + 1):
         r.rank = i
@@ -221,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {r.rank:>2}. {r.id:<40} {r.guide.category:<15} d{r.guide.difficulty}  {len(r.stack)} techs",
               file=sys.stderr)
     path = write_week(week_id(now), args.since, sources, [r.to_dict() for r in reports], now)
-    print(f"wrote {path.relative_to(ROOT)}", file=sys.stderr)
+    print(f"wrote {_rel(path)}", file=sys.stderr)
     return 0
 
 

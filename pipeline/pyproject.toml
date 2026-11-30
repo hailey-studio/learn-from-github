@@ -13,6 +13,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# Optional: AI-written guides (Claude via the official SDK; DeepSeek needs nothing extra — plain httpx).
+ai = ["anthropic>=2.14"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

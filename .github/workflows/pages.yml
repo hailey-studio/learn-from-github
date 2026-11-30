@@ -12,6 +12,11 @@ on:
     workflows: [weekly]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      send:
+        description: "Send the email digest after deploying (needs the Resend secrets)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -69,9 +74,52 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
+  email:
+    # Only after a successful deploy of a scheduled weekly run (or a manual run with "send" ticked),
+    # and only once the live site shows every project — so every link in the email works.
+    needs: deploy
+    if: >-
+      needs.deploy.result == 'success' &&
+      ((github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule') || inputs.send)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      HAS_RESEND: ${{ secrets.RESEND_API_KEY != '' && secrets.DIGEST_FROM != '' }}
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Email not configured yet — skipping
+        if: env.HAS_RESEND != 'true'
+        run: echo "Set RESEND_API_KEY and DIGEST_FROM secrets to send the weekly email."
+      - uses: actions/setup-python@v5
+        if: env.HAS_RESEND == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/pyproject.toml
+      - if: env.HAS_RESEND == 'true'
+        run: pip install -e .
+      - name: Wait until the live site shows this week
+        if: env.HAS_RESEND == 'true'
+        run: python -m lfg.verify_live
+      - name: Send digest
+        if: env.HAS_RESEND == 'true'
+        run: python -m lfg.digest --send
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
+          DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+
   report:
     # Only for automatic runs (weekly data / pushes); a red X on a manual run is visible enough.
-    needs: [build, deploy]
+    needs: [build, deploy, email]
     if: always() && github.event_name != 'workflow_dispatch' && needs.build.result != 'skipped'
     runs-on: ubuntu-latest
     permissions:
@@ -82,7 +130,8 @@ jobs:
         with:
           sparse-checkout: .github/scripts
       - run: |
-          if [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.deploy.result }}" = "success" ]; then
+          if [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.deploy.result }}" = "success" ] \
+             && [ "${{ needs.email.result }}" != "failure" ]; then
             .github/scripts/report-run.sh success pages
           else
             .github/scripts/report-run.sh failure pages

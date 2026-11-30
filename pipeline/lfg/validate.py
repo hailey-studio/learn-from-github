@@ -67,6 +67,13 @@ def validate_repo(r: dict, where: str) -> list[str]:
     for i, b in enumerate(r.get("quickstart", [])):
         if not (isinstance(b, dict) and isinstance(b.get("label"), str) and b.get("code")):
             e.append(f"{where}.quickstart[{i}]: needs label and code")
+    sp = g.get("side_project")
+    if sp is not None:
+        if not (isinstance(sp, dict) and sp.get("title") and sp.get("days") in (1, 2)):
+            e.append(f"{where}.guide.side_project: needs title and days 1–2")
+        else:
+            _bi(e, f"{where}.guide.side_project.pitch", sp.get("pitch"), str)
+            _bi(e, f"{where}.guide.side_project.features", sp.get("features"), list)
     if r["source"] == "hn_show" and not r.get("meta", {}).get("hn_id"):
         e.append(f"{where}.meta.hn_id: Show HN item without its HN id")
     return e

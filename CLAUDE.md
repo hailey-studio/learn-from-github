@@ -13,11 +13,14 @@
     - `stack.py`：从依赖文件认技术栈；`guess_language`（看配置文件）/ `guess_language_from_readme`（看 README 代码块）给没有语言的项目猜语言。
     - `category.py`：加权关键词分类（简介 ×3，README 只轻推）。`RESUME_NOUN` 是简历句里的说法。改关键词后**一定要跑测试**，`test_classify_regressions_w48` 记录了真实错分过的例子。
     - `quickstart.py`：从 README 的 Install / Quick start 段落抽命令（「5 分钟跑起来」）。
-    - `guide.py`：`Analyzer` 接口 + `RuleBasedAnalyzer`（规则 + 模板，不调 LLM）。以后接 Claude 就加一个 Analyzer，输出同样的 `Guide`。
+    - `guide.py`：`Analyzer` 接口 + `RuleBasedAnalyzer`（规则 + 模板，不调 LLM）。
+    - `llm.py`：AI 分析器。`--analyzer auto`（默认）：有 `ANTHROPIC_API_KEY` 用 Claude（官方 SDK，`claude-opus-5-5`，JSON schema 结构化输出 + `fallbacks: "default"` 拒答兜底），否则有 `DEEPSEEK_API_KEY` 用 DeepSeek（httpx），都没有就用规则版。总是先跑规则版，AI 失败 / 拒答 / 校验不过就保留规则版。AI 只改文字（简介、为什么、怎么做、学什么、简历句）并加 `side_project`（1–2 天小项目）；分类、难度、技术栈仍是规则识别。参考了 luorui-14/learn-from-github 的思路（「只根据材料、不许编」「缩小版 side project」），那个仓库没有许可证，**不能复制它的代码**。
     - `tech_notes_extra.py`：约 130 种技术 / 语言的「可以学什么」说明。加了新的技术识别就要在这里补说明，否则 `test_every_detectable_tech_has_a_learning_note` 会失败。
   - `lfg/run.py`：入口。`merge_sources` 跨源去重，`balance` 每类最多 25%。`write_week` 写之前会生成小结并校验，不合格直接报错不写。
   - `lfg/narrative.py`：按数据写「本周小结」（中英文各几句，存在 `summary.narrative`，首页和邮件都用）。有上一周数据时才写涨跌。
   - `lfg/validate.py`：数据校验。`python -m lfg.validate` 检查 `data/` 下全部周和 index.json；CI 和每周任务都会跑。
+  - `lfg/verify_live.py`：发邮件前确认线上网站中英文本周页都有全部项目（最多等 10 分钟），不全就不发。
+  - `run.py` 保护：主榜少于 `--min-repos`（默认 10）个就不覆盖旧数据；`--smoke` 每个来源只跑 1 个、写到 `data/smoke/`（不进 git），试新分析器用。
   - `lfg/digest/`：周刊邮件。HTML（`template.html`，深色为主、浅色模式客户端有浅色版、手机自适应）+ 纯文本（`render_text`）。`--send` 才真的发。
 - `data/`：pipeline 输出，进 git（网页构建时读它）。`data/weeks/<ISO 周>.json`、`data/index.json`。`digest-preview*` 不进 git。
 - `web/`：Next.js（App Router，TypeScript，Tailwind v4），全静态（除了 `/api/subscribe`）。
@@ -28,7 +31,7 @@
   - 字体用 `geist` 包（本地文件），**不要改回 `next/font/google`**：构建时连不上 Google 会整站失败。
   - 颜色：`globals.css` 里的文字色都要对背景 ≥ 4.5:1，`contrast.test.ts` 会检查。
   - 构建前 `scripts/copy-data.mjs` 把 `../data` 拷到 `web/data`。
-- `.github/workflows/`：`weekly.yml`（每周一抓数据、校验、commit；配了 Resend 密钥才发邮件，没配就跳过）、`ci.yml`（每次 push / PR 跑全部测试和构建）、`pages.yml`（静态导出发布到 GitHub Pages：`STATIC_EXPORT=1` + `BASE_PATH=/learn-from-github`，构建前删掉 `src/app/api`，push 和每周数据更新后都会自动发布）。weekly / pages 失败会用 `.github/scripts/report-run.sh` 自动开 issue，下次成功自动关。
+- `.github/workflows/`：`weekly.yml`（每周一抓数据、校验、commit；secrets 里有 AI key 就用 AI 写指南）、`ci.yml`（每次 push / PR 跑全部测试和构建）、`pages.yml`（静态导出发布到 GitHub Pages：`STATIC_EXPORT=1` + `BASE_PATH=/learn-from-github`，构建前删掉 `src/app/api`，push 和每周数据更新后都会自动发布；每周任务触发的那次发布成功后，`email` job 先跑 `lfg.verify_live` 再发邮件，没配 Resend 就跳过）。weekly / pages 失败会用 `.github/scripts/report-run.sh` 自动开 issue，下次成功自动关。
 - 线上网址：https://hailey-studio.github.io/learn-from-github/ （GitHub Pages）。Vercel 没接上（需要用户在 Vercel 里连 GitHub 账号）。
 - 静态版里网页内不要写死以 `/` 开头的 `<a href>`：用 `next/link`，或者拼上 `process.env.NEXT_PUBLIC_BASE_PATH`。
 - `docs/NIGHT_SHIFT.md`：夜里自动做的任务清单和进度记录。`docs/screenshots/`：README 用的截图。
@@ -37,7 +40,7 @@
 - `cd pipeline && .venv/bin/python -m lfg.run`：抓本周数据。`--since daily|weekly|monthly`、`--limit 24`、`--extra-limit 6`、`--source github_trending`（只跑某个源）。
 - `cd pipeline && .venv/bin/python -m lfg.run --rebuild 2026-W48`：不重新抓榜，只重新读 README、重新分析（改了分析器之后用）。
 - `cd pipeline && .venv/bin/python -m lfg.digest`：生成邮件预览（`data/digest-preview.html` / `.en.html` / `.txt`）；加 `--send` 才发。
-- `cd pipeline && .venv/bin/pytest`：31 个测试，离线（`tests/fixtures/`）。`.venv/bin/python -m lfg.validate`：检查数据。
+- `cd pipeline && .venv/bin/pytest`：38 个测试（AI 部分用假的客户端，不花钱），离线（`tests/fixtures/`）。`.venv/bin/python -m lfg.validate`：检查数据。
 - `cd web && npm run dev` / `npm test`（vitest，35 个）/ `npm run typecheck` / `npm run lint` / `npm run build`。
 - 网页 dev 和 build 不要同时跑（共用 `.next`，会把 dev 弄坏，报 `Cannot find module './586.js'`）；坏了就删 `.next` 重启。
 

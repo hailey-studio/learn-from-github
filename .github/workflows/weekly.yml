@@ -1,16 +1,11 @@
 name: weekly
 
-# Every Monday 00:30 UTC (08:30 Beijing / Hong Kong): fetch trending → commit data → send the digest.
-# Pushing the new data also triggers a Vercel redeploy of web/.
+# Every Monday 00:30 UTC (08:30 Beijing / Hong Kong): fetch trending → validate → commit data.
+# When this succeeds, pages.yml publishes the site, checks the live pages, and only then sends the email.
 on:
   schedule:
     - cron: "30 0 * * 1"
   workflow_dispatch:
-    inputs:
-      send:
-        description: "Send the email digest"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -19,8 +14,6 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    env:
-      HAS_RESEND: ${{ secrets.RESEND_API_KEY != '' && secrets.DIGEST_FROM != '' }}
     defaults:
       run:
         working-directory: pipeline
@@ -31,11 +24,14 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pipeline/pyproject.toml
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,ai]"
       - run: pytest -q
       - run: python -m lfg.run --since weekly
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: with either key set, guides are written by that model (else the rule-based analyzer).
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       - name: Validate data before publishing it
         run: python -m lfg.validate
       - name: Commit data
@@ -46,17 +42,6 @@ jobs:
           git add data/weeks data/index.json
           git diff --cached --quiet || git commit -m "data: $(date -u +%G-W%V)"
           git push
-      - name: Send digest
-        # Skipped (not failed) until the Resend secrets exist, so an unconfigured email doesn't raise an alert.
-        if: (github.event_name == 'schedule' || inputs.send) && env.HAS_RESEND == 'true'
-        run: python -m lfg.digest --send
-        env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
-          DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
-          DIGEST_TO: ${{ secrets.DIGEST_TO }}
-          # Defaults to the GitHub Pages site; set the repo variable SITE_URL to override (e.g. a Vercel domain).
-          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
       - name: Open an issue if anything above failed
         if: failure()
         working-directory: .
