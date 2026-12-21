@@ -1,0 +1,5260 @@
+{
+  "week": "2026-W52",
+  "since": "weekly",
+  "sources": [
+    "github_trending",
+    "hn_show"
+  ],
+  "generated_at": "2026-12-21T06:05:12+00:00",
+  "summary": {
+    "categories": {
+      "agent-skill": 6,
+      "desktop-mobile": 5,
+      "ml-model": 5,
+      "ai-agent": 3,
+      "web-app": 3,
+      "learning": 3,
+      "llm-app": 2,
+      "security": 2,
+      "devtool": 1
+    },
+    "languages": {
+      "Rust": 8,
+      "Python": 7,
+      "TypeScript": 5,
+      "Go": 3,
+      "JavaScript": 2,
+      "HTML": 1,
+      "Shell": 1
+    },
+    "techs": [
+      [
+        "Docker",
+        6
+      ],
+      [
+        "Docker Compose",
+        5
+      ],
+      [
+        "MCP",
+        5
+      ],
+      [
+        "requests",
+        4
+      ],
+      [
+        "Zod",
+        3
+      ],
+      [
+        "Vite",
+        3
+      ],
+      [
+        "Claude API",
+        3
+      ],
+      [
+        "NumPy",
+        3
+      ],
+      [
+        "React",
+        2
+      ],
+      [
+        "Tailwind CSS",
+        2
+      ],
+      [
+        "OpenAI API",
+        2
+      ],
+      [
+        "httpx",
+        2
+      ]
+    ],
+    "total_new_stars": 105709,
+    "narrative": {
+      "zh": [
+        "本周热门里最多的是「Agent Skill / MCP」，24 个里占了 6 个（25%），其次是「桌面 / 移动 App」（5 个）。",
+        "和上周比，「Web 应用」涨得最快（+9 个百分点），「基础设施」少了 7 个百分点。",
+        "上周还没出现、这周有好几个项目在用的技术：Serde。",
+        "语言上 Python 最多（7 个），TypeScript 第二（5 个）；最常见的技术是 Docker Compose、MCP、requests。",
+        "想动手的话，有 10 个项目难度不超过 2，可以从 openai/plugins 开始。",
+        "Show HN 上还有 6 个个人作品，最受欢迎的是 V3sr/chonk.cpp（421 分）。"
+      ],
+      "en": [
+        "The biggest group this week is Agent skill / MCP: 6 of 24 trending projects (25%), followed by Desktop / mobile app (5).",
+        "Compared with last week, Web app grew the most (+9 points) while Infrastructure fell 7 points.",
+        "New this week and already used by several projects: Serde.",
+        "Python is the most common language (7), then TypeScript (5); the most used tech: Docker Compose, MCP, requests.",
+        "10 projects are rated difficulty 2 or lower — openai/plugins is a good first one to rebuild.",
+        "Plus 6 solo projects from Show HN; the most upvoted is V3sr/chonk.cpp (421 points)."
+      ]
+    }
+  },
+  "repos": [
+    {
+      "id": "BitterSecurity/Decepticon",
+      "owner": "BitterSecurity",
+      "name": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "github_trending",
+      "rank": 1,
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 21246,
+      "forks": 3577,
+      "stars_period": 9491,
+      "topics": [
+        "agent",
+        "ai",
+        "ai-penetration-testing",
+        "aof",
+        "autonomous-exploit-testing",
+        "cybersecurity",
+        "generative-ai",
+        "hacking",
+        "langchain",
+        "langgraph",
+        "llm",
+        "pentest",
+        "pentesting"
+      ],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Docker Compose",
+          "kind": "infra",
+          "evidence": "docker-compose.yml"
+        }
+      ],
+      "readme_excerpt": "Product priority, in order. A later item does not ship ahead of an earlier one. Status is the public source state, not a release date.",
+      "guide": {
+        "category": "ai-agent",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "Autonomous Hacking Agent for Red Team",
+          "en": "Autonomous Hacking Agent for Red Team"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 9,491 颗星（总共 21,246）。Agent 是现在 AI 圈最热的方向：让模型自己调用工具、多步完成任务。看懂一个真实的 agent 项目，比读十篇博客都有用。",
+          "en": "9,491 new stars in this window (21,246 total). Agents are the hottest corner of AI right now: models that call tools and finish multi-step tasks. Reading a real one beats ten blog posts."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个循环：模型思考 → 调用工具 → 读结果 → 再思考，直到任务完成",
+            "工具（tools）用 JSON schema 描述，模型按 schema 生成调用参数",
+            "上下文管理：长任务要压缩历史、记住关键状态",
+            "权限和安全：哪些操作要用户确认，哪些可以自动执行"
+          ],
+          "en": [
+            "A loop: the model thinks → calls a tool → reads the result → repeats until done",
+            "Tools are described with JSON schemas; the model fills in the arguments",
+            "Context management: long tasks need history compression and saved state",
+            "Permissions: which actions need user approval and which run automatically"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "有 docker-compose 文件，一条命令把整个项目（含数据库）跑起来，先读它就能看懂架构",
+            "用 Python 写，上手门槛最低",
+            "看 BitterSecurity/Decepticon 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Has a docker-compose file — one command runs everything (DB included); read it first to see the architecture",
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of BitterSecurity/Decepticon: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "只做一个工具的 agent",
+              "detail": "用 Claude API 的 tool use 写一个最小循环，只接一个工具（比如读文件或搜网页）"
+            },
+            {
+              "title": "加 2–3 个工具",
+              "detail": "让它能组合工具完成一件具体的事，比如「读我的笔记，整理成待办」"
+            },
+            {
+              "title": "加界面",
+              "detail": "命令行或一个简单网页，能看到每一步它在想什么、调了什么工具"
+            },
+            {
+              "title": "加护栏",
+              "detail": "危险操作前让用户确认，记录每一步日志，方便演示和面试时讲"
+            }
+          ],
+          "en": [
+            {
+              "title": "A one-tool agent",
+              "detail": "Write a minimal loop with Claude API tool use and a single tool (read files or search the web)"
+            },
+            {
+              "title": "Add 2–3 tools",
+              "detail": "Let it chain tools for one concrete job, e.g. 'read my notes and turn them into todos'"
+            },
+            {
+              "title": "Add a UI",
+              "detail": "A CLI or simple web page that shows each step: what it thought and which tool it called"
+            },
+            {
+              "title": "Add guardrails",
+              "detail": "Ask before risky actions and log every step — great for demos and interviews"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js（可选）"
+          ],
+          "en": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 BitterSecurity/Decepticon 启发，独立设计并实现了一个 AI Agent（Python, Docker Compose）：Autonomous Hacking Agent for Red Team",
+          "en": "Designed and built a solo AI agent inspired by BitterSecurity/Decepticon using Python, Docker Compose: Autonomous Hacking Agent for Red Team"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只为一个很窄的场景做 agent（比如帮留学生改 cover letter），比做通用 agent 更容易做好",
+            "把 agent 的每一步做成可视化时间线",
+            "做成 MCP server，让 Claude Code 也能调用"
+          ],
+          "en": [
+            "Target one narrow job (e.g. tailoring cover letters) — easier to make great than a general agent",
+            "Visualize each agent step as a timeline",
+            "Ship it as an MCP server so Claude Code can call it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Install",
+          "code": "curl -fsSL https://decepticon.red/install | bash\ndecepticon onboard   # Interactive setup wizard (provider, API key, model profile)\ndecepticon           # Start the core stack and drop into the terminal CLI"
+        },
+        {
+          "label": "Install",
+          "code": "& ([scriptblock]::Create($installerSource))\ndecepticon onboard\ndecepticon"
+        },
+        {
+          "label": "Use as a library (pip)",
+          "code": "pip install decepticon              # core SDK\npip install \"decepticon[neo4j]\"     # + the knowledge-graph attack-chain tools"
+        }
+      ],
+      "lists": [
+        "all",
+        "python"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "openai/plugins",
+      "owner": "openai",
+      "name": "plugins",
+      "url": "https://github.com/openai/plugins",
+      "source": "github_trending",
+      "rank": 2,
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 12491,
+      "forks": 1462,
+      "stars_period": 3746,
+      "topics": [],
+      "stack": [
+        {
+          "name": "JavaScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "Each plugin lives under `plugins/ /` with a required `.codex-plugin/plugin.json` manifest and optional companion surfaces such as `skills/`, `.app.json`, `.mcp.json`, plugin-level `agents/`, `commands/`, `hooks.json`, `assets/`, and other supporting files.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "OpenAI Plugins",
+          "en": "OpenAI Plugins"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 3,746 颗星（总共 12,491）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "3,746 new stars in this window (12,491 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 JavaScript 写（没有类型），看它怎么用 JSDoc 注释或测试来保证不出错",
+            "看 openai/plugins 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Plain JavaScript — see how it stays safe without types (JSDoc comments, tests)",
+            "Read the earliest commits of openai/plugins: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "JavaScript（和原项目一样）",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "JavaScript (same as the original)",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 openai/plugins 启发，独立设计并实现了一个 Agent Skill / MCP 插件（JavaScript）：OpenAI Plugins",
+          "en": "Designed and built a solo agent skill / MCP server inspired by openai/plugins using JavaScript: OpenAI Plugins"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [],
+      "lists": [
+        "all"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "shanraisshan/claude-code-best-practice",
+      "owner": "shanraisshan",
+      "name": "claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "source": "github_trending",
+      "rank": 3,
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "language": "HTML",
+      "stars": 74528,
+      "forks": 7219,
+      "stars_period": 4495,
+      "topics": [
+        "agentic-ai",
+        "agentic-coding",
+        "agentic-engineering",
+        "agentic-workflow",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "best-practices",
+        "boris",
+        "claude",
+        "claude-ai",
+        "claude-code",
+        "claude-code-agents",
+        "claude-code-best-practices",
+        "claude-code-commands",
+        "claude-code-skills",
+        "context-engineering",
+        "pakistan",
+        "pakistani-developer",
+        "vibe-coding"
+      ],
+      "stack": [
+        {
+          "name": "HTML",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "See orchestration-workflow for implementation details of **Command** → **Agent** → **Skill** pattern.",
+      "guide": {
+        "category": "ai-agent",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "from vibe coding to agentic engineering - practice makes claude perfect",
+          "en": "from vibe coding to agentic engineering - practice makes claude perfect"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 4,495 颗星（总共 74,528）。Agent 是现在 AI 圈最热的方向：让模型自己调用工具、多步完成任务。看懂一个真实的 agent 项目，比读十篇博客都有用。",
+          "en": "4,495 new stars in this window (74,528 total). Agents are the hottest corner of AI right now: models that call tools and finish multi-step tasks. Reading a real one beats ten blog posts."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个循环：模型思考 → 调用工具 → 读结果 → 再思考，直到任务完成",
+            "工具（tools）用 JSON schema 描述，模型按 schema 生成调用参数",
+            "上下文管理：长任务要压缩历史、记住关键状态",
+            "权限和安全：哪些操作要用户确认，哪些可以自动执行"
+          ],
+          "en": [
+            "A loop: the model thinks → calls a tool → reads the result → repeats until done",
+            "Tools are described with JSON schemas; the model fills in the arguments",
+            "Context management: long tasks need history compression and saved state",
+            "Permissions: which actions need user approval and which run automatically"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "先读 README 和目录结构，找到入口文件（main / index / app）",
+            "看 issues 里最多人讨论的问题，了解它的难点",
+            "看 shanraisshan/claude-code-best-practice 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Read the README and folder layout; find the entry file (main / index / app)",
+            "Skim the most-discussed issues to learn where the hard parts are",
+            "Read the earliest commits of shanraisshan/claude-code-best-practice: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "只做一个工具的 agent",
+              "detail": "用 Claude API 的 tool use 写一个最小循环，只接一个工具（比如读文件或搜网页）"
+            },
+            {
+              "title": "加 2–3 个工具",
+              "detail": "让它能组合工具完成一件具体的事，比如「读我的笔记，整理成待办」"
+            },
+            {
+              "title": "加界面",
+              "detail": "命令行或一个简单网页，能看到每一步它在想什么、调了什么工具"
+            },
+            {
+              "title": "加护栏",
+              "detail": "危险操作前让用户确认，记录每一步日志，方便演示和面试时讲"
+            }
+          ],
+          "en": [
+            {
+              "title": "A one-tool agent",
+              "detail": "Write a minimal loop with Claude API tool use and a single tool (read files or search the web)"
+            },
+            {
+              "title": "Add 2–3 tools",
+              "detail": "Let it chain tools for one concrete job, e.g. 'read my notes and turn them into todos'"
+            },
+            {
+              "title": "Add a UI",
+              "detail": "A CLI or simple web page that shows each step: what it thought and which tool it called"
+            },
+            {
+              "title": "Add guardrails",
+              "detail": "Ask before risky actions and log every step — great for demos and interviews"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "HTML（和原项目一样）",
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js（可选）"
+          ],
+          "en": [
+            "HTML (same as the original)",
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 shanraisshan/claude-code-best-practice 启发，独立设计并实现了一个 AI Agent（HTML）：from vibe coding to agentic engineering - practice makes claude perfect",
+          "en": "Designed and built a solo AI agent inspired by shanraisshan/claude-code-best-practice using HTML: from vibe coding to agentic engineering - practice makes claude perfect"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只为一个很窄的场景做 agent（比如帮留学生改 cover letter），比做通用 agent 更容易做好",
+            "把 agent 的每一步做成可视化时间线",
+            "做成 MCP server，让 Claude Code 也能调用"
+          ],
+          "en": [
+            "Target one narrow job (e.g. tailoring cover letters) — easier to make great than a general agent",
+            "Visualize each agent step as a timeline",
+            "Ship it as an MCP server so Claude Code can call it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [],
+      "lists": [
+        "all"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "twobirdsfly/Hentai-Park",
+      "owner": "twobirdsfly",
+      "name": "Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "source": "github_trending",
+      "rank": 4,
+      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "language": "TypeScript",
+      "stars": 21978,
+      "forks": 2187,
+      "stars_period": 10070,
+      "topics": [],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Flutter",
+          "kind": "mobile",
+          "evidence": "pubspec.yaml"
+        }
+      ],
+      "readme_excerpt": "HentaiPark 最初只为 Android 手机开发。**目前唯一推荐日常使用的是 Android 手机版。** 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。",
+      "guide": {
+        "category": "desktop-mobile",
+        "difficulty": 2,
+        "hours": {
+          "zh": "1–2 个周末",
+          "en": "1–2 weekends"
+        },
+        "one_liner": {
+          "zh": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified…",
+          "en": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified…"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 10,070 颗星（总共 21,978）。桌面和移动 App 能直接装到手机电脑上用，demo 效果最好，也能体现对原生开发的理解。",
+          "en": "10,070 new stars in this window (21,978 total). Desktop and mobile apps are the most tangible demos and show native-platform understanding."
+        },
+        "how_it_works": {
+          "zh": [
+            "界面层：原生（SwiftUI / Kotlin）或跨平台（Tauri / Electron / React Native / Flutter）",
+            "本地存储和系统权限（通知、文件、菜单栏）",
+            "打包、签名和分发"
+          ],
+          "en": [
+            "UI: native (SwiftUI / Kotlin) or cross-platform (Tauri / Electron / React Native / Flutter)",
+            "Local storage and OS permissions (notifications, files, menu bar)",
+            "Packaging, signing and distribution"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Flutter，看 Widget 怎么组合、一套代码怎么跑多个平台",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 twobirdsfly/Hentai-Park 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses Flutter — see how widgets compose and one codebase targets many platforms",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of twobirdsfly/Hentai-Park: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "一个屏幕",
+              "detail": "只做核心的一个界面，跑在模拟器或本机上"
+            },
+            {
+              "title": "接本地数据",
+              "detail": "数据存本地，重启后还在"
+            },
+            {
+              "title": "一个系统能力",
+              "detail": "选一个原生功能做好：通知、快捷键、菜单栏、小组件"
+            },
+            {
+              "title": "打包分发",
+              "detail": "打出可安装的包，放到 GitHub Releases"
+            }
+          ],
+          "en": [
+            {
+              "title": "One screen",
+              "detail": "Build the single core screen running on a simulator or your machine"
+            },
+            {
+              "title": "Local data",
+              "detail": "Persist data locally so it survives restarts"
+            },
+            {
+              "title": "One OS capability",
+              "detail": "Nail one native feature: notifications, hotkeys, menu bar, widgets"
+            },
+            {
+              "title": "Package it",
+              "detail": "Produce an installable build on GitHub Releases"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "TypeScript（和原项目一样）",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ],
+          "en": [
+            "TypeScript (same as the original)",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 twobirdsfly/Hentai-Park 启发，独立设计并实现了一个桌面 / 移动 App（Flutter）：跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult…",
+          "en": "Designed and built a solo desktop / mobile app inspired by twobirdsfly/Hentai-Park using Flutter: 跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做 macOS 菜单栏版，极简",
+            "加 AI 功能，在本地跑小模型",
+            "做成和手机同步的双端"
+          ],
+          "en": [
+            "A minimal macOS menu-bar version",
+            "Add AI with a small on-device model",
+            "Sync between phone and desktop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [],
+      "lists": [
+        "all",
+        "typescript"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "Ray-lea/Argus",
+      "owner": "Ray-lea",
+      "name": "Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "source": "github_trending",
+      "rank": 5,
+      "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+      "language": "Rust",
+      "stars": 29757,
+      "forks": 996,
+      "stars_period": 11319,
+      "topics": [
+        "gpui",
+        "process-manager",
+        "rust",
+        "system-monitor",
+        "task-manager",
+        "windows",
+        "windows-11"
+      ],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。",
+      "guide": {
+        "category": "desktop-mobile",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+          "en": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 11,319 颗星（总共 29,757）。桌面和移动 App 能直接装到手机电脑上用，demo 效果最好，也能体现对原生开发的理解。",
+          "en": "11,319 new stars in this window (29,757 total). Desktop and mobile apps are the most tangible demos and show native-platform understanding."
+        },
+        "how_it_works": {
+          "zh": [
+            "界面层：原生（SwiftUI / Kotlin）或跨平台（Tauri / Electron / React Native / Flutter）",
+            "本地存储和系统权限（通知、文件、菜单栏）",
+            "打包、签名和分发"
+          ],
+          "en": [
+            "UI: native (SwiftUI / Kotlin) or cross-platform (Tauri / Electron / React Native / Flutter)",
+            "Local storage and OS permissions (notifications, files, menu bar)",
+            "Packaging, signing and distribution"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Rust 写，适合学所有权和性能优化",
+            "看 Ray-lea/Argus 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Rust — good for learning ownership and performance",
+            "Read the earliest commits of Ray-lea/Argus: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "一个屏幕",
+              "detail": "只做核心的一个界面，跑在模拟器或本机上"
+            },
+            {
+              "title": "接本地数据",
+              "detail": "数据存本地，重启后还在"
+            },
+            {
+              "title": "一个系统能力",
+              "detail": "选一个原生功能做好：通知、快捷键、菜单栏、小组件"
+            },
+            {
+              "title": "打包分发",
+              "detail": "打出可安装的包，放到 GitHub Releases"
+            }
+          ],
+          "en": [
+            {
+              "title": "One screen",
+              "detail": "Build the single core screen running on a simulator or your machine"
+            },
+            {
+              "title": "Local data",
+              "detail": "Persist data locally so it survives restarts"
+            },
+            {
+              "title": "One OS capability",
+              "detail": "Nail one native feature: notifications, hotkeys, menu bar, widgets"
+            },
+            {
+              "title": "Package it",
+              "detail": "Produce an installable build on GitHub Releases"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Rust（和原项目一样）",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ],
+          "en": [
+            "Rust (same as the original)",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 Ray-lea/Argus 启发，独立设计并实现了一个桌面 / 移动 App（Rust）：现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit",
+          "en": "Designed and built a solo desktop / mobile app inspired by Ray-lea/Argus using Rust: 现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做 macOS 菜单栏版，极简",
+            "加 AI 功能，在本地跑小模型",
+            "做成和手机同步的双端"
+          ],
+          "en": [
+            "A minimal macOS menu-bar version",
+            "Add AI with a small on-device model",
+            "Sync between phone and desktop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "从源码构建",
+          "code": ".\\start.bat           # 开发模式：Rust 与资源文件修改后自动编译并重启，编译失败时保留当前实例\n.\\start.bat build     # 发布构建：生成 target\\release\\argus.exe"
+        }
+      ],
+      "lists": [
+        "all",
+        "rust"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "Leonxlnx/cinetic",
+      "owner": "Leonxlnx",
+      "name": "cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "github_trending",
+      "rank": 6,
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "language": "TypeScript",
+      "stars": 7381,
+      "forks": 484,
+      "stars_period": 4287,
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "launch-video",
+        "motion-design",
+        "remotion"
+      ],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "This one-minute showcase was made with Studio. The clips are examples of films you can make.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Cinematic launch films and motion design from code, directed by your coding agent.",
+          "en": "Cinematic launch films and motion design from code, directed by your coding agent."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 4,287 颗星（总共 7,381）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "4,287 new stars in this window (7,381 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 Leonxlnx/cinetic 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of Leonxlnx/cinetic: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 Leonxlnx/cinetic 启发，独立设计并实现了一个 Agent Skill / MCP 插件（TypeScript）：Cinematic launch films and motion design from code, directed by your coding agent",
+          "en": "Designed and built a solo agent skill / MCP server inspired by Leonxlnx/cinetic using TypeScript: Cinematic launch films and motion design from code, directed by your coding agent"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Install Studio",
+          "code": "npx skills add Leonxlnx/cinetic --skill cinetic-studio"
+        },
+        {
+          "label": "Rendering locally",
+          "code": "python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless"
+        },
+        {
+          "label": "See the effects in motion",
+          "code": "python skills/cinetic-studio/scripts/fx_preview.py --sheet out/FX.png --movie out/FX.mp4\npython skills/cinetic-studio/scripts/tempo.py out/FX.mp4 --out out/pace.json --tail 1"
+        }
+      ],
+      "lists": [
+        "all",
+        "typescript"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "mksglu/context-mode",
+      "owner": "mksglu",
+      "name": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "github_trending",
+      "rank": 7,
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 43370,
+      "forks": 2856,
+      "stars_period": 4725,
+      "topics": [
+        "antigravity",
+        "claude",
+        "claude-code",
+        "claude-code-hooks",
+        "claude-code-plugins",
+        "claude-code-skill",
+        "codex",
+        "codex-cli",
+        "context-mode",
+        "copilot",
+        "cursor-plugin",
+        "kiro",
+        "mcp",
+        "mcp-server",
+        "mcp-tools",
+        "openclaw",
+        "opencode",
+        "pi-agent",
+        "skills",
+        "zed-extension"
+      ],
+      "stack": [
+        {
+          "name": "JavaScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "package.json: typescript"
+        },
+        {
+          "name": "MCP",
+          "kind": "ai",
+          "evidence": "package.json: @modelcontextprotocol/sdk"
+        },
+        {
+          "name": "Zod",
+          "kind": "tooling",
+          "evidence": "package.json: zod"
+        }
+      ],
+      "readme_excerpt": "A coding agent reads files, runs commands and fetches pages, and every result goes into its context window. The Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 2,
+        "hours": {
+          "zh": "1–2 个周末",
+          "en": "1–2 weekends"
+        },
+        "one_liner": {
+          "zh": "Free, local plugin that keeps tool output out of your coding agent's context window.",
+          "en": "Free, local plugin that keeps tool output out of your coding agent's context window."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 4,725 颗星（总共 43,370）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "4,725 new stars in this window (43,370 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：The plugin is free forever. Use it at home and at work, free of charge, under a source-available license.",
+            "README 里的功能：Runs on your machine. The hooks, the sandbox and search run as local processes next to your agent.",
+            "README 里的功能：The plugin keeps your data on your machine. Every index lives in ~/.context-mode: one context.db per project.",
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）"
+          ],
+          "en": [
+            "From the README: The plugin is free forever. Use it at home and at work, free of charge, under a source-available license.",
+            "From the README: Runs on your machine. The hooks, the sandbox and search run as local processes next to your agent.",
+            "From the README: The plugin keeps your data on your machine. Every index lives in ~/.context-mode: one context.db per project.",
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
+            "用 Zod 校验数据，前后端共享类型",
+            "用 JavaScript 写（没有类型），看它怎么用 JSDoc 注释或测试来保证不出错",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 mksglu/context-mode 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses MCP: see how it exposes capabilities to AI clients",
+            "Validates data with Zod and shares types across the stack",
+            "Plain JavaScript — see how it stays safe without types (JSDoc comments, tests)",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of mksglu/context-mode: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "JavaScript（和原项目一样）",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "JavaScript (same as the original)",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 mksglu/context-mode 启发，独立设计并实现了一个 Agent Skill / MCP 插件（MCP, Zod）：Free, local plugin that keeps tool output out of your coding agent's context window",
+          "en": "Designed and built a solo agent skill / MCP server inspired by mksglu/context-mode using MCP, Zod: Free, local plugin that keeps tool output out of your coding agent's context window"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Install",
+          "code": "claude plugin marketplace add mksglu/context-mode\nclaude plugin install context-mode@context-mode"
+        },
+        {
+          "label": "Install",
+          "code": "# update\nclaude plugin update context-mode@context-mode\n# check\nclaude plugin list\n# remove\nclaude plugin marketplace remove context-mode"
+        },
+        {
+          "label": "Install",
+          "code": "codex plugin marketplace add mksglu/context-mode\ncodex plugin add context-mode@context-mode\n# trust the plugin hooks (Codex asks again after each plugin update)\nnpm i -g context-mode\ncontext-mode setup --agents codex"
+        }
+      ],
+      "lists": [
+        "all"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "abhinavxd/libredesk",
+      "owner": "abhinavxd",
+      "name": "libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "source": "github_trending",
+      "rank": 8,
+      "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+      "language": "Go",
+      "stars": 5638,
+      "forks": 521,
+      "stars_period": 1662,
+      "topics": [
+        "ai-agent",
+        "chat-widget",
+        "customer-service",
+        "customer-success",
+        "customer-support",
+        "customer-support-automation",
+        "golang",
+        "helpcenter",
+        "helpdesk",
+        "intercom",
+        "knowledge-base",
+        "livechat",
+        "omnichannel",
+        "self-hosted",
+        "support",
+        "ticketing-system",
+        "vue",
+        "zendesk"
+      ],
+      "stack": [
+        {
+          "name": "Go",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Docker",
+          "kind": "infra",
+          "evidence": "Dockerfile"
+        },
+        {
+          "name": "Docker Compose",
+          "kind": "infra",
+          "evidence": "docker-compose.yml"
+        }
+      ],
+      "readme_excerpt": "Open source, self-hosted customer support software for email, live chat, and WhatsApp. Distributed as a single binary.",
+      "guide": {
+        "category": "web-app",
+        "difficulty": 4,
+        "hours": {
+          "zh": "1 个月左右（只做核心功能）",
+          "en": "About a month (core features only)"
+        },
+        "one_liner": {
+          "zh": "Open-source, self-hosted customer support desk in a single binary.",
+          "en": "Open-source, self-hosted customer support desk in a single binary."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,662 颗星（总共 5,638）。完整的 Web 应用最能展示全栈能力：前端、后端、数据库、部署都要碰到。",
+          "en": "1,662 new stars in this window (5,638 total). A full web app shows full-stack skill best: frontend, backend, database and deployment all in one."
+        },
+        "how_it_works": {
+          "zh": [
+            "前端页面 + 组件库负责界面和交互",
+            "后端 API 处理业务逻辑和权限",
+            "数据库存用户数据，可能有实时同步",
+            "部署：Docker 自托管或部署到云平台"
+          ],
+          "en": [
+            "Frontend pages + a component library for UI",
+            "Backend API for business logic and auth",
+            "A database for user data, sometimes with realtime sync",
+            "Deployment: self-hosted via Docker or a cloud platform"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "有 Dockerfile，可以学怎么把服务打包",
+            "有 docker-compose 文件，一条命令把整个项目（含数据库）跑起来，先读它就能看懂架构",
+            "用 Go 写，看它的并发（goroutine）和项目结构",
+            "看 abhinavxd/libredesk 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Has a Dockerfile — learn how the service is containerized",
+            "Has a docker-compose file — one command runs everything (DB included); read it first to see the architecture",
+            "Written in Go — study goroutines and project layout",
+            "Read the earliest commits of abhinavxd/libredesk: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "画出核心页面",
+              "detail": "只做最重要的 1–2 个页面，先用假数据"
+            },
+            {
+              "title": "接上后端和数据库",
+              "detail": "做增删改查和登录"
+            },
+            {
+              "title": "做一个亮点功能",
+              "detail": "挑它最有意思的一个功能认真做，其他都砍掉"
+            },
+            {
+              "title": "上线",
+              "detail": "部署到 Vercel + Supabase，邀请 3 个朋友真用一周"
+            }
+          ],
+          "en": [
+            {
+              "title": "Sketch the core pages",
+              "detail": "Only the 1–2 most important pages, with fake data first"
+            },
+            {
+              "title": "Wire backend + DB",
+              "detail": "CRUD and sign-in"
+            },
+            {
+              "title": "One standout feature",
+              "detail": "Pick its most interesting feature and do it well; cut the rest"
+            },
+            {
+              "title": "Ship",
+              "detail": "Deploy to Vercel + Supabase and get 3 friends to use it for a week"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Go（和原项目一样）",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ],
+          "en": [
+            "Go (same as the original)",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 abhinavxd/libredesk 启发，独立设计并实现了一个 Web 应用（Go, Docker, Docker Compose）：Open-source, self-hosted customer support desk in a single binary",
+          "en": "Designed and built a solo web app inspired by abhinavxd/libredesk using Go, Docker, Docker Compose: Open-source, self-hosted customer support desk in a single binary"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成「只给自己用」的版本，去掉团队功能，体验更轻",
+            "加一个 AI 功能（自动总结、自动分类）",
+            "做成本地优先（local-first），数据存在用户电脑上"
+          ],
+          "en": [
+            "Make a just-for-me version without team features",
+            "Add one AI feature (auto-summary, auto-tagging)",
+            "Go local-first: data stays on the user's machine"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Docker",
+          "code": "# Download the compose file and sample config file in the current directory.\ncurl -LO https://github.com/abhinavxd/libredesk/raw/main/docker-compose.yml\ncurl -LO https://github.com/abhinavxd/libredesk/raw/main/config.sample.toml\n\n# Copy the config.sample.toml to config.toml and edit it as needed.\ncp config.sample.toml config.toml\n\n# Run the services in the background."
+        }
+      ],
+      "lists": [
+        "all",
+        "go"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "google-gemini/gemini-skills",
+      "owner": "google-gemini",
+      "name": "gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "source": "github_trending",
+      "rank": 9,
+      "description": "Skills for the Gemini API, SDK and model/agent interactions",
+      "language": "Python",
+      "stars": 7492,
+      "forks": 742,
+      "stars_period": 2090,
+      "topics": [
+        "gemini",
+        "gemini-api",
+        "skills"
+      ],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "LLMs have fixed knowledge, being trained at a specific point in time. Software dev is fast paced and changes often, where new libraries are launched every day and best practices evolve quickly.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Skills for the Gemini API, SDK and model/agent interactions",
+          "en": "Skills for the Gemini API, SDK and model/agent interactions"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 2,090 颗星（总共 7,492）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "2,090 new stars in this window (7,492 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Python 写，上手门槛最低",
+            "看 google-gemini/gemini-skills 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of google-gemini/gemini-skills: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 google-gemini/gemini-skills 启发，独立设计并实现了一个 Agent Skill / MCP 插件（Python）：Skills for the Gemini API, SDK and model/agent interactions",
+          "en": "Designed and built a solo agent skill / MCP server inspired by google-gemini/gemini-skills using Python: Skills for the Gemini API, SDK and model/agent interactions"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Using Vercel skills CLI",
+          "code": "# Interactively browse and install skills.\nnpx skills add google-gemini/gemini-skills --list\n\n# Install a specific skill (e.g., gemini-api-dev).\nnpx skills add google-gemini/gemini-skills --skill gemini-api-dev"
+        },
+        {
+          "label": "Using Context7 skills CLI",
+          "code": "# Interactively browse and install skills.\nnpx ctx7 skills install /google-gemini/gemini-skills\n\n# Install a specific skill (e.g., gemini-api-dev).\nnpx ctx7 skills install /google-gemini/gemini-skills gemini-api-dev"
+        }
+      ],
+      "lists": [
+        "all",
+        "python"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "magnitudedev/magnitude",
+      "owner": "magnitudedev",
+      "name": "magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "github_trending",
+      "rank": 10,
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "stars": 23495,
+      "forks": 1978,
+      "stars_period": 4510,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "package.json: typescript"
+        },
+        {
+          "name": "React",
+          "kind": "frontend",
+          "evidence": "web/package.json: react"
+        },
+        {
+          "name": "shadcn/ui",
+          "kind": "frontend",
+          "evidence": "web/package.json: shadcn"
+        },
+        {
+          "name": "Tailwind CSS",
+          "kind": "frontend",
+          "evidence": "web/package.json: tailwindcss"
+        },
+        {
+          "name": "Bun",
+          "kind": "tooling",
+          "evidence": "package.json: @types/bun"
+        },
+        {
+          "name": "Vite",
+          "kind": "tooling",
+          "evidence": "web/package.json: vite"
+        }
+      ],
+      "readme_excerpt": "Magnitude is an open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. It works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. One click connects it to the agent you already use (Pi, OpenCode, Hermes, Codex, and more).",
+      "guide": {
+        "category": "ml-model",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs.",
+          "en": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 4,510 颗星（总共 23,495）。模型类项目最能看出底层功力。不一定要复刻训练，读懂它的推理流程和数据处理就很有收获。",
+          "en": "4,510 new stars in this window (23,495 total). Model projects show depth. You don't need to retrain it — understanding its inference path and data handling is already valuable."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：Use your whole machine: streams experts from RAM and SSD, not just your GPU",
+            "README 里的功能：Tuned to your chip: compiles and optimizes kernels per model on your exact hardware",
+            "README 里的功能：Works out of the box: configures itself for your machine, no flags or manual tuning",
+            "数据处理：原始数据怎么清洗、切分、转成张量",
+            "模型结构：用的是哪种架构，在已有模型上改了什么"
+          ],
+          "en": [
+            "From the README: Use your whole machine: streams experts from RAM and SSD, not just your GPU",
+            "From the README: Tuned to your chip: compiles and optimizes kernels per model on your exact hardware",
+            "From the README: Works out of the box: configures itself for your machine, no flags or manual tuning",
+            "Data: how raw data is cleaned, split and turned into tensors",
+            "Architecture: which model family, and what was changed"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "看组件怎么拆分、状态放在哪里",
+            "用 shadcn/ui，组件直接拷进项目里，可以看它怎么改造成自己的设计系统",
+            "界面用 Tailwind 写，可以直接抄它的样式组合",
+            "用 Bun 运行，看它怎么同时当运行时、包管理器和测试工具",
+            "用 Vite 构建，看 vite.config 里配了哪些插件和代理，开发服务器为什么这么快",
+            "看 magnitudedev/magnitude 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Notice how components are split and where state lives",
+            "Uses shadcn/ui — components are copied into the repo, so you can see how they were adapted into a design system",
+            "UI uses Tailwind — you can borrow its class combos directly",
+            "Runs on Bun — see how one tool is runtime, package manager and test runner",
+            "Built with Vite — read vite.config for plugins and dev proxies; learn why the dev server is so fast",
+            "Read the earliest commits of magnitudedev/magnitude: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "先跑起来",
+              "detail": "按 README 在本地或 Colab 跑通推理，记下每一步在干什么"
+            },
+            {
+              "title": "换数据",
+              "detail": "用一个你关心的小数据集做推理或轻量微调（LoRA）"
+            },
+            {
+              "title": "包成 demo",
+              "detail": "用 Gradio 或 Streamlit 做一个能上传、能看结果的页面"
+            },
+            {
+              "title": "写清楚结论",
+              "detail": "做一页对比：原模型 vs 你的版本，效果、速度、成本"
+            }
+          ],
+          "en": [
+            {
+              "title": "Run it first",
+              "detail": "Follow the README to run inference locally or in Colab; note what each step does"
+            },
+            {
+              "title": "Swap the data",
+              "detail": "Run inference or a light LoRA fine-tune on a small dataset you care about"
+            },
+            {
+              "title": "Wrap a demo",
+              "detail": "A Gradio or Streamlit page to upload input and see results"
+            },
+            {
+              "title": "Write up findings",
+              "detail": "One page comparing original vs yours: quality, speed, cost"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Rust（和原项目一样）",
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ],
+          "en": [
+            "Rust (same as the original)",
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 magnitudedev/magnitude 启发，独立设计并实现了一个模型训练项目（Rust, React, shadcn/ui）：Open source inference engine that spreads models across your GPU, RAM, and SSD so they…",
+          "en": "Designed and built a solo model-training project inspired by magnitudedev/magnitude using Rust, React, shadcn/ui: Open source inference engine that spreads models across your GPU, RAM, and SSD so they…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做推理 + 好用的界面，不碰训练",
+            "针对中文或某个垂直领域做评测",
+            "把模型压缩到能在笔记本上跑"
+          ],
+          "en": [
+            "Inference + a great UI only, skip training",
+            "Benchmark it on Chinese or one niche domain",
+            "Shrink it to run on a laptop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Get started",
+          "code": "curl -fsSL https://magnitude.dev/install.sh | sh     # macOS / Linux\nirm https://magnitude.dev/install.ps1 | iex          # Windows PowerShell"
+        }
+      ],
+      "lists": [
+        "all",
+        "rust"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "NousResearch/hermes-agent",
+      "owner": "NousResearch",
+      "name": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "source": "github_trending",
+      "rank": 11,
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 274958,
+      "forks": 62856,
+      "stars_period": 3706,
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "hermes",
+        "hermes-agent",
+        "llm",
+        "nous-research",
+        "openai"
+      ],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "package.json: typescript"
+        },
+        {
+          "name": "OpenAI API",
+          "kind": "ai",
+          "evidence": "pyproject.toml: openai"
+        },
+        {
+          "name": "Claude API",
+          "kind": "ai",
+          "evidence": "pyproject.toml: anthropic"
+        },
+        {
+          "name": "MCP",
+          "kind": "ai",
+          "evidence": "pyproject.toml: mcp"
+        },
+        {
+          "name": "FastAPI",
+          "kind": "backend",
+          "evidence": "pyproject.toml: fastapi"
+        },
+        {
+          "name": "Uvicorn",
+          "kind": "backend",
+          "evidence": "pyproject.toml: uvicorn"
+        },
+        {
+          "name": "NumPy",
+          "kind": "data",
+          "evidence": "pyproject.toml: numpy"
+        },
+        {
+          "name": "Docker",
+          "kind": "infra",
+          "evidence": "Dockerfile"
+        },
+        {
+          "name": "Docker Compose",
+          "kind": "infra",
+          "evidence": "docker-compose.yml"
+        },
+        {
+          "name": "httpx",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: httpx"
+        },
+        {
+          "name": "Rich (terminal UI)",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: rich"
+        },
+        {
+          "name": "requests",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: requests"
+        },
+        {
+          "name": "Pydantic",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: pydantic"
+        }
+      ],
+      "readme_excerpt": "Hermes remembers your preferences, searches past conversations, and turns complex tasks into reusable skills. Run it on your laptop or a server and pick up the conversation from your phone.",
+      "guide": {
+        "category": "ai-agent",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "The agent that grows with you",
+          "en": "The agent that grows with you"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 3,706 颗星（总共 274,958）。Agent 是现在 AI 圈最热的方向：让模型自己调用工具、多步完成任务。看懂一个真实的 agent 项目，比读十篇博客都有用。",
+          "en": "3,706 new stars in this window (274,958 total). Agents are the hottest corner of AI right now: models that call tools and finish multi-step tasks. Reading a real one beats ten blog posts."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个循环：模型思考 → 调用工具 → 读结果 → 再思考，直到任务完成",
+            "工具（tools）用 JSON schema 描述，模型按 schema 生成调用参数",
+            "上下文管理：长任务要压缩历史、记住关键状态",
+            "权限和安全：哪些操作要用户确认，哪些可以自动执行"
+          ],
+          "en": [
+            "A loop: the model thinks → calls a tool → reads the result → repeats until done",
+            "Tools are described with JSON schemas; the model fills in the arguments",
+            "Context management: long tasks need history compression and saved state",
+            "Permissions: which actions need user approval and which run automatically"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "看它怎么调用模型 API、怎么处理流式输出",
+            "看它怎么调用 Claude API：prompt 怎么写、工具怎么定义",
+            "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
+            "后端是 FastAPI：看路由、Pydantic 模型和依赖注入怎么写",
+            "用 Uvicorn 跑异步服务，看服务是怎么启动的（入口在哪、开了几个 worker）",
+            "看 NousResearch/hermes-agent 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "See how it calls the model API and handles streaming",
+            "See how it calls the Claude API: prompts and tool definitions",
+            "Uses MCP: see how it exposes capabilities to AI clients",
+            "Backend is FastAPI: study routes, Pydantic models and dependency injection",
+            "Served by Uvicorn — find the entry point and how workers are configured",
+            "Read the earliest commits of NousResearch/hermes-agent: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "只做一个工具的 agent",
+              "detail": "用 Claude API 的 tool use 写一个最小循环，只接一个工具（比如读文件或搜网页）"
+            },
+            {
+              "title": "加 2–3 个工具",
+              "detail": "让它能组合工具完成一件具体的事，比如「读我的笔记，整理成待办」"
+            },
+            {
+              "title": "加界面",
+              "detail": "命令行或一个简单网页，能看到每一步它在想什么、调了什么工具"
+            },
+            {
+              "title": "加护栏",
+              "detail": "危险操作前让用户确认，记录每一步日志，方便演示和面试时讲"
+            }
+          ],
+          "en": [
+            {
+              "title": "A one-tool agent",
+              "detail": "Write a minimal loop with Claude API tool use and a single tool (read files or search the web)"
+            },
+            {
+              "title": "Add 2–3 tools",
+              "detail": "Let it chain tools for one concrete job, e.g. 'read my notes and turn them into todos'"
+            },
+            {
+              "title": "Add a UI",
+              "detail": "A CLI or simple web page that shows each step: what it thought and which tool it called"
+            },
+            {
+              "title": "Add guardrails",
+              "detail": "Ask before risky actions and log every step — great for demos and interviews"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js（可选）"
+          ],
+          "en": [
+            "Python / TypeScript",
+            "Claude API (tool use)",
+            "SQLite",
+            "Next.js (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 NousResearch/hermes-agent 启发，独立设计并实现了一个 AI Agent（Python, OpenAI API, Claude API）：The agent that grows with you",
+          "en": "Designed and built a solo AI agent inspired by NousResearch/hermes-agent using Python, OpenAI API, Claude API: The agent that grows with you"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只为一个很窄的场景做 agent（比如帮留学生改 cover letter），比做通用 agent 更容易做好",
+            "把 agent 的每一步做成可视化时间线",
+            "做成 MCP server，让 Claude Code 也能调用"
+          ],
+          "en": [
+            "Target one narrow job (e.g. tailoring cover letters) — easier to make great than a general agent",
+            "Visualize each agent step as a timeline",
+            "Ship it as an MCP server so Claude Code can call it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Linux, macOS, WSL2",
+          "code": "curl -fsSL https://hermesagent.com/install.sh | bash"
+        }
+      ],
+      "lists": [
+        "all",
+        "python"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "langbot-app/LangBot",
+      "owner": "langbot-app",
+      "name": "LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "source": "github_trending",
+      "rank": 12,
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "language": "Python",
+      "stars": 26411,
+      "forks": 2471,
+      "stars_period": 1952,
+      "topics": [
+        "agent",
+        "coze",
+        "deepseek",
+        "dify",
+        "dingtalk",
+        "discord",
+        "feishu",
+        "kook",
+        "langbot",
+        "lark",
+        "line",
+        "llm",
+        "n8n",
+        "ollama",
+        "openai",
+        "plugins",
+        "qq",
+        "rag",
+        "telegram",
+        "wechat"
+      ],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Claude API",
+          "kind": "ai",
+          "evidence": "pyproject.toml: anthropic"
+        },
+        {
+          "name": "MCP",
+          "kind": "ai",
+          "evidence": "pyproject.toml: mcp"
+        },
+        {
+          "name": "OpenAI API",
+          "kind": "ai",
+          "evidence": "pyproject.toml: openai"
+        },
+        {
+          "name": "LangChain",
+          "kind": "ai",
+          "evidence": "pyproject.toml: langchain"
+        },
+        {
+          "name": "LiteLLM",
+          "kind": "ai",
+          "evidence": "pyproject.toml: litellm"
+        },
+        {
+          "name": "SQLAlchemy",
+          "kind": "data",
+          "evidence": "pyproject.toml: sqlalchemy"
+        },
+        {
+          "name": "Chroma (vector DB)",
+          "kind": "data",
+          "evidence": "pyproject.toml: chromadb"
+        },
+        {
+          "name": "Qdrant (vector DB)",
+          "kind": "data",
+          "evidence": "pyproject.toml: qdrant-client"
+        },
+        {
+          "name": "Docker",
+          "kind": "infra",
+          "evidence": "Dockerfile"
+        },
+        {
+          "name": "Pydantic",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: pydantic"
+        },
+        {
+          "name": "requests",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: requests"
+        },
+        {
+          "name": "httpx",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: httpx"
+        }
+      ],
+      "readme_excerpt": "AI agents that work in your chats. Bring AI assistants into Slack, Discord, Telegram, WeChat, QQ, Lark and other chat apps to look after your community, take routine work off your team and answer customer questions. Open source: host it yourself or use it online.",
+      "guide": {
+        "category": "llm-app",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) /…",
+          "en": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) /…"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,952 颗星（总共 26,411）。LLM 应用是最容易做出成果、也最容易写进简历的方向：前端 + 后端 + 模型调用，一个人就能跑通。",
+          "en": "1,952 new stars in this window (26,411 total). LLM apps are the fastest path to something demo-able and resume-worthy: frontend + backend + model calls, doable solo."
+        },
+        "how_it_works": {
+          "zh": [
+            "前端收集输入，后端组装 prompt 再调用模型 API",
+            "如果是 RAG：先把文档切块、做 embedding 存进向量库，提问时检索相关片段塞进 prompt",
+            "流式输出（streaming）让回答一个字一个字出来",
+            "保存对话历史和用户数据"
+          ],
+          "en": [
+            "The frontend collects input; the backend builds a prompt and calls the model API",
+            "For RAG: chunk documents, embed them into a vector store, retrieve relevant chunks at question time",
+            "Streaming makes answers appear token by token",
+            "Conversation history and user data are persisted"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "看它怎么调用 Claude API：prompt 怎么写、工具怎么定义",
+            "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
+            "看它怎么调用模型 API、怎么处理流式输出",
+            "用 LangChain 串流程，可以对比自己直接调 API 的写法",
+            "用 LiteLLM 统一调用各家模型，看怎么一行代码切换供应商",
+            "看 langbot-app/LangBot 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "See how it calls the Claude API: prompts and tool definitions",
+            "Uses MCP: see how it exposes capabilities to AI clients",
+            "See how it calls the model API and handles streaming",
+            "Uses LangChain for orchestration — compare with calling the API directly",
+            "Uses LiteLLM — see how one interface switches between model providers",
+            "Read the earliest commits of langbot-app/LangBot: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "跑通一次模型调用",
+              "detail": "写一个最小后端接口，收到问题 → 调 API → 返回答案"
+            },
+            {
+              "title": "做核心体验",
+              "detail": "做一个界面，支持流式输出；先只服务一种用户、一种场景"
+            },
+            {
+              "title": "加数据",
+              "detail": "如果需要知识库：上传文件 → 切块 → embedding → 检索"
+            },
+            {
+              "title": "打磨和上线",
+              "detail": "加登录或本地存储，部署到 Vercel，录一个 30 秒 demo"
+            }
+          ],
+          "en": [
+            {
+              "title": "One model call end-to-end",
+              "detail": "A minimal backend endpoint: question in → API call → answer out"
+            },
+            {
+              "title": "Core experience",
+              "detail": "A UI with streaming; serve one user type and one scenario first"
+            },
+            {
+              "title": "Add data",
+              "detail": "If it needs knowledge: upload → chunk → embed → retrieve"
+            },
+            {
+              "title": "Polish and ship",
+              "detail": "Add auth or local storage, deploy to Vercel, record a 30-second demo"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python（和原项目一样）",
+            "Next.js",
+            "Claude API",
+            "Vercel AI SDK",
+            "Supabase / SQLite"
+          ],
+          "en": [
+            "Python (same as the original)",
+            "Next.js",
+            "Claude API",
+            "Vercel AI SDK",
+            "Supabase / SQLite"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 langbot-app/LangBot 启发，独立设计并实现了一个 LLM 应用（Python, Claude API, MCP）：AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots…",
+          "en": "Designed and built a solo LLM app inspired by langbot-app/LangBot using Python, Claude API, MCP: AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "换一个它没覆盖的用户群（比如中文用户、学生、某个专业）",
+            "加一个「引用来源」功能，回答里每句话都能点回原文",
+            "做成浏览器插件，在用户已经在的地方出现"
+          ],
+          "en": [
+            "Serve an audience it ignores (Chinese speakers, students, one profession)",
+            "Add citations so every sentence links back to its source",
+            "Ship as a browser extension, where users already are"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "One-Line Self-Hosting",
+          "code": "curl -fsSL https://langbot.app/install.sh | bash"
+        },
+        {
+          "label": "One-Line Self-Hosting",
+          "code": "irm https://langbot.app/install.ps1 | iex"
+        },
+        {
+          "label": "Docker Compose",
+          "code": "git clone https://github.com/langbot-app/LangBot\ncd LangBot/docker\ndocker compose --profile default up -d"
+        }
+      ],
+      "lists": [
+        "all",
+        "python"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "shiyu-coder/Kronos",
+      "owner": "shiyu-coder",
+      "name": "Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "source": "github_trending",
+      "rank": 13,
+      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "language": "Python",
+      "stars": 50424,
+      "forks": 8272,
+      "stars_period": 1507,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "PyTorch",
+          "kind": "ai",
+          "evidence": "requirements.txt: torch"
+        },
+        {
+          "name": "NumPy",
+          "kind": "data",
+          "evidence": "requirements.txt: numpy"
+        },
+        {
+          "name": "pandas",
+          "kind": "data",
+          "evidence": "requirements.txt: pandas"
+        }
+      ],
+      "readme_excerpt": "Forecasting with Kronos is straightforward using the `KronosPredictor` class. It handles data preprocessing, normalization, prediction, and inverse normalization, allowing you to get from raw data to forecasts in just a few lines of code.",
+      "guide": {
+        "category": "ml-model",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "Kronos: A Foundation Model for the Language of Financial Markets",
+          "en": "Kronos: A Foundation Model for the Language of Financial Markets"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,507 颗星（总共 50,424）。模型类项目最能看出底层功力。不一定要复刻训练，读懂它的推理流程和数据处理就很有收获。",
+          "en": "1,507 new stars in this window (50,424 total). Model projects show depth. You don't need to retrain it — understanding its inference path and data handling is already valuable."
+        },
+        "how_it_works": {
+          "zh": [
+            "数据处理：原始数据怎么清洗、切分、转成张量",
+            "模型结构：用的是哪种架构，在已有模型上改了什么",
+            "训练或微调：损失函数、超参数、需要多少算力",
+            "推理和部署：怎么把模型包成 API 或 demo（Gradio / Hugging Face Space）"
+          ],
+          "en": [
+            "Data: how raw data is cleaned, split and turned into tensors",
+            "Architecture: which model family, and what was changed",
+            "Training / fine-tuning: loss, hyperparameters, compute needed",
+            "Inference & deployment: wrapping the model as an API or demo (Gradio / HF Space)"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "模型用 PyTorch 写，重点看 model 定义和训练循环",
+            "用 NumPy，看它怎么用向量化代替 for 循环",
+            "用 pandas 处理表格数据，看数据清洗那几步是怎么写的",
+            "用 Python 写，上手门槛最低",
+            "看 shiyu-coder/Kronos 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Model is in PyTorch — focus on the model definition and training loop",
+            "Uses NumPy — see vectorized operations replacing Python loops",
+            "Uses pandas — follow the data-cleaning steps",
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of shiyu-coder/Kronos: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "先跑起来",
+              "detail": "按 README 在本地或 Colab 跑通推理，记下每一步在干什么"
+            },
+            {
+              "title": "换数据",
+              "detail": "用一个你关心的小数据集做推理或轻量微调（LoRA）"
+            },
+            {
+              "title": "包成 demo",
+              "detail": "用 Gradio 或 Streamlit 做一个能上传、能看结果的页面"
+            },
+            {
+              "title": "写清楚结论",
+              "detail": "做一页对比：原模型 vs 你的版本，效果、速度、成本"
+            }
+          ],
+          "en": [
+            {
+              "title": "Run it first",
+              "detail": "Follow the README to run inference locally or in Colab; note what each step does"
+            },
+            {
+              "title": "Swap the data",
+              "detail": "Run inference or a light LoRA fine-tune on a small dataset you care about"
+            },
+            {
+              "title": "Wrap a demo",
+              "detail": "A Gradio or Streamlit page to upload input and see results"
+            },
+            {
+              "title": "Write up findings",
+              "detail": "One page comparing original vs yours: quality, speed, cost"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ],
+          "en": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 shiyu-coder/Kronos 启发，独立设计并实现了一个模型训练项目（Python, PyTorch, NumPy）：Kronos: A Foundation Model for the Language of Financial Markets",
+          "en": "Designed and built a solo model-training project inspired by shiyu-coder/Kronos using Python, PyTorch, NumPy: Kronos: A Foundation Model for the Language of Financial Markets"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做推理 + 好用的界面，不碰训练",
+            "针对中文或某个垂直领域做评测",
+            "把模型压缩到能在笔记本上跑"
+          ],
+          "en": [
+            "Inference + a great UI only, skip training",
+            "Benchmark it on Chinese or one niche domain",
+            "Shrink it to run on a laptop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Installation",
+          "code": "pip install -r requirements.txt"
+        },
+        {
+          "label": "Prerequisites",
+          "code": "pip install pyqlib"
+        },
+        {
+          "label": "Step 2: Prepare the Dataset",
+          "code": "python finetune/qlib_data_preprocess.py"
+        }
+      ],
+      "lists": [
+        "all",
+        "python"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "mattpocock/skills",
+      "owner": "mattpocock",
+      "name": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "github_trending",
+      "rank": 14,
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 354019,
+      "forks": 30008,
+      "stars_period": 7773,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Shell",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Skills for Real Engineers.",
+          "en": "Skills for Real Engineers."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 7,773 颗星（总共 354,019）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "7,773 new stars in this window (354,019 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）",
+            "MCP server 则是用协议把工具暴露出来，任何支持 MCP 的客户端都能调用",
+            "好的 skill 会给 agent 明确的输入输出格式和失败时怎么办"
+          ],
+          "en": [
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions",
+            "An MCP server instead exposes tools over a protocol any MCP client can call",
+            "Good skills give the agent explicit input/output formats and what to do on failure"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "主要是 Shell 脚本，看它怎么处理参数、出错时怎么退出（set -euo pipefail）",
+            "看 mattpocock/skills 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Mostly shell scripts — see how it parses arguments and fails safely (set -euo pipefail)",
+            "Read the earliest commits of mattpocock/skills: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Shell（和原项目一样）",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Shell (same as the original)",
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 mattpocock/skills 启发，独立设计并实现了一个 Agent Skill / MCP 插件（Shell）：Skills for Real Engineers",
+          "en": "Designed and built a solo agent skill / MCP server inspired by mattpocock/skills using Shell: Skills for Real Engineers"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "1. Get the skills",
+          "code": "claude plugin install mattpocock-skills@claude-plugins-official"
+        },
+        {
+          "label": "1. Get the skills",
+          "code": "npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose"
+        },
+        {
+          "label": "1. Get the skills",
+          "code": "npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy"
+        }
+      ],
+      "lists": [
+        "all"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "stablyai/orca",
+      "owner": "stablyai",
+      "name": "orca",
+      "url": "https://github.com/stablyai/orca",
+      "source": "github_trending",
+      "rank": 15,
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "language": "TypeScript",
+      "stars": 199882,
+      "forks": 12952,
+      "stars_period": 19558,
+      "topics": [
+        "ade",
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code",
+        "codex",
+        "ghostty",
+        "grok-bot",
+        "hermes-agent",
+        "mobile-app",
+        "openclaw",
+        "opencode",
+        "orchestration",
+        "pi",
+        "runtime",
+        "swarm",
+        "terminal",
+        "worktrees",
+        "yc-backed"
+      ],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Claude Agent SDK",
+          "kind": "ai",
+          "evidence": "package.json: @anthropic-ai/claude-agent-sdk"
+        },
+        {
+          "name": "MCP",
+          "kind": "ai",
+          "evidence": "package.json: @modelcontextprotocol/sdk"
+        },
+        {
+          "name": "React",
+          "kind": "frontend",
+          "evidence": "package.json: react"
+        },
+        {
+          "name": "Tailwind CSS",
+          "kind": "frontend",
+          "evidence": "package.json: tailwindcss"
+        },
+        {
+          "name": "Zustand",
+          "kind": "frontend",
+          "evidence": "package.json: zustand"
+        },
+        {
+          "name": "WebSocket",
+          "kind": "backend",
+          "evidence": "package.json: ws"
+        },
+        {
+          "name": "Electron",
+          "kind": "desktop",
+          "evidence": "package.json: electron"
+        },
+        {
+          "name": "Zod",
+          "kind": "tooling",
+          "evidence": "package.json: zod"
+        },
+        {
+          "name": "Vite",
+          "kind": "tooling",
+          "evidence": "package.json: vite"
+        },
+        {
+          "name": "Playwright",
+          "kind": "testing",
+          "evidence": "package.json: @playwright/test"
+        },
+        {
+          "name": "Vitest",
+          "kind": "testing",
+          "evidence": "package.json: vitest"
+        }
+      ],
+      "readme_excerpt": "Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away.",
+      "guide": {
+        "category": "desktop-mobile",
+        "difficulty": 4,
+        "hours": {
+          "zh": "1 个月左右（只做核心功能）",
+          "en": "About a month (core features only)"
+        },
+        "one_liner": {
+          "zh": "Orca lets you run a fleet of bots with your own subscription (e.g.",
+          "en": "Orca lets you run a fleet of bots with your own subscription (e.g."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 19,558 颗星（总共 199,882）。桌面和移动 App 能直接装到手机电脑上用，demo 效果最好，也能体现对原生开发的理解。",
+          "en": "19,558 new stars in this window (199,882 total). Desktop and mobile apps are the most tangible demos and show native-platform understanding."
+        },
+        "how_it_works": {
+          "zh": [
+            "界面层：原生（SwiftUI / Kotlin）或跨平台（Tauri / Electron / React Native / Flutter）",
+            "本地存储和系统权限（通知、文件、菜单栏）",
+            "打包、签名和分发"
+          ],
+          "en": [
+            "UI: native (SwiftUI / Kotlin) or cross-platform (Tauri / Electron / React Native / Flutter)",
+            "Local storage and OS permissions (notifications, files, menu bar)",
+            "Packaging, signing and distribution"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用了 Claude Agent SDK，可以学 agent 循环和工具权限是怎么配置的",
+            "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
+            "看组件怎么拆分、状态放在哪里",
+            "界面用 Tailwind 写，可以直接抄它的样式组合",
+            "用 Zustand 管理状态，看一个 store 文件怎么替代一大堆 Context",
+            "看 stablyai/orca 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses the Claude Agent SDK — learn how the agent loop and tool permissions are configured",
+            "Uses MCP: see how it exposes capabilities to AI clients",
+            "Notice how components are split and where state lives",
+            "UI uses Tailwind — you can borrow its class combos directly",
+            "Uses Zustand — see how one small store replaces a pile of Context providers",
+            "Read the earliest commits of stablyai/orca: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "一个屏幕",
+              "detail": "只做核心的一个界面，跑在模拟器或本机上"
+            },
+            {
+              "title": "接本地数据",
+              "detail": "数据存本地，重启后还在"
+            },
+            {
+              "title": "一个系统能力",
+              "detail": "选一个原生功能做好：通知、快捷键、菜单栏、小组件"
+            },
+            {
+              "title": "打包分发",
+              "detail": "打出可安装的包，放到 GitHub Releases"
+            }
+          ],
+          "en": [
+            {
+              "title": "One screen",
+              "detail": "Build the single core screen running on a simulator or your machine"
+            },
+            {
+              "title": "Local data",
+              "detail": "Persist data locally so it survives restarts"
+            },
+            {
+              "title": "One OS capability",
+              "detail": "Nail one native feature: notifications, hotkeys, menu bar, widgets"
+            },
+            {
+              "title": "Package it",
+              "detail": "Produce an installable build on GitHub Releases"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "TypeScript（和原项目一样）",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ],
+          "en": [
+            "TypeScript (same as the original)",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 stablyai/orca 启发，独立设计并实现了一个桌面 / 移动 App（Claude Agent SDK, MCP, React）：Orca lets you run a fleet of bots with your own subscription (e.g",
+          "en": "Designed and built a solo desktop / mobile app inspired by stablyai/orca using Claude Agent SDK, MCP, React: Orca lets you run a fleet of bots with your own subscription (e.g"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做 macOS 菜单栏版，极简",
+            "加 AI 功能，在本地跑小模型",
+            "做成和手机同步的双端"
+          ],
+          "en": [
+            "A minimal macOS menu-bar version",
+            "Add AI with a small on-device model",
+            "Sync between phone and desktop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Desktop — macOS, Windows, Linux",
+          "code": "# macOS (Homebrew)\n# Always use the full name; bare `orca` is an unrelated Plotly cask.\nbrew install --cask stablyai/orca/orca\n# Upgrade an existing install\nbrew upgrade --cask stablyai/orca/orca\n# Release candidates (conflicts with the stable cask; uninstall it first)\nbrew install --cask stablyai/orca/orca@rc"
+        }
+      ],
+      "lists": [
+        "all",
+        "typescript"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "0x4m4/hexstrike-ai",
+      "owner": "0x4m4",
+      "name": "hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "source": "github_trending",
+      "rank": 16,
+      "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+      "language": "Python",
+      "stars": 16180,
+      "forks": 3319,
+      "stars_period": 1683,
+      "topics": [
+        "0x4m4",
+        "ai",
+        "ai-agents",
+        "ai-cybersecurity",
+        "ai-hacking",
+        "ai-penetration-testing",
+        "ai-security-tool",
+        "artificial-intelligence",
+        "ctf-tools",
+        "generative-ai",
+        "hexstrike",
+        "kali-linux",
+        "kali-tools",
+        "llm",
+        "llm-integration",
+        "mcp",
+        "mcp-server",
+        "mcp-tools",
+        "pentesting",
+        "pentesting-tools"
+      ],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "MCP",
+          "kind": "ai",
+          "evidence": "requirements.txt: fastmcp"
+        },
+        {
+          "name": "Flask",
+          "kind": "backend",
+          "evidence": "requirements.txt: flask"
+        },
+        {
+          "name": "requests",
+          "kind": "tooling",
+          "evidence": "requirements.txt: requests"
+        },
+        {
+          "name": "Selenium",
+          "kind": "tooling",
+          "evidence": "requirements.txt: selenium"
+        }
+      ],
+      "readme_excerpt": "HexStrike AI MCP v6.0 features a multi-agent architecture with autonomous AI agents, intelligent decision-making, and vulnerability intelligence.",
+      "guide": {
+        "category": "security",
+        "difficulty": 4,
+        "hours": {
+          "zh": "1 个月左右（只做核心功能）",
+          "en": "About a month (core features only)"
+        },
+        "one_liner": {
+          "zh": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated…",
+          "en": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated…"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,683 颗星（总共 16,180）。安全项目能体现对系统底层和攻防的理解，是很有区分度的方向。",
+          "en": "1,683 new stars in this window (16,180 total). Security projects show low-level and adversarial understanding — a highly differentiating area."
+        },
+        "how_it_works": {
+          "zh": [
+            "收集信息或扫描目标（只在授权范围内）",
+            "规则或特征库匹配问题",
+            "生成报告和修复建议"
+          ],
+          "en": [
+            "Collect information or scan targets (only with authorization)",
+            "Match issues against rules or signatures",
+            "Produce reports and remediation advice"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用了 MCP（Model Context Protocol）：看它怎么把能力暴露给 AI 客户端",
+            "用 Flask，看最小的 Web 服务怎么写，路由和蓝图（blueprint）怎么拆",
+            "用 requests 调外部接口，看错误处理和超时有没有写好（很多项目这里会偷懒）",
+            "用 Selenium 控制浏览器，看元素定位和等待策略",
+            "用 Python 写，上手门槛最低",
+            "看 0x4m4/hexstrike-ai 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses MCP: see how it exposes capabilities to AI clients",
+            "Uses Flask — see a minimal web service and how routes / blueprints are split",
+            "Calls APIs with requests — check error handling and timeouts (a common corner to cut)",
+            "Uses Selenium — study element locators and wait strategies",
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of 0x4m4/hexstrike-ai: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "搭一个靶场",
+              "detail": "在本地用 Docker 起一个故意有漏洞的环境"
+            },
+            {
+              "title": "实现一条检测规则",
+              "detail": "只检测一种问题，并写清楚原理"
+            },
+            {
+              "title": "出报告",
+              "detail": "生成一份易读的 HTML / Markdown 报告"
+            },
+            {
+              "title": "写文章",
+              "detail": "写清楚问题原理和修复方法"
+            }
+          ],
+          "en": [
+            {
+              "title": "Set up a lab",
+              "detail": "Run an intentionally vulnerable environment locally in Docker"
+            },
+            {
+              "title": "One detection rule",
+              "detail": "Detect a single issue and document why it matters"
+            },
+            {
+              "title": "Generate a report",
+              "detail": "Readable HTML / Markdown output"
+            },
+            {
+              "title": "Write it up",
+              "detail": "Explain the issue and how to fix it"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python",
+            "Docker",
+            "pytest"
+          ],
+          "en": [
+            "Python",
+            "Docker",
+            "pytest"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 0x4m4/hexstrike-ai 启发，独立设计并实现了一个安全 / 隐私工具（Python, MCP, Flask）：HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT…",
+          "en": "Designed and built a solo security / privacy tool inspired by 0x4m4/hexstrike-ai using Python, MCP, Flask: HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成给非技术用户的隐私体检工具",
+            "用 LLM 解释扫描结果",
+            "专注一种框架的安全检查"
+          ],
+          "en": [
+            "A privacy checkup for non-technical users",
+            "Use an LLM to explain findings",
+            "Focus on one framework"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Quick Setup to Run the hexstrike MCPs Server",
+          "code": "# 1. Clone the repository\ngit clone https://github.com/0x4m4/hexstrike-ai.git\ncd hexstrike-ai\n\n# 2. Create virtual environment\npython3 -m venv hexstrike-env\nsource hexstrike-env/bin/activate  # Linux/Mac\n# hexstrike-env\\Scripts\\activate   # Windows"
+        },
+        {
+          "label": "Install Security Tools",
+          "code": "# Chrome/Chromium for Browser Agent\nsudo apt install chromium-browser chromium-chromedriver\n# OR install Google Chrome\nwget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -\necho \"deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main\" | sudo tee /etc/apt/sources.list.d/google-chrome.list\nsudo apt update && sudo apt install google-chrome-stable"
+        },
+        {
+          "label": "Verify Installation",
+          "code": "# Test server health\ncurl http://localhost:8888/health\n\n# Test AI agent capabilities\ncurl -X POST http://localhost:8888/api/intelligence/analyze-target \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"target\": \"example.com\", \"analysis_type\": \"comprehensive\"}'"
+        }
+      ],
+      "lists": [
+        "python"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "koala73/worldmonitor",
+      "owner": "koala73",
+      "name": "worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "source": "github_trending",
+      "rank": 17,
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "language": "TypeScript",
+      "stars": 95888,
+      "forks": 14674,
+      "stars_period": 1992,
+      "topics": [
+        "agent",
+        "ai",
+        "dashboard",
+        "gemini-cli-extension",
+        "geopolitics",
+        "mcp",
+        "mcp-server",
+        "monitoring",
+        "news",
+        "opensource",
+        "osint",
+        "palantir",
+        "situation"
+      ],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Claude API",
+          "kind": "ai",
+          "evidence": "package.json: @anthropic-ai/sdk"
+        },
+        {
+          "name": "D3",
+          "kind": "frontend",
+          "evidence": "package.json: d3"
+        },
+        {
+          "name": "WebSocket",
+          "kind": "backend",
+          "evidence": "package.json: ws"
+        },
+        {
+          "name": "Docker",
+          "kind": "infra",
+          "evidence": "Dockerfile"
+        },
+        {
+          "name": "Docker Compose",
+          "kind": "infra",
+          "evidence": "docker-compose.yml"
+        },
+        {
+          "name": "Zod",
+          "kind": "tooling",
+          "evidence": "package.json: zod"
+        },
+        {
+          "name": "Vite",
+          "kind": "tooling",
+          "evidence": "package.json: vite"
+        },
+        {
+          "name": "Playwright",
+          "kind": "testing",
+          "evidence": "package.json: @playwright/test"
+        },
+        {
+          "name": "Vitest",
+          "kind": "testing",
+          "evidence": "package.json: vitest"
+        }
+      ],
+      "readme_excerpt": "World Monitor is open source (AGPL-3.0) and the core dashboard is free. Paid plans fund the data feeds and the AI layer — they don't gate the map.",
+      "guide": {
+        "category": "agent-skill",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+          "en": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,992 颗星（总共 95,888）。Skill 和 MCP 是给 AI agent「装插件」：不用训练模型，写清楚说明和几个脚本，Claude Code 这类工具就会多一项本事。门槛低、见效快，一个人一两个周末就能做出能用的东西。",
+          "en": "1,992 new stars in this window (95,888 total). Skills and MCP servers are plugins for AI agents: no model training — clear instructions plus a few scripts give tools like Claude Code a new ability. Low barrier, fast payoff, doable solo in a weekend or two."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：Curated news feeds across global and regional categories, AI-synthesized into briefs",
+            "README 里的功能：Dual map engine — 3D globe (globe.gl) and WebGL flat map (deck.gl) with a shared map-layer catalog",
+            "README 里的功能：Panel inventory — concrete panel implementations across specialized variants",
+            "一个 SKILL.md：用自然语言写清楚什么时候用、怎么用、注意什么",
+            "配套脚本或命令：agent 按说明去调用（比如 Python 脚本、CLI）"
+          ],
+          "en": [
+            "From the README: Curated news feeds across global and regional categories, AI-synthesized into briefs",
+            "From the README: Dual map engine — 3D globe (globe.gl) and WebGL flat map (deck.gl) with a shared map-layer catalog",
+            "From the README: Panel inventory — concrete panel implementations across specialized variants",
+            "A SKILL.md that explains, in plain language, when and how to use it and what to watch out for",
+            "Helper scripts or commands the agent calls by following those instructions"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "看它怎么调用 Claude API：prompt 怎么写、工具怎么定义",
+            "用 D3，看数据怎么映射成 SVG 图形（scale + axis）",
+            "用 WebSocket 做实时通信，看连接断了怎么重连、消息格式怎么定",
+            "有 Dockerfile，可以学怎么把服务打包",
+            "有 docker-compose 文件，一条命令把整个项目（含数据库）跑起来，先读它就能看懂架构",
+            "看 koala73/worldmonitor 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "See how it calls the Claude API: prompts and tool definitions",
+            "Uses D3 — see how data maps to SVG via scales and axes",
+            "Uses WebSockets — check reconnection logic and the message format",
+            "Has a Dockerfile — learn how the service is containerized",
+            "Has a docker-compose file — one command runs everything (DB included); read it first to see the architecture",
+            "Read the earliest commits of koala73/worldmonitor: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一个你重复做的事",
+              "detail": "找一件你每周都让 AI 做、每次都要重新解释的事（比如整理笔记、剪视频、查资料）"
+            },
+            {
+              "title": "写 SKILL.md",
+              "detail": "把步骤、规则、输出格式写清楚，先不写代码，直接在 Claude Code 里试"
+            },
+            {
+              "title": "加脚本",
+              "detail": "把 agent 容易出错的部分写成脚本（调用 API、处理文件），skill 里说明怎么调用"
+            },
+            {
+              "title": "测试和发布",
+              "detail": "准备 5 个真实例子测一遍，放到 GitHub，写清楚安装方法和 demo 截图"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick a task you repeat",
+              "detail": "Something you ask AI to do weekly and re-explain each time (notes, video edits, research)"
+            },
+            {
+              "title": "Write SKILL.md",
+              "detail": "Spell out steps, rules and output format — no code yet, try it in Claude Code directly"
+            },
+            {
+              "title": "Add scripts",
+              "detail": "Turn the error-prone parts (API calls, file handling) into scripts the skill tells the agent to run"
+            },
+            {
+              "title": "Test and publish",
+              "detail": "Run 5 real examples, push to GitHub with install steps and demo screenshots"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK（可选）"
+          ],
+          "en": [
+            "Markdown (SKILL.md)",
+            "Python / TypeScript 脚本",
+            "MCP SDK (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 koala73/worldmonitor 启发，独立设计并实现了一个 Agent Skill / MCP 插件（Claude API, D3, WebSocket）：Open-source real-time global intelligence dashboard, REST API, and MCP server — live…",
+          "en": "Designed and built a solo agent skill / MCP server inspired by koala73/worldmonitor using Claude API, D3, WebSocket: Open-source real-time global intelligence dashboard, REST API, and MCP server — live…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "为你自己的专业或爱好做一个 skill（比如求职、写小红书、整理论文）",
+            "把一个现有 skill 改成中文场景",
+            "把 skill 升级成 MCP server，让更多客户端能用"
+          ],
+          "en": [
+            "Build a skill for your own field or hobby (job hunting, social posts, paper notes)",
+            "Adapt an existing skill to Chinese-language use cases",
+            "Upgrade a skill into an MCP server so more clients can use it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Quick Start",
+          "code": "curl -fsSL https://www.worldmonitor.app/install.sh | bash"
+        },
+        {
+          "label": "Quick Start",
+          "code": "git clone https://github.com/koala73/worldmonitor.git\ncd worldmonitor\nnpm install\nnpm run dev"
+        },
+        {
+          "label": "Quick Start",
+          "code": "npm run dev:tech       # tech.worldmonitor.app\nnpm run dev:finance    # finance.worldmonitor.app\nnpm run dev:commodity  # commodity.worldmonitor.app\nnpm run dev:happy      # happy.worldmonitor.app\nnpm run dev:energy     # energy.worldmonitor.app"
+        }
+      ],
+      "lists": [
+        "typescript"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "horizon-rust/horizon",
+      "owner": "horizon-rust",
+      "name": "horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "source": "github_trending",
+      "rank": 18,
+      "description": "Minecraft 26.3 rewritten in Rust.",
+      "language": "Rust",
+      "stars": 15455,
+      "forks": 2603,
+      "stars_period": 3324,
+      "topics": [
+        "game-engine",
+        "gamedev",
+        "linux",
+        "minecraft",
+        "minecraft-java",
+        "reimplementation",
+        "rust",
+        "voxel",
+        "vulkan",
+        "wgpu"
+      ],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "Minecraft 26.4.1, rewritten from scratch in Rust. Play on existing worlds and servers.",
+      "guide": {
+        "category": "desktop-mobile",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "Minecraft 26.3 rewritten in Rust.",
+          "en": "Minecraft 26.3 rewritten in Rust."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 3,324 颗星（总共 15,455）。桌面和移动 App 能直接装到手机电脑上用，demo 效果最好，也能体现对原生开发的理解。",
+          "en": "3,324 new stars in this window (15,455 total). Desktop and mobile apps are the most tangible demos and show native-platform understanding."
+        },
+        "how_it_works": {
+          "zh": [
+            "界面层：原生（SwiftUI / Kotlin）或跨平台（Tauri / Electron / React Native / Flutter）",
+            "本地存储和系统权限（通知、文件、菜单栏）",
+            "打包、签名和分发"
+          ],
+          "en": [
+            "UI: native (SwiftUI / Kotlin) or cross-platform (Tauri / Electron / React Native / Flutter)",
+            "Local storage and OS permissions (notifications, files, menu bar)",
+            "Packaging, signing and distribution"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Rust 写，适合学所有权和性能优化",
+            "看 horizon-rust/horizon 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Rust — good for learning ownership and performance",
+            "Read the earliest commits of horizon-rust/horizon: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "一个屏幕",
+              "detail": "只做核心的一个界面，跑在模拟器或本机上"
+            },
+            {
+              "title": "接本地数据",
+              "detail": "数据存本地，重启后还在"
+            },
+            {
+              "title": "一个系统能力",
+              "detail": "选一个原生功能做好：通知、快捷键、菜单栏、小组件"
+            },
+            {
+              "title": "打包分发",
+              "detail": "打出可安装的包，放到 GitHub Releases"
+            }
+          ],
+          "en": [
+            {
+              "title": "One screen",
+              "detail": "Build the single core screen running on a simulator or your machine"
+            },
+            {
+              "title": "Local data",
+              "detail": "Persist data locally so it survives restarts"
+            },
+            {
+              "title": "One OS capability",
+              "detail": "Nail one native feature: notifications, hotkeys, menu bar, widgets"
+            },
+            {
+              "title": "Package it",
+              "detail": "Produce an installable build on GitHub Releases"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Rust（和原项目一样）",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ],
+          "en": [
+            "Rust (same as the original)",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 horizon-rust/horizon 启发，独立设计并实现了一个桌面 / 移动 App（Rust）：Minecraft 26.3 rewritten in Rust",
+          "en": "Designed and built a solo desktop / mobile app inspired by horizon-rust/horizon using Rust: Minecraft 26.3 rewritten in Rust"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做 macOS 菜单栏版，极简",
+            "加 AI 功能，在本地跑小模型",
+            "做成和手机同步的双端"
+          ],
+          "en": [
+            "A minimal macOS menu-bar version",
+            "Add AI with a small on-device model",
+            "Sync between phone and desktop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [],
+      "lists": [
+        "rust"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "aquasecurity/trivy",
+      "owner": "aquasecurity",
+      "name": "trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "source": "github_trending",
+      "rank": 19,
+      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+      "language": "Go",
+      "stars": 41250,
+      "forks": 1106,
+      "stars_period": 1079,
+      "topics": [
+        "containers",
+        "devsecops",
+        "docker",
+        "go",
+        "golang",
+        "hacktoberfest",
+        "iac",
+        "infrastructure-as-code",
+        "kubernetes",
+        "misconfiguration",
+        "security",
+        "security-tools",
+        "vulnerability",
+        "vulnerability-detection",
+        "vulnerability-scanners"
+      ],
+      "stack": [
+        {
+          "name": "Go",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "gRPC",
+          "kind": "backend",
+          "evidence": "go.mod: google.golang.org/grpc"
+        },
+        {
+          "name": "Docker",
+          "kind": "infra",
+          "evidence": "Dockerfile"
+        },
+        {
+          "name": "Cobra (CLI)",
+          "kind": "tooling",
+          "evidence": "go.mod: github.com/spf13/cobra"
+        }
+      ],
+      "readme_excerpt": "Trivy ([pronunciation][pronunciation]) is a comprehensive and versatile security scanner. Trivy has *scanners* that look for security issues, and *targets* where it can find those issues.",
+      "guide": {
+        "category": "security",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+          "en": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,079 颗星（总共 41,250）。安全项目能体现对系统底层和攻防的理解，是很有区分度的方向。",
+          "en": "1,079 new stars in this window (41,250 total). Security projects show low-level and adversarial understanding — a highly differentiating area."
+        },
+        "how_it_works": {
+          "zh": [
+            "收集信息或扫描目标（只在授权范围内）",
+            "规则或特征库匹配问题",
+            "生成报告和修复建议"
+          ],
+          "en": [
+            "Collect information or scan targets (only with authorization)",
+            "Match issues against rules or signatures",
+            "Produce reports and remediation advice"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 gRPC，先看 .proto 文件：接口和数据结构都定义在那里",
+            "有 Dockerfile，可以学怎么把服务打包",
+            "用 Cobra 写命令行，看子命令一个文件一个是怎么组织的",
+            "用 Go 写，看它的并发（goroutine）和项目结构",
+            "看 aquasecurity/trivy 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses gRPC — start with the .proto files: the whole API is defined there",
+            "Has a Dockerfile — learn how the service is containerized",
+            "Uses Cobra — see one-file-per-subcommand organization",
+            "Written in Go — study goroutines and project layout",
+            "Read the earliest commits of aquasecurity/trivy: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "搭一个靶场",
+              "detail": "在本地用 Docker 起一个故意有漏洞的环境"
+            },
+            {
+              "title": "实现一条检测规则",
+              "detail": "只检测一种问题，并写清楚原理"
+            },
+            {
+              "title": "出报告",
+              "detail": "生成一份易读的 HTML / Markdown 报告"
+            },
+            {
+              "title": "写文章",
+              "detail": "写清楚问题原理和修复方法"
+            }
+          ],
+          "en": [
+            {
+              "title": "Set up a lab",
+              "detail": "Run an intentionally vulnerable environment locally in Docker"
+            },
+            {
+              "title": "One detection rule",
+              "detail": "Detect a single issue and document why it matters"
+            },
+            {
+              "title": "Generate a report",
+              "detail": "Readable HTML / Markdown output"
+            },
+            {
+              "title": "Write it up",
+              "detail": "Explain the issue and how to fix it"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Go（和原项目一样）",
+            "Python",
+            "Docker",
+            "pytest"
+          ],
+          "en": [
+            "Go (same as the original)",
+            "Python",
+            "Docker",
+            "pytest"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 aquasecurity/trivy 启发，独立设计并实现了一个安全 / 隐私工具（Go, gRPC, Docker）：Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code…",
+          "en": "Designed and built a solo security / privacy tool inspired by aquasecurity/trivy using Go, gRPC, Docker: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成给非技术用户的隐私体检工具",
+            "用 LLM 解释扫描结果",
+            "专注一种框架的安全检查"
+          ],
+          "en": [
+            "A privacy checkup for non-technical users",
+            "Use an LLM to explain findings",
+            "Focus on one framework"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "General usage",
+          "code": "trivy <target> [--scanners <scanner1,scanner2>] <subject>"
+        },
+        {
+          "label": "General usage",
+          "code": "trivy image python:3.4-alpine"
+        },
+        {
+          "label": "General usage",
+          "code": "trivy fs --scanners vuln,secret,misconfig myproject/"
+        }
+      ],
+      "lists": [
+        "go"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "commaai/openpilot",
+      "owner": "commaai",
+      "name": "openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "source": "github_trending",
+      "rank": 20,
+      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "language": "Python",
+      "stars": 66402,
+      "forks": 11662,
+      "stars_period": 2013,
+      "topics": [
+        "advanced-driver-assistance-systems",
+        "driver-assistance-systems",
+        "robotics"
+      ],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "NumPy",
+          "kind": "data",
+          "evidence": "pyproject.toml: numpy"
+        },
+        {
+          "name": "requests",
+          "kind": "tooling",
+          "evidence": "pyproject.toml: requests"
+        }
+      ],
+      "readme_excerpt": "To use openpilot in a car, you need four things: 1. **Supported Device:** a comma four, available at comma.ai/shop/comma-four. 2. **Software:** The setup procedure for the comma four allows users to enter a URL for custom software. Use the URL `openpilot.comma.ai` to install the release version. 3. **Supported Car:** Ensure that you have one of the 325+ supported cars. 4. **Car Harness:** You will also need a car harness to connect your comma four to your car.",
+      "guide": {
+        "category": "learning",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "openpilot is an operating system for robotics.",
+          "en": "openpilot is an operating system for robotics."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 2,013 颗星（总共 66,402）。学习资源类项目火，说明很多人在学这个方向。比起复刻，更值得做的是「把它变成一个工具」。",
+          "en": "2,013 new stars in this window (66,402 total). A trending learning resource means many people are studying this area. Rather than copying it, turn it into a tool."
+        },
+        "how_it_works": {
+          "zh": [
+            "内容按主题整理成 Markdown",
+            "社区通过 PR 贡献和维护",
+            "有时配套练习题或示例代码"
+          ],
+          "en": [
+            "Content organized by topic in Markdown",
+            "Maintained by community pull requests",
+            "Sometimes paired with exercises or sample code"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 NumPy，看它怎么用向量化代替 for 循环",
+            "用 requests 调外部接口，看错误处理和超时有没有写好（很多项目这里会偷懒）",
+            "用 Python 写，上手门槛最低",
+            "看 commaai/openpilot 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses NumPy — see vectorized operations replacing Python loops",
+            "Calls APIs with requests — check error handling and timeouts (a common corner to cut)",
+            "Written in Python — the lowest barrier to entry",
+            "Read the earliest commits of commaai/openpilot: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一章自己学",
+              "detail": "选和你目标岗位最相关的一部分，真的学完"
+            },
+            {
+              "title": "做成互动形式",
+              "detail": "把静态内容变成测验、闪卡或进度追踪网页"
+            },
+            {
+              "title": "加 AI 助教",
+              "detail": "接 LLM，针对每一节回答问题、出题"
+            },
+            {
+              "title": "分享",
+              "detail": "发到小红书 / LinkedIn，讲你怎么用它学习"
+            }
+          ],
+          "en": [
+            {
+              "title": "Study one chapter",
+              "detail": "Pick the part most relevant to your target role and finish it"
+            },
+            {
+              "title": "Make it interactive",
+              "detail": "Turn static content into quizzes, flashcards or a progress tracker"
+            },
+            {
+              "title": "Add an AI tutor",
+              "detail": "Use an LLM to answer questions and generate exercises per section"
+            },
+            {
+              "title": "Share it",
+              "detail": "Post about how you used it to learn"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python（和原项目一样）",
+            "Next.js / Astro",
+            "Markdown / MDX",
+            "Claude API（可选）"
+          ],
+          "en": [
+            "Python (same as the original)",
+            "Next.js / Astro",
+            "Markdown / MDX",
+            "Claude API (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 commaai/openpilot 启发，独立设计并实现了一个学习资源项目（Python, NumPy, requests）：openpilot is an operating system for robotics",
+          "en": "Designed and built a solo learning resource inspired by commaai/openpilot using Python, NumPy, requests: openpilot is an operating system for robotics"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做中文版或双语版",
+            "做成间隔重复（spaced repetition）的复习工具",
+            "按岗位生成个性化学习路线"
+          ],
+          "en": [
+            "A Chinese or bilingual edition",
+            "A spaced-repetition review tool",
+            "Personalized roadmaps per target role"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [],
+      "lists": [
+        "python"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "bookorbit/bookorbit",
+      "owner": "bookorbit",
+      "name": "bookorbit",
+      "url": "https://github.com/bookorbit/bookorbit",
+      "source": "github_trending",
+      "rank": 21,
+      "description": "BookOrbit: Your Reading Space",
+      "language": "TypeScript",
+      "stars": 8682,
+      "forks": 661,
+      "stars_period": 808,
+      "topics": [
+        "audiobook-player",
+        "digital-library",
+        "docker",
+        "ebook-reader",
+        "library-management",
+        "metadata-management",
+        "nestjs",
+        "oidc-single-sign-on",
+        "opds",
+        "self-hosted",
+        "vue"
+      ],
+      "stack": [
+        {
+          "name": "TypeScript",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Docker",
+          "kind": "infra",
+          "evidence": "Dockerfile"
+        },
+        {
+          "name": "Docker Compose",
+          "kind": "infra",
+          "evidence": "docker-compose.yml"
+        }
+      ],
+      "readme_excerpt": "A self-hosted library and reading platform for ebooks, PDFs, audiobooks, and comics.",
+      "guide": {
+        "category": "web-app",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "BookOrbit: Your Reading Space",
+          "en": "BookOrbit: Your Reading Space"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 808 颗星（总共 8,682）。完整的 Web 应用最能展示全栈能力：前端、后端、数据库、部署都要碰到。",
+          "en": "808 new stars in this window (8,682 total). A full web app shows full-stack skill best: frontend, backend, database and deployment all in one."
+        },
+        "how_it_works": {
+          "zh": [
+            "前端页面 + 组件库负责界面和交互",
+            "后端 API 处理业务逻辑和权限",
+            "数据库存用户数据，可能有实时同步",
+            "部署：Docker 自托管或部署到云平台"
+          ],
+          "en": [
+            "Frontend pages + a component library for UI",
+            "Backend API for business logic and auth",
+            "A database for user data, sometimes with realtime sync",
+            "Deployment: self-hosted via Docker or a cloud platform"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "有 Dockerfile，可以学怎么把服务打包",
+            "有 docker-compose 文件，一条命令把整个项目（含数据库）跑起来，先读它就能看懂架构",
+            "全项目 TypeScript，看类型怎么定义能学到很多",
+            "看 bookorbit/bookorbit 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Has a Dockerfile — learn how the service is containerized",
+            "Has a docker-compose file — one command runs everything (DB included); read it first to see the architecture",
+            "TypeScript throughout — the type definitions teach a lot",
+            "Read the earliest commits of bookorbit/bookorbit: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "画出核心页面",
+              "detail": "只做最重要的 1–2 个页面，先用假数据"
+            },
+            {
+              "title": "接上后端和数据库",
+              "detail": "做增删改查和登录"
+            },
+            {
+              "title": "做一个亮点功能",
+              "detail": "挑它最有意思的一个功能认真做，其他都砍掉"
+            },
+            {
+              "title": "上线",
+              "detail": "部署到 Vercel + Supabase，邀请 3 个朋友真用一周"
+            }
+          ],
+          "en": [
+            {
+              "title": "Sketch the core pages",
+              "detail": "Only the 1–2 most important pages, with fake data first"
+            },
+            {
+              "title": "Wire backend + DB",
+              "detail": "CRUD and sign-in"
+            },
+            {
+              "title": "One standout feature",
+              "detail": "Pick its most interesting feature and do it well; cut the rest"
+            },
+            {
+              "title": "Ship",
+              "detail": "Deploy to Vercel + Supabase and get 3 friends to use it for a week"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "TypeScript（和原项目一样）",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ],
+          "en": [
+            "TypeScript (same as the original)",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 bookorbit/bookorbit 启发，独立设计并实现了一个 Web 应用（Docker, Docker Compose）：BookOrbit: Your Reading Space",
+          "en": "Designed and built a solo web app inspired by bookorbit/bookorbit using Docker, Docker Compose: BookOrbit: Your Reading Space"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成「只给自己用」的版本，去掉团队功能，体验更轻",
+            "加一个 AI 功能（自动总结、自动分类）",
+            "做成本地优先（local-first），数据存在用户电脑上"
+          ],
+          "en": [
+            "Make a just-for-me version without team features",
+            "Add one AI feature (auto-summary, auto-tagging)",
+            "Go local-first: data stays on the user's machine"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Quick Start (Docker)",
+          "code": "mkdir bookorbit && cd bookorbit\nmkdir -p books data/app data/postgres\ncurl -fsSLo .env https://raw.githubusercontent.com/bookorbit/bookorbit/main/.env.example\ncurl -fsSLo docker-compose.yml https://raw.githubusercontent.com/bookorbit/bookorbit/main/docker-compose.yml"
+        },
+        {
+          "label": "Quick Start (Docker)",
+          "code": "docker compose up -d"
+        }
+      ],
+      "lists": [
+        "typescript"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "zed-industries/gpui",
+      "owner": "zed-industries",
+      "name": "gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "source": "github_trending",
+      "rank": 22,
+      "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "language": "Rust",
+      "stars": 8209,
+      "forks": 417,
+      "stars_period": 1842,
+      "topics": [
+        "cross-platform",
+        "desktop",
+        "framework",
+        "gpu",
+        "gpu-acceleration",
+        "gpui",
+        "gui",
+        "mobile",
+        "rust",
+        "web"
+      ],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "WebAssembly",
+          "kind": "frontend",
+          "evidence": "Cargo.toml: wasm-bindgen"
+        },
+        {
+          "name": "Serde",
+          "kind": "tooling",
+          "evidence": "Cargo.toml: serde"
+        }
+      ],
+      "readme_excerpt": "GPUI is a GPU-accelerated UI framework for Rust from the creators of Zed and Delta. It runs natively on macOS, Windows, Linux, and FreeBSD, and in the browser via WebAssembly. iOS support is experimental. GPUI is free and open source under Apache-2.0.",
+      "guide": {
+        "category": "desktop-mobile",
+        "difficulty": 4,
+        "hours": {
+          "zh": "1 个月左右（只做核心功能）",
+          "en": "About a month (core features only)"
+        },
+        "one_liner": {
+          "zh": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes.",
+          "en": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,842 颗星（总共 8,209）。桌面和移动 App 能直接装到手机电脑上用，demo 效果最好，也能体现对原生开发的理解。",
+          "en": "1,842 new stars in this window (8,209 total). Desktop and mobile apps are the most tangible demos and show native-platform understanding."
+        },
+        "how_it_works": {
+          "zh": [
+            "界面层：原生（SwiftUI / Kotlin）或跨平台（Tauri / Electron / React Native / Flutter）",
+            "本地存储和系统权限（通知、文件、菜单栏）",
+            "打包、签名和分发"
+          ],
+          "en": [
+            "UI: native (SwiftUI / Kotlin) or cross-platform (Tauri / Electron / React Native / Flutter)",
+            "Local storage and OS permissions (notifications, files, menu bar)",
+            "Packaging, signing and distribution"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 WebAssembly，看哪些重计算被挪到 wasm 里、和 JS 怎么传数据",
+            "用 Serde 做序列化，看结构体上的 #[derive] 和属性怎么控制 JSON 格式",
+            "用 Rust 写，适合学所有权和性能优化",
+            "看 zed-industries/gpui 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Uses WebAssembly — see which hot paths moved to wasm and how data crosses the JS boundary",
+            "Uses Serde — see how #[derive] and attributes shape the JSON format",
+            "Written in Rust — good for learning ownership and performance",
+            "Read the earliest commits of zed-industries/gpui: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "一个屏幕",
+              "detail": "只做核心的一个界面，跑在模拟器或本机上"
+            },
+            {
+              "title": "接本地数据",
+              "detail": "数据存本地，重启后还在"
+            },
+            {
+              "title": "一个系统能力",
+              "detail": "选一个原生功能做好：通知、快捷键、菜单栏、小组件"
+            },
+            {
+              "title": "打包分发",
+              "detail": "打出可安装的包，放到 GitHub Releases"
+            }
+          ],
+          "en": [
+            {
+              "title": "One screen",
+              "detail": "Build the single core screen running on a simulator or your machine"
+            },
+            {
+              "title": "Local data",
+              "detail": "Persist data locally so it survives restarts"
+            },
+            {
+              "title": "One OS capability",
+              "detail": "Nail one native feature: notifications, hotkeys, menu bar, widgets"
+            },
+            {
+              "title": "Package it",
+              "detail": "Produce an installable build on GitHub Releases"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Rust（和原项目一样）",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ],
+          "en": [
+            "Rust (same as the original)",
+            "Tauri + React",
+            "SwiftUI",
+            "Expo (React Native)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 zed-industries/gpui 启发，独立设计并实现了一个桌面 / 移动 App（Rust, WebAssembly, Serde）：A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained…",
+          "en": "Designed and built a solo desktop / mobile app inspired by zed-industries/gpui using Rust, WebAssembly, Serde: A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做 macOS 菜单栏版，极简",
+            "加 AI 功能，在本地跑小模型",
+            "做成和手机同步的双端"
+          ],
+          "en": [
+            "A minimal macOS menu-bar version",
+            "Add AI with a small on-device model",
+            "Sync between phone and desktop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Start a desktop app",
+          "code": "cargo new my-app\ncd my-app\ncargo add gpui gpui_platform --features gpui_platform/font-kit,gpui_platform/wayland,gpui_platform/x11"
+        }
+      ],
+      "lists": [
+        "rust"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "gofiber/fiber",
+      "owner": "gofiber",
+      "name": "fiber",
+      "url": "https://github.com/gofiber/fiber",
+      "source": "github_trending",
+      "rank": 23,
+      "description": "⚡️ Express inspired web framework written in Go",
+      "language": "Go",
+      "stars": 41122,
+      "forks": 2258,
+      "stars_period": 751,
+      "topics": [
+        "express",
+        "expressjs",
+        "fast",
+        "fiber",
+        "flexible",
+        "framework",
+        "friendly",
+        "go",
+        "golang",
+        "hacktoberfest",
+        "hacktoberfest2020",
+        "nodejs",
+        "performance",
+        "rest-api",
+        "web"
+      ],
+      "stack": [
+        {
+          "name": "Go",
+          "kind": "language",
+          "evidence": "GitHub language"
+        }
+      ],
+      "readme_excerpt": "Fiber is an Express inspired web framework built on top of Fasthttp , the fastest HTTP engine for Go . Designed to ease things up for fast development with zero memory allocation and performance in mind.",
+      "guide": {
+        "category": "devtool",
+        "difficulty": 3,
+        "hours": {
+          "zh": "2–3 周（每天 1–2 小时）",
+          "en": "2–3 weeks (1–2 h/day)"
+        },
+        "one_liner": {
+          "zh": "⚡️ Express inspired web framework written in Go",
+          "en": "⚡️ Express inspired web framework written in Go"
+        },
+        "why_it_matters": {
+          "zh": "这周新增 751 颗星（总共 41,122）。开发者工具解决的是程序员自己的痛点，面试官一看就懂它的价值，也很适合讲「我为什么做这个」。",
+          "en": "751 new stars in this window (41,122 total). Developer tools solve developers' own pain — interviewers instantly get the value, and it's a great 'why I built this' story."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：Robust Routing",
+            "README 里的功能：Serve Static Files",
+            "README 里的功能：Extreme Performance",
+            "核心是一个库或引擎，对外暴露简单的 API 或配置",
+            "通过插件 / 配置文件扩展功能"
+          ],
+          "en": [
+            "From the README: Robust Routing",
+            "From the README: Serve Static Files",
+            "From the README: Extreme Performance",
+            "A core library or engine exposing a simple API or config",
+            "Extensible via plugins or config files"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Go 写，看它的并发（goroutine）和项目结构",
+            "看 gofiber/fiber 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Go — study goroutines and project layout",
+            "Read the earliest commits of gofiber/fiber: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "找到最小痛点",
+              "detail": "从它的功能里挑一个你自己真的会用的，只做这一个"
+            },
+            {
+              "title": "写核心逻辑 + 测试",
+              "detail": "先写测试再写实现，保证核心行为正确"
+            },
+            {
+              "title": "做好上手体验",
+              "detail": "一条命令安装、一个例子跑通，README 写清楚"
+            },
+            {
+              "title": "发布",
+              "detail": "发到 npm / PyPI，写一篇「我为什么做这个」"
+            }
+          ],
+          "en": [
+            {
+              "title": "Pick the smallest pain",
+              "detail": "Choose one feature you'd actually use and build only that"
+            },
+            {
+              "title": "Core logic + tests",
+              "detail": "Write tests first so the core behavior is solid"
+            },
+            {
+              "title": "Great onboarding",
+              "detail": "One-command install, one working example, a clear README"
+            },
+            {
+              "title": "Publish",
+              "detail": "Release to npm / PyPI and write a 'why I built this' post"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Go（和原项目一样）",
+            "TypeScript / Python",
+            "Vitest / pytest",
+            "GitHub Actions"
+          ],
+          "en": [
+            "Go (same as the original)",
+            "TypeScript / Python",
+            "Vitest / pytest",
+            "GitHub Actions"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 gofiber/fiber 启发，独立设计并实现了一个开发者工具（Go）：⚡️ Express inspired web framework written in Go",
+          "en": "Designed and built a solo developer tool inspired by gofiber/fiber using Go: ⚡️ Express inspired web framework written in Go"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成 VS Code 插件或 Claude Code skill",
+            "加 AI：让它自动解释报错或给出修复建议",
+            "只服务一种语言或框架，做到最好用"
+          ],
+          "en": [
+            "Ship it as a VS Code extension or a Claude Code skill",
+            "Add AI: explain errors or suggest fixes automatically",
+            "Serve one language or framework and be the best at it"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Installation",
+          "code": "go mod init github.com/your/repo"
+        },
+        {
+          "label": "Installation",
+          "code": "go get -u github.com/gofiber/fiber/v3"
+        },
+        {
+          "label": "Cross-Origin Resource Sharing (CORS)",
+          "code": "curl -H \"Origin: http://example.com\" --verbose http://localhost:3000"
+        }
+      ],
+      "lists": [
+        "go"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "fastrepl/anarlog",
+      "owner": "fastrepl",
+      "name": "anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "source": "github_trending",
+      "rank": 24,
+      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "language": "Rust",
+      "stars": 11966,
+      "forks": 943,
+      "stars_period": 1326,
+      "topics": [
+        "ai-notetaker",
+        "byok",
+        "gpui",
+        "local-first",
+        "mcp",
+        "meeting-notes",
+        "notetaking",
+        "open-source",
+        "privacy",
+        "rust",
+        "sqlite",
+        "typescript",
+        "whisper"
+      ],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "GitHub language"
+        },
+        {
+          "name": "Tokio",
+          "kind": "backend",
+          "evidence": "Cargo.toml: tokio"
+        },
+        {
+          "name": "Axum",
+          "kind": "backend",
+          "evidence": "Cargo.toml: axum"
+        },
+        {
+          "name": "SQLx",
+          "kind": "data",
+          "evidence": "Cargo.toml: sqlx"
+        },
+        {
+          "name": "reqwest",
+          "kind": "tooling",
+          "evidence": "Cargo.toml: reqwest"
+        },
+        {
+          "name": "clap (CLI)",
+          "kind": "tooling",
+          "evidence": "Cargo.toml: clap"
+        },
+        {
+          "name": "Serde",
+          "kind": "tooling",
+          "evidence": "Cargo.toml: serde"
+        }
+      ],
+      "readme_excerpt": "anarlog is an open-source alternative to Granola. It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps your notes in a local SQLite database.",
+      "guide": {
+        "category": "web-app",
+        "difficulty": 4,
+        "hours": {
+          "zh": "1 个月左右（只做核心功能）",
+          "en": "About a month (core features only)"
+        },
+        "one_liner": {
+          "zh": "Open-source, local-first AI notepad for private meetings.",
+          "en": "Open-source, local-first AI notepad for private meetings."
+        },
+        "why_it_matters": {
+          "zh": "这周新增 1,326 颗星（总共 11,966）。完整的 Web 应用最能展示全栈能力：前端、后端、数据库、部署都要碰到。",
+          "en": "1,326 new stars in this window (11,966 total). A full web app shows full-stack skill best: frontend, backend, database and deployment all in one."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：No bot joins your call. anarlog captures audio directly on your device. Nothing appears in the participant list.",
+            "README 里的功能：Your data, in a format you can read. Notes and transcripts live in local SQLite, recordings are local files, and you can export Markdown whenever you want.",
+            "README 里的功能：Bring your own AI. Use your own API key with a supported provider, or any OpenAI-compatible local server.",
+            "前端页面 + 组件库负责界面和交互",
+            "后端 API 处理业务逻辑和权限"
+          ],
+          "en": [
+            "From the README: No bot joins your call. anarlog captures audio directly on your device. Nothing appears in the participant list.",
+            "From the README: Your data, in a format you can read. Notes and transcripts live in local SQLite, recordings are local files, and you can export Markdown whenever you want.",
+            "From the README: Bring your own AI. Use your own API key with a supported provider, or any OpenAI-compatible local server.",
+            "Frontend pages + a component library for UI",
+            "Backend API for business logic and auth"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "Rust 异步运行时 Tokio，学 async/await 并发",
+            "用 Axum 写 Web 服务，看路由和「提取器（extractor）」怎么从请求里拿数据",
+            "用 SQLx，看 SQL 怎么在编译期就被检查",
+            "用 reqwest 发 HTTP 请求，看异步请求和错误处理（? 运算符）",
+            "用 clap 写命令行，看结构体 + derive 怎么直接变成参数解析",
+            "看 fastrepl/anarlog 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Tokio async runtime — learn async/await concurrency in Rust",
+            "Uses Axum — see routing and how extractors pull data out of requests",
+            "Uses SQLx — see SQL checked at compile time",
+            "Uses reqwest — see async requests and error handling with ?",
+            "Uses clap — see how a struct with derive becomes the argument parser",
+            "Read the earliest commits of fastrepl/anarlog: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "画出核心页面",
+              "detail": "只做最重要的 1–2 个页面，先用假数据"
+            },
+            {
+              "title": "接上后端和数据库",
+              "detail": "做增删改查和登录"
+            },
+            {
+              "title": "做一个亮点功能",
+              "detail": "挑它最有意思的一个功能认真做，其他都砍掉"
+            },
+            {
+              "title": "上线",
+              "detail": "部署到 Vercel + Supabase，邀请 3 个朋友真用一周"
+            }
+          ],
+          "en": [
+            {
+              "title": "Sketch the core pages",
+              "detail": "Only the 1–2 most important pages, with fake data first"
+            },
+            {
+              "title": "Wire backend + DB",
+              "detail": "CRUD and sign-in"
+            },
+            {
+              "title": "One standout feature",
+              "detail": "Pick its most interesting feature and do it well; cut the rest"
+            },
+            {
+              "title": "Ship",
+              "detail": "Deploy to Vercel + Supabase and get 3 friends to use it for a week"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Rust（和原项目一样）",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ],
+          "en": [
+            "Rust (same as the original)",
+            "Next.js",
+            "Tailwind CSS",
+            "Supabase",
+            "Vercel"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 fastrepl/anarlog 启发，独立设计并实现了一个 Web 应用（Rust, Tokio, Axum）：Open-source, local-first AI notepad for private meetings",
+          "en": "Designed and built a solo web app inspired by fastrepl/anarlog using Rust, Tokio, Axum: Open-source, local-first AI notepad for private meetings"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做成「只给自己用」的版本，去掉团队功能，体验更轻",
+            "加一个 AI 功能（自动总结、自动分类）",
+            "做成本地优先（local-first），数据存在用户电脑上"
+          ],
+          "en": [
+            "Make a just-for-me version without team features",
+            "Add one AI feature (auto-summary, auto-tagging)",
+            "Go local-first: data stays on the user's machine"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "anarlog",
+          "code": "brew install --cask anarlog"
+        },
+        {
+          "label": "Local development",
+          "code": "bash scripts/setup-linux.sh"
+        },
+        {
+          "label": "Local development",
+          "code": "pnpm install --frozen-lockfile\npnpm dev:desktop\n# or\npnpm dev:web"
+        }
+      ],
+      "lists": [
+        "rust"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "V3sr/chonk.cpp",
+      "owner": "V3sr",
+      "name": "chonk.cpp",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "source": "hn_show",
+      "rank": 25,
+      "description": "CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference.",
+      "language": null,
+      "stars": 297,
+      "forks": 23,
+      "stars_period": 0,
+      "topics": [],
+      "stack": [],
+      "readme_excerpt": "CUDA extensions for running sparse mixture-of-experts models with `llama.cpp` when the weights exceed GPU memory.",
+      "guide": {
+        "category": "ml-model",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference.",
+          "en": "CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference."
+        },
+        "why_it_matters": {
+          "zh": "在 Hacker News 的 Show HN 拿了 421 分、119 条评论（GitHub 上 297 颗星）。模型类项目最能看出底层功力。不一定要复刻训练，读懂它的推理流程和数据处理就很有收获。",
+          "en": "421 points and 119 comments on Show HN (297 GitHub stars). Model projects show depth. You don't need to retrain it — understanding its inference path and data handling is already valuable."
+        },
+        "how_it_works": {
+          "zh": [
+            "数据处理：原始数据怎么清洗、切分、转成张量",
+            "模型结构：用的是哪种架构，在已有模型上改了什么",
+            "训练或微调：损失函数、超参数、需要多少算力",
+            "推理和部署：怎么把模型包成 API 或 demo（Gradio / Hugging Face Space）"
+          ],
+          "en": [
+            "Data: how raw data is cleaned, split and turned into tensors",
+            "Architecture: which model family, and what was changed",
+            "Training / fine-tuning: loss, hyperparameters, compute needed",
+            "Inference & deployment: wrapping the model as an API or demo (Gradio / HF Space)"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "先读 README 和目录结构，找到入口文件（main / index / app）",
+            "看 issues 里最多人讨论的问题，了解它的难点",
+            "看 V3sr/chonk.cpp 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Read the README and folder layout; find the entry file (main / index / app)",
+            "Skim the most-discussed issues to learn where the hard parts are",
+            "Read the earliest commits of V3sr/chonk.cpp: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "先跑起来",
+              "detail": "按 README 在本地或 Colab 跑通推理，记下每一步在干什么"
+            },
+            {
+              "title": "换数据",
+              "detail": "用一个你关心的小数据集做推理或轻量微调（LoRA）"
+            },
+            {
+              "title": "包成 demo",
+              "detail": "用 Gradio 或 Streamlit 做一个能上传、能看结果的页面"
+            },
+            {
+              "title": "写清楚结论",
+              "detail": "做一页对比：原模型 vs 你的版本，效果、速度、成本"
+            }
+          ],
+          "en": [
+            {
+              "title": "Run it first",
+              "detail": "Follow the README to run inference locally or in Colab; note what each step does"
+            },
+            {
+              "title": "Swap the data",
+              "detail": "Run inference or a light LoRA fine-tune on a small dataset you care about"
+            },
+            {
+              "title": "Wrap a demo",
+              "detail": "A Gradio or Streamlit page to upload input and see results"
+            },
+            {
+              "title": "Write up findings",
+              "detail": "One page comparing original vs yours: quality, speed, cost"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ],
+          "en": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 V3sr/chonk.cpp 启发，独立设计并实现了一个模型训练项目（自选技术栈）：CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers…",
+          "en": "Designed and built a solo model-training project inspired by V3sr/chonk.cpp using a modern stack: CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做推理 + 好用的界面，不碰训练",
+            "针对中文或某个垂直领域做评测",
+            "把模型压缩到能在笔记本上跑"
+          ],
+          "en": [
+            "Inference + a great UI only, skip training",
+            "Benchmark it on Chinese or one niche domain",
+            "Shrink it to run on a laptop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Installation",
+          "code": "curl -fsSL https://raw.githubusercontent.com/V3sr/chonk.cpp/main/scripts/install.sh | bash"
+        },
+        {
+          "label": "Installation",
+          "code": "irm https://raw.githubusercontent.com/V3sr/chonk.cpp/main/scripts/install.ps1 | iex"
+        }
+      ],
+      "lists": [
+        "hn"
+      ],
+      "meta": {
+        "hn_id": "50956530",
+        "hn_points": 421,
+        "hn_comments": 119,
+        "hn_title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)"
+      }
+    },
+    {
+      "id": "gradiated/grad",
+      "owner": "gradiated",
+      "name": "grad",
+      "url": "https://github.com/gradiated/grad",
+      "source": "hn_show",
+      "rank": 26,
+      "description": "Open-source post-training stack for developers. Train, evaluate and ship task-specific models.",
+      "language": "Rust",
+      "stars": 1500,
+      "forks": 91,
+      "stars_period": 0,
+      "topics": [
+        "ai",
+        "fine-tuning",
+        "llm",
+        "lora",
+        "machine-learning",
+        "mlops",
+        "post-training",
+        "training"
+      ],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "guessed from manifest files"
+        }
+      ],
+      "readme_excerpt": "A small model (100M-27B parameters) trained on the right context outperforms Astra / Fable for a tiny fraction of the cost and latency, often being 100-1000x cheaper. This allows you to use them in production for use cases a frontier model would be prohibitively expensive or slow for - like model-routing, safety classifiers, decision models or embeddings.",
+      "guide": {
+        "category": "ml-model",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "Open-source post-training stack for developers.",
+          "en": "Open-source post-training stack for developers."
+        },
+        "why_it_matters": {
+          "zh": "在 Hacker News 的 Show HN 拿了 232 分、29 条评论（GitHub 上 1,500 颗星）。模型类项目最能看出底层功力。不一定要复刻训练，读懂它的推理流程和数据处理就很有收获。",
+          "en": "232 points and 29 comments on Show HN (1,500 GitHub stars). Model projects show depth. You don't need to retrain it — understanding its inference path and data handling is already valuable."
+        },
+        "how_it_works": {
+          "zh": [
+            "数据处理：原始数据怎么清洗、切分、转成张量",
+            "模型结构：用的是哪种架构，在已有模型上改了什么",
+            "训练或微调：损失函数、超参数、需要多少算力",
+            "推理和部署：怎么把模型包成 API 或 demo（Gradio / Hugging Face Space）"
+          ],
+          "en": [
+            "Data: how raw data is cleaned, split and turned into tensors",
+            "Architecture: which model family, and what was changed",
+            "Training / fine-tuning: loss, hyperparameters, compute needed",
+            "Inference & deployment: wrapping the model as an API or demo (Gradio / HF Space)"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Rust 写，适合学所有权和性能优化",
+            "看 gradiated/grad 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Rust — good for learning ownership and performance",
+            "Read the earliest commits of gradiated/grad: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "先跑起来",
+              "detail": "按 README 在本地或 Colab 跑通推理，记下每一步在干什么"
+            },
+            {
+              "title": "换数据",
+              "detail": "用一个你关心的小数据集做推理或轻量微调（LoRA）"
+            },
+            {
+              "title": "包成 demo",
+              "detail": "用 Gradio 或 Streamlit 做一个能上传、能看结果的页面"
+            },
+            {
+              "title": "写清楚结论",
+              "detail": "做一页对比：原模型 vs 你的版本，效果、速度、成本"
+            }
+          ],
+          "en": [
+            {
+              "title": "Run it first",
+              "detail": "Follow the README to run inference locally or in Colab; note what each step does"
+            },
+            {
+              "title": "Swap the data",
+              "detail": "Run inference or a light LoRA fine-tune on a small dataset you care about"
+            },
+            {
+              "title": "Wrap a demo",
+              "detail": "A Gradio or Streamlit page to upload input and see results"
+            },
+            {
+              "title": "Write up findings",
+              "detail": "One page comparing original vs yours: quality, speed, cost"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ],
+          "en": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 gradiated/grad 启发，独立设计并实现了一个模型训练项目（Rust）：Open-source post-training stack for developers",
+          "en": "Designed and built a solo model-training project inspired by gradiated/grad using Rust: Open-source post-training stack for developers"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做推理 + 好用的界面，不碰训练",
+            "针对中文或某个垂直领域做评测",
+            "把模型压缩到能在笔记本上跑"
+          ],
+          "en": [
+            "Inference + a great UI only, skip training",
+            "Benchmark it on Chinese or one niche domain",
+            "Shrink it to run on a laptop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "1. Install the CLI",
+          "code": "brew install gradiated/tap/grad"
+        },
+        {
+          "label": "Run a local queue and dashboard",
+          "code": "grad local --device cpu    # omit --device to detect hardware"
+        },
+        {
+          "label": "Run a local queue and dashboard",
+          "code": "export GRADIATED_PROFILE=local\ngrad datasets import file ./demo.jsonl --dataset mini\ngrad train --dataset mini --recipe sft --model test/tiny-qwen3 --name demo --wait\ngrad ui\ngrad artifacts export demo@latest --format peft_dir --output ./adapter"
+        }
+      ],
+      "lists": [
+        "hn"
+      ],
+      "meta": {
+        "hn_id": "50893397",
+        "hn_points": 232,
+        "hn_comments": 29,
+        "hn_title": "Show HN: Grad – open-source post-training stack for developers"
+      }
+    },
+    {
+      "id": "cleett/amda",
+      "owner": "cleett",
+      "name": "amda",
+      "url": "https://github.com/cleett/amda",
+      "source": "hn_show",
+      "rank": 27,
+      "description": "CUDA-compatible AMD GPU computing stack in pure Rust. Zero-ROCm, zero external dependencies",
+      "language": "Rust",
+      "stars": 276,
+      "forks": 20,
+      "stars_period": 0,
+      "topics": [
+        "amd",
+        "cuda",
+        "rocm",
+        "rust"
+      ],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "guessed from manifest files"
+        }
+      ],
+      "readme_excerpt": "Run unmodified NVIDIA CUDA binaries on AMD GPUs without ROCm, `nvcc`, or external Rust crates.",
+      "guide": {
+        "category": "ml-model",
+        "difficulty": 5,
+        "hours": {
+          "zh": "1–2 个月（建议只复刻一个模块）",
+          "en": "1–2 months (rebuild one module)"
+        },
+        "one_liner": {
+          "zh": "CUDA-compatible AMD GPU computing stack in pure Rust.",
+          "en": "CUDA-compatible AMD GPU computing stack in pure Rust."
+        },
+        "why_it_matters": {
+          "zh": "在 Hacker News 的 Show HN 拿了 204 分、60 条评论（GitHub 上 276 颗星）。模型类项目最能看出底层功力。不一定要复刻训练，读懂它的推理流程和数据处理就很有收获。",
+          "en": "204 points and 60 comments on Show HN (276 GitHub stars). Model projects show depth. You don't need to retrain it — understanding its inference path and data handling is already valuable."
+        },
+        "how_it_works": {
+          "zh": [
+            "数据处理：原始数据怎么清洗、切分、转成张量",
+            "模型结构：用的是哪种架构，在已有模型上改了什么",
+            "训练或微调：损失函数、超参数、需要多少算力",
+            "推理和部署：怎么把模型包成 API 或 demo（Gradio / Hugging Face Space）"
+          ],
+          "en": [
+            "Data: how raw data is cleaned, split and turned into tensors",
+            "Architecture: which model family, and what was changed",
+            "Training / fine-tuning: loss, hyperparameters, compute needed",
+            "Inference & deployment: wrapping the model as an API or demo (Gradio / HF Space)"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Rust 写，适合学所有权和性能优化",
+            "看 cleett/amda 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Rust — good for learning ownership and performance",
+            "Read the earliest commits of cleett/amda: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "先跑起来",
+              "detail": "按 README 在本地或 Colab 跑通推理，记下每一步在干什么"
+            },
+            {
+              "title": "换数据",
+              "detail": "用一个你关心的小数据集做推理或轻量微调（LoRA）"
+            },
+            {
+              "title": "包成 demo",
+              "detail": "用 Gradio 或 Streamlit 做一个能上传、能看结果的页面"
+            },
+            {
+              "title": "写清楚结论",
+              "detail": "做一页对比：原模型 vs 你的版本，效果、速度、成本"
+            }
+          ],
+          "en": [
+            {
+              "title": "Run it first",
+              "detail": "Follow the README to run inference locally or in Colab; note what each step does"
+            },
+            {
+              "title": "Swap the data",
+              "detail": "Run inference or a light LoRA fine-tune on a small dataset you care about"
+            },
+            {
+              "title": "Wrap a demo",
+              "detail": "A Gradio or Streamlit page to upload input and see results"
+            },
+            {
+              "title": "Write up findings",
+              "detail": "One page comparing original vs yours: quality, speed, cost"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ],
+          "en": [
+            "Python",
+            "PyTorch",
+            "Hugging Face",
+            "Gradio",
+            "Google Colab"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 cleett/amda 启发，独立设计并实现了一个模型训练项目（Rust）：CUDA-compatible AMD GPU computing stack in pure Rust",
+          "en": "Designed and built a solo model-training project inspired by cleett/amda using Rust: CUDA-compatible AMD GPU computing stack in pure Rust"
+        },
+        "twist_ideas": {
+          "zh": [
+            "只做推理 + 好用的界面，不碰训练",
+            "针对中文或某个垂直领域做评测",
+            "把模型压缩到能在笔记本上跑"
+          ],
+          "en": [
+            "Inference + a great UI only, skip training",
+            "Benchmark it on Chinese or one niche domain",
+            "Shrink it to run on a laptop"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Option 1: Install a Linux package",
+          "code": "# Direct .deb on Debian / Ubuntu\ncurl -LO https://github.com/cleett/amda/releases/download/261221.77/amda_261221.77_amd64.deb\nsudo apt install ./amda_261221.77_amd64.deb\n\n# Generic Linux x86_64 installer\ncurl -fsSL https://raw.githubusercontent.com/cleett/amda/main/scripts/install.sh | bash\n\n# Manual tarball unpack"
+        }
+      ],
+      "lists": [
+        "hn"
+      ],
+      "meta": {
+        "hn_id": "50906026",
+        "hn_points": 204,
+        "hn_comments": 60,
+        "hn_title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)"
+      }
+    },
+    {
+      "id": "jordanful/supergif",
+      "owner": "jordanful",
+      "name": "supergif",
+      "url": "https://github.com/jordanful/supergif",
+      "source": "hn_show",
+      "rank": 28,
+      "description": "A GIF encoder written in Rust. 26–32% smaller files at comparable image quality, using the same GIF89a format since 1989.",
+      "language": "Rust",
+      "stars": 138,
+      "forks": 2,
+      "stars_period": 0,
+      "topics": [],
+      "stack": [
+        {
+          "name": "Rust",
+          "kind": "language",
+          "evidence": "guessed from manifest files"
+        }
+      ],
+      "readme_excerpt": "Across 11 benchmark clips, Supergif used **26–32% fewer bytes** than gifski, FFmpeg and gifsicle at comparable measured image quality.",
+      "guide": {
+        "category": "learning",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "A GIF encoder written in Rust.",
+          "en": "A GIF encoder written in Rust."
+        },
+        "why_it_matters": {
+          "zh": "在 Hacker News 的 Show HN 拿了 172 分、44 条评论（GitHub 上 138 颗星）。学习资源类项目火，说明很多人在学这个方向。比起复刻，更值得做的是「把它变成一个工具」。",
+          "en": "172 points and 44 comments on Show HN (138 GitHub stars). A trending learning resource means many people are studying this area. Rather than copying it, turn it into a tool."
+        },
+        "how_it_works": {
+          "zh": [
+            "内容按主题整理成 Markdown",
+            "社区通过 PR 贡献和维护",
+            "有时配套练习题或示例代码"
+          ],
+          "en": [
+            "Content organized by topic in Markdown",
+            "Maintained by community pull requests",
+            "Sometimes paired with exercises or sample code"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "用 Rust 写，适合学所有权和性能优化",
+            "看 jordanful/supergif 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Written in Rust — good for learning ownership and performance",
+            "Read the earliest commits of jordanful/supergif: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一章自己学",
+              "detail": "选和你目标岗位最相关的一部分，真的学完"
+            },
+            {
+              "title": "做成互动形式",
+              "detail": "把静态内容变成测验、闪卡或进度追踪网页"
+            },
+            {
+              "title": "加 AI 助教",
+              "detail": "接 LLM，针对每一节回答问题、出题"
+            },
+            {
+              "title": "分享",
+              "detail": "发到小红书 / LinkedIn，讲你怎么用它学习"
+            }
+          ],
+          "en": [
+            {
+              "title": "Study one chapter",
+              "detail": "Pick the part most relevant to your target role and finish it"
+            },
+            {
+              "title": "Make it interactive",
+              "detail": "Turn static content into quizzes, flashcards or a progress tracker"
+            },
+            {
+              "title": "Add an AI tutor",
+              "detail": "Use an LLM to answer questions and generate exercises per section"
+            },
+            {
+              "title": "Share it",
+              "detail": "Post about how you used it to learn"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Next.js / Astro",
+            "Markdown / MDX",
+            "Claude API（可选）"
+          ],
+          "en": [
+            "Next.js / Astro",
+            "Markdown / MDX",
+            "Claude API (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 jordanful/supergif 启发，独立设计并实现了一个学习资源项目（Rust）：A GIF encoder written in Rust",
+          "en": "Designed and built a solo learning resource inspired by jordanful/supergif using Rust: A GIF encoder written in Rust"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做中文版或双语版",
+            "做成间隔重复（spaced repetition）的复习工具",
+            "按岗位生成个性化学习路线"
+          ],
+          "en": [
+            "A Chinese or bilingual edition",
+            "A spaced-repetition review tool",
+            "Personalized roadmaps per target role"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "Install",
+          "code": "brew install jordanful/tap/supergif\nsupergif --fps 20 --width 640 input.mp4 output.gif"
+        }
+      ],
+      "lists": [
+        "hn"
+      ],
+      "meta": {
+        "hn_id": "50950997",
+        "hn_points": 172,
+        "hn_comments": 44,
+        "hn_title": "Show HN: Supergif – Rethinking GIF compression 38 years later"
+      }
+    },
+    {
+      "id": "gianklug/esp-dect",
+      "owner": "gianklug",
+      "name": "esp-dect",
+      "url": "https://github.com/gianklug/esp-dect",
+      "source": "hn_show",
+      "rank": 29,
+      "description": "ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
+      "language": null,
+      "stars": 163,
+      "forks": 12,
+      "stars_period": 0,
+      "topics": [],
+      "stack": [],
+      "readme_excerpt": "The ESP32-S3's Wi-Fi radio is driven as a software defined radio and retuned to the DECT band. An ordinary GAP handset (a cordless phone) registers to it and makes calls, and a bridge on a PC routes those calls to an echo test, internet radio, Home Assistant Assist or a SIP account.",
+      "guide": {
+        "category": "llm-app",
+        "difficulty": 2,
+        "hours": {
+          "zh": "1–2 个周末",
+          "en": "1–2 weekends"
+        },
+        "one_liner": {
+          "zh": "ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
+          "en": "ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip"
+        },
+        "why_it_matters": {
+          "zh": "在 Hacker News 的 Show HN 拿了 150 分、52 条评论（GitHub 上 163 颗星）。LLM 应用是最容易做出成果、也最容易写进简历的方向：前端 + 后端 + 模型调用，一个人就能跑通。",
+          "en": "150 points and 52 comments on Show HN (163 GitHub stars). LLM apps are the fastest path to something demo-able and resume-worthy: frontend + backend + model calls, doable solo."
+        },
+        "how_it_works": {
+          "zh": [
+            "前端收集输入，后端组装 prompt 再调用模型 API",
+            "如果是 RAG：先把文档切块、做 embedding 存进向量库，提问时检索相关片段塞进 prompt",
+            "流式输出（streaming）让回答一个字一个字出来",
+            "保存对话历史和用户数据"
+          ],
+          "en": [
+            "The frontend collects input; the backend builds a prompt and calls the model API",
+            "For RAG: chunk documents, embed them into a vector store, retrieve relevant chunks at question time",
+            "Streaming makes answers appear token by token",
+            "Conversation history and user data are persisted"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "先读 README 和目录结构，找到入口文件（main / index / app）",
+            "看 issues 里最多人讨论的问题，了解它的难点",
+            "看 gianklug/esp-dect 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Read the README and folder layout; find the entry file (main / index / app)",
+            "Skim the most-discussed issues to learn where the hard parts are",
+            "Read the earliest commits of gianklug/esp-dect: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "跑通一次模型调用",
+              "detail": "写一个最小后端接口，收到问题 → 调 API → 返回答案"
+            },
+            {
+              "title": "做核心体验",
+              "detail": "做一个界面，支持流式输出；先只服务一种用户、一种场景"
+            },
+            {
+              "title": "加数据",
+              "detail": "如果需要知识库：上传文件 → 切块 → embedding → 检索"
+            },
+            {
+              "title": "打磨和上线",
+              "detail": "加登录或本地存储，部署到 Vercel，录一个 30 秒 demo"
+            }
+          ],
+          "en": [
+            {
+              "title": "One model call end-to-end",
+              "detail": "A minimal backend endpoint: question in → API call → answer out"
+            },
+            {
+              "title": "Core experience",
+              "detail": "A UI with streaming; serve one user type and one scenario first"
+            },
+            {
+              "title": "Add data",
+              "detail": "If it needs knowledge: upload → chunk → embed → retrieve"
+            },
+            {
+              "title": "Polish and ship",
+              "detail": "Add auth or local storage, deploy to Vercel, record a 30-second demo"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Next.js",
+            "Claude API",
+            "Vercel AI SDK",
+            "Supabase / SQLite"
+          ],
+          "en": [
+            "Next.js",
+            "Claude API",
+            "Vercel AI SDK",
+            "Supabase / SQLite"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 gianklug/esp-dect 启发，独立设计并实现了一个 LLM 应用（自选技术栈）：ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
+          "en": "Designed and built a solo LLM app inspired by gianklug/esp-dect using a modern stack: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip"
+        },
+        "twist_ideas": {
+          "zh": [
+            "换一个它没覆盖的用户群（比如中文用户、学生、某个专业）",
+            "加一个「引用来源」功能，回答里每句话都能点回原文",
+            "做成浏览器插件，在用户已经在的地方出现"
+          ],
+          "en": [
+            "Serve an audience it ignores (Chinese speakers, students, one profession)",
+            "Add citations so every sentence links back to its source",
+            "Ship as a browser extension, where users already are"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [
+        {
+          "label": "1. Build and flash",
+          "code": "git clone https://github.com/gianklug/esp-dect && cd esp-dect\npip install numpy pyserial\nmake -C host test                          # the stack and bridge tests, on the PC\n\nsource $IDF_PATH/export.sh                 # ESP-IDF 6.1+\ncd firmware/dect_scan\nidf.py set-target esp32s3\nidf.py build flash                         # over the S3's native USB; add -p /dev/ttyACM0 if it isn't found"
+        },
+        {
+          "label": "2. Set the clock offset",
+          "code": "python3 host/dect_bridge.py --calibrate     # about 30 s; saves the value for this board"
+        },
+        {
+          "label": "3. Register the handset",
+          "code": "python3 host/dect_bridge.py --open --minutes 10"
+        }
+      ],
+      "lists": [
+        "hn"
+      ],
+      "meta": {
+        "hn_id": "50972864",
+        "hn_points": 150,
+        "hn_comments": 52,
+        "hn_title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip"
+      }
+    },
+    {
+      "id": "hitxueliang/cancel-without-pain",
+      "owner": "hitxueliang",
+      "name": "cancel-without-pain",
+      "url": "https://github.com/hitxueliang/cancel-without-pain",
+      "source": "hn_show",
+      "rank": 30,
+      "description": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes).",
+      "language": null,
+      "stars": 183,
+      "forks": 15,
+      "stars_period": 0,
+      "topics": [],
+      "stack": [],
+      "readme_excerpt": "Open-source consumer reference of **direct cancellation portals, retention escalation phrases, and statutory/card-network refund routes** across **58** major subscriptions, telecoms, gyms, airlines, banks, and software tools — **last verified December 21, 2026** (including the **YouTube TV $89.99/mo hike**, **Adobe 14-day plan-switch window**, **Spain & Ireland telecom portals**, **EU261 official air claims**, and **Google Play Subscriptions**).",
+      "guide": {
+        "category": "learning",
+        "difficulty": 1,
+        "hours": {
+          "zh": "一个周末",
+          "en": "One weekend"
+        },
+        "one_liner": {
+          "zh": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes).",
+          "en": "Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts across 50+ US/UK/AU services (no dark-pattern mazes)."
+        },
+        "why_it_matters": {
+          "zh": "在 Hacker News 的 Show HN 拿了 146 分、14 条评论（GitHub 上 183 颗星）。学习资源类项目火，说明很多人在学这个方向。比起复刻，更值得做的是「把它变成一个工具」。",
+          "en": "146 points and 14 comments on Show HN (183 GitHub stars). A trending learning resource means many people are studying this area. Rather than copying it, turn it into a tool."
+        },
+        "how_it_works": {
+          "zh": [
+            "README 里的功能：US (US): Federal Regulation E (unauthorized recurring debit revocation), Visa/Mastercard Reason Codes (13.5 / 13.2), US DOT 24-hour booking rule, state auto-renewal rules.",
+            "README 里的功能：UK (UK): UK FCA Continuous Payment Authority (CPA) bank block, Ofcom end-of-contract notifications, UK261 flight compensation via CAA.",
+            "README 里的功能：Australia / Canada (AU, CA): ACCC Consumer Guarantees, Canada Air Passenger Protection Regulations (APPR).",
+            "内容按主题整理成 Markdown",
+            "社区通过 PR 贡献和维护"
+          ],
+          "en": [
+            "From the README: US (US): Federal Regulation E (unauthorized recurring debit revocation), Visa/Mastercard Reason Codes (13.5 / 13.2), US DOT 24-hour booking rule, state auto-renewal rules.",
+            "From the README: UK (UK): UK FCA Continuous Payment Authority (CPA) bank block, Ofcom end-of-contract notifications, UK261 flight compensation via CAA.",
+            "From the README: Australia / Canada (AU, CA): ACCC Consumer Guarantees, Canada Air Passenger Protection Regulations (APPR).",
+            "Content organized by topic in Markdown",
+            "Maintained by community pull requests"
+          ]
+        },
+        "learn": {
+          "zh": [
+            "先读 README 和目录结构，找到入口文件（main / index / app）",
+            "看 issues 里最多人讨论的问题，了解它的难点",
+            "看 hitxueliang/cancel-without-pain 最早的几次 commit：最初的版本往往最容易读懂"
+          ],
+          "en": [
+            "Read the README and folder layout; find the entry file (main / index / app)",
+            "Skim the most-discussed issues to learn where the hard parts are",
+            "Read the earliest commits of hitxueliang/cancel-without-pain: the first version is usually the easiest to follow"
+          ]
+        },
+        "build_plan": {
+          "zh": [
+            {
+              "title": "挑一章自己学",
+              "detail": "选和你目标岗位最相关的一部分，真的学完"
+            },
+            {
+              "title": "做成互动形式",
+              "detail": "把静态内容变成测验、闪卡或进度追踪网页"
+            },
+            {
+              "title": "加 AI 助教",
+              "detail": "接 LLM，针对每一节回答问题、出题"
+            },
+            {
+              "title": "分享",
+              "detail": "发到小红书 / LinkedIn，讲你怎么用它学习"
+            }
+          ],
+          "en": [
+            {
+              "title": "Study one chapter",
+              "detail": "Pick the part most relevant to your target role and finish it"
+            },
+            {
+              "title": "Make it interactive",
+              "detail": "Turn static content into quizzes, flashcards or a progress tracker"
+            },
+            {
+              "title": "Add an AI tutor",
+              "detail": "Use an LLM to answer questions and generate exercises per section"
+            },
+            {
+              "title": "Share it",
+              "detail": "Post about how you used it to learn"
+            }
+          ]
+        },
+        "starter_stack": {
+          "zh": [
+            "Next.js / Astro",
+            "Markdown / MDX",
+            "Claude API（可选）"
+          ],
+          "en": [
+            "Next.js / Astro",
+            "Markdown / MDX",
+            "Claude API (optional)"
+          ]
+        },
+        "resume_line": {
+          "zh": "受 hitxueliang/cancel-without-pain 启发，独立设计并实现了一个学习资源项目（自选技术栈）：Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts…",
+          "en": "Designed and built a solo learning resource inspired by hitxueliang/cancel-without-pain using a modern stack: Direct subscription cancellation URLs, hidden downgrade flows & billing support scripts…"
+        },
+        "twist_ideas": {
+          "zh": [
+            "做中文版或双语版",
+            "做成间隔重复（spaced repetition）的复习工具",
+            "按岗位生成个性化学习路线"
+          ],
+          "en": [
+            "A Chinese or bilingual edition",
+            "A spaced-repetition review tool",
+            "Personalized roadmaps per target role"
+          ]
+        },
+        "analyzer": "rules",
+        "side_project": null
+      },
+      "quickstart": [],
+      "lists": [
+        "hn"
+      ],
+      "meta": {
+        "hn_id": "50977377",
+        "hn_points": 146,
+        "hn_comments": 14,
+        "hn_title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts"
+      }
+    }
+  ]
+}

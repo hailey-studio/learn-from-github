@@ -1,6 +1,16 @@
 {
   "weeks": [
     {
+      "week": "2026-W52",
+      "generated_at": "2026-12-21T06:05:12+00:00",
+      "count": 30,
+      "top": [
+        "BitterSecurity/Decepticon",
+        "openai/plugins",
+        "shanraisshan/claude-code-best-practice"
+      ]
+    },
+    {
       "week": "2026-W51",
       "generated_at": "2026-12-14T14:45:27+00:00",
       "count": 30,
@@ -41,5 +51,5 @@
       ]
     }
   ],
-  "latest": "2026-W51"
+  "latest": "2026-W52"
 }
